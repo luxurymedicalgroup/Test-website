@@ -272,6 +272,8 @@ function result(){var wantsW=A.goal==='weight'||A.extras.indexOf('weight')>-1,b=
  '<button type="button" data-restart style="align-self:flex-start;background:none;border:0;color:#A8A49C;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px;padding:0">Start over</button>';
  root.querySelector('[data-restart]').addEventListener('click',function(){A={goal:null,extras:[],ft:'',inch:'',lbs:'',cond:null,safety:[],who:null,where:null};step=0;render();});}
 render();})();
+(function(){var h=document.querySelector('header');if(!h)return;var b=h.querySelector('a[style*="linear-gradient(120deg"]');var q=document.querySelector('footer a[href*="eligibility-quiz"]');if(!b||!q)return;
+var bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<a class="mbar-q" href="'+q.getAttribute('href')+'">Take the quiz</a><a class="mbar-b" href="'+b.getAttribute('href')+'">Free consultation</a>';document.body.appendChild(bar);})();
 </script>
 </body>
 </html>

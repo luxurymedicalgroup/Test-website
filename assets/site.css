@@ -1,4 +1,11 @@
 
+/* ---- Mobile sticky call-to-action bar ---- */
+.mbar{display:none}
+@media (max-width:900px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(201,164,92,.35)}
+.mbar a{flex:1;text-align:center;border-radius:999px;font-family:Jost,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 8px}
+.mbar-q{border:1px solid #C9A45C;color:#F5F3EE}.mbar-b{background:linear-gradient(120deg,#8B6B2F,#C9A45C 38%,#F3DFA6 52%,#C9A45C 66%,#8B6B2F);color:#140F04}
+body{padding-bottom:72px}}
+
 /* ---- Live-site polish: gold veins, particles, sheen, glass header, reveals ---- */
 @keyframes sheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 @keyframes vein{0%{stroke-dashoffset:1600}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-1600}}

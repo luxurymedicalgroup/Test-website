@@ -434,9 +434,18 @@ function result(){var wantsW=A.goal==='weight'||A.extras.indexOf('weight')>-1,b=
  '<button type="button" data-restart style="align-self:flex-start;background:none;border:0;color:#A8A49C;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px;padding:0">Start over</button>';
  root.querySelector('[data-restart]').addEventListener('click',function(){A={goal:null,extras:[],ft:'',inch:'',lbs:'',cond:null,safety:[],who:null,where:null};step=0;render();});}
 render();})();
+(function(){var h=document.querySelector('header');if(!h)return;var b=h.querySelector('a[style*="linear-gradient(120deg"]');var q=document.querySelector('footer a[href*="eligibility-quiz"]');if(!b||!q)return;
+var bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<a class="mbar-q" href="'+q.getAttribute('href')+'">Take the quiz</a><a class="mbar-b" href="'+b.getAttribute('href')+'">Free consultation</a>';document.body.appendChild(bar);})();
 </script>"""
 
 CSS = """
+/* ---- Mobile sticky call-to-action bar ---- */
+.mbar{display:none}
+@media (max-width:900px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(201,164,92,.35)}
+.mbar a{flex:1;text-align:center;border-radius:999px;font-family:Jost,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 8px}
+.mbar-q{border:1px solid #C9A45C;color:#F5F3EE}.mbar-b{background:linear-gradient(120deg,#8B6B2F,#C9A45C 38%,#F3DFA6 52%,#C9A45C 66%,#8B6B2F);color:#140F04}
+body{padding-bottom:72px}}
+
 /* ---- Live-site polish: gold veins, particles, sheen, glass header, reveals ---- */
 @keyframes sheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 @keyframes vein{0%{stroke-dashoffset:1600}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-1600}}
@@ -546,6 +555,16 @@ def page_html(name, path, title, desc, content):
 """.format(title=html.escape(title), desc=html.escape(desc), robots=robots, url=SITE + "/" + path, site=SITE,
            icon=icon, css=css_href, schema=json.dumps(schema, ensure_ascii=False), bar=bar, content=content, script=SCRIPT)
 
+QUIZ_BANNER = (
+    '<section aria-label="Find your program" style="background: #121211; border-top: 1px solid #2A2722">'
+    '<div style="max-width: 900px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">'
+    '<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Not sure where to start?</span>'
+    '<h2 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.2; text-transform: uppercase">Find your program in 2 minutes</h2>'
+    '<p style="margin: 0; color: #D9D5CC; max-width: 620px">Answer six quick questions and we will match you with the program and membership that fit your goals. Then book your free consultation.</p>'
+    '<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center"><a href="Quiz.dc.html" style="background: linear-gradient(120deg, #8B6B2F, #C9A45C 38%, #F3DFA6 52%, #C9A45C 66%, #8B6B2F); color: #140F04; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; text-decoration: none; font-weight: 600; padding: 16px 26px">Take the 2-minute quiz</a>'
+    '<a href="Main.dc.html#book" style="border: 1px solid #C9A45C; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; background: rgba(5,5,5,0.4); color: #F5F3EE; text-decoration: none; padding: 15px 26px">Book a free consultation</a></div>'
+    '</div></section>\n')
+
 
 def main():
     header = body_of(read("Header.dc.html"))
@@ -559,6 +578,8 @@ def main():
     for name, (path, title, desc) in PAGES.items():
         content = body_of(read(name))
         content = re.sub(r'<dc-import name="Header"[^>]*></dc-import>', header, content)
+        if name.endswith("Article.dc.html") or name.startswith("Pep_"):
+            content = re.sub(r'<dc-import name="Footer"[^>]*></dc-import>', QUIZ_BANNER + footer, content)
         content = re.sub(r'<dc-import name="Footer"[^>]*></dc-import>', footer, content)
         content = render_page(name, content)
         if not name.endswith("Article.dc.html") and not name.startswith("Pep_") and name != "FAQHub.dc.html":
