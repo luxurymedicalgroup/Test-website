@@ -182,7 +182,7 @@ ORG = {
     "address": {"@type": "PostalAddress", "addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "US"},
     "areaServed": {"@type": "Country", "name": "United States"},
     "medicalSpecialty": ["Obesity medicine", "Preventive medicine"],
-    "founder": [{"@type": "Person", "name": "Chandler Phillips"}, {"@type": "Person", "name": "Nicole Reinhardt"}],
+    "founder": [{"@type": "Person", "name": "Chandler Phillips", "jobTitle": "Co-founder, Certified Peptide Specialist"}, {"@type": "Person", "name": "Nicole Reinhardt", "jobTitle": "Co-founder, Certified Peptide Specialist"}],
     "sameAs": [],
 }
 PHYSICIAN = {"@type": "Physician", "@id": SITE + "/about/#dr-hill", "name": "Dr. James O. Hill II, DO",
