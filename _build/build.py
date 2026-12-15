@@ -197,9 +197,12 @@ def render_page(name, markup):
         markup = sc_for(markup, "\n".join(cards))
         markup = re.sub(r'href="(RetatrutideArticle\.dc\.html)"', r'href="\1"', markup)
     elif name == "Calculator.dc.html":
-        for field, val in (("mg", "10"), ("ml", "2"), ("dose", "0.5")):
+        for field, val in (("mg", "10"), ("ml", "2"), ("dose", "0.25")):
             markup = markup.replace('value="{{%s}}" onChange="{{set%s}}"' % (field, field.capitalize()),
                                     'id="calc-%s" value="%s" step="any" min="0"' % (field, val))
+        markup = markup.replace('<select value="{{scale}}" onChange="{{setScale}}"', '<select id="calc-scale"')
+        markup = markup.replace('onClick="{{calc}}"', 'id="calc-go"').replace('onClick="{{reset}}"', 'id="calc-reset"')
+        markup = markup.replace("{{unitLabel}}", '<span id="calc-unit-label">units</span>')
         for out in ("conc", "vol", "units", "doses"):
             markup = markup.replace("{{%s}}" % out, '<span id="calc-%s">–</span>' % out)
     else:
@@ -347,15 +350,19 @@ btns.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttrib
  btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
  document.querySelectorAll('a[data-topic]').forEach(function(c){c.style.display=(t==='All'||c.getAttribute('data-topic')===t)?'':'none';});});});
 var mg=document.getElementById('calc-mg');
-if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('calc-dose');
+if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('calc-dose'),sc=document.getElementById('calc-scale');
  function r(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString();}
- function calc(){var a=parseFloat(mg.value),b=parseFloat(ml.value),c=parseFloat(dose.value),ok=a>0&&b>0&&c>0;
+ function calc(){var a=parseFloat(mg.value),b=parseFloat(ml.value),c=parseFloat(dose.value),u=parseFloat(sc.value),ok=a>0&&b>0&&c>0;
   var conc=ok?a/b:0,vol=ok?c/conc:0;
   document.getElementById('calc-conc').textContent=ok?r(conc,2):'–';
   document.getElementById('calc-vol').textContent=ok?r(vol,3):'–';
-  document.getElementById('calc-units').textContent=ok?r(vol*100,1):'–';
-  document.getElementById('calc-doses').textContent=ok?Math.floor(a/c).toString():'–';}
- [mg,ml,dose].forEach(function(i){i.addEventListener('input',calc);});calc();}
+  document.getElementById('calc-units').textContent=ok?r(vol*u,1):'–';
+  document.getElementById('calc-unit-label').textContent=u===10?'marks':'units';
+  document.getElementById('calc-doses').textContent=ok?r(a/c,1):'–';}
+ [mg,ml,dose,sc].forEach(function(i){i.addEventListener('input',calc);i.addEventListener('change',calc);});
+ document.getElementById('calc-go').addEventListener('click',calc);
+ document.getElementById('calc-reset').addEventListener('click',function(){mg.value='10';ml.value='2';dose.value='0.25';sc.value='100';calc();});
+ calc();}
 </script>"""
 
 CSS = """

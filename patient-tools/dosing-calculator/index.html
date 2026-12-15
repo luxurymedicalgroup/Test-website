@@ -39,6 +39,7 @@
 <a href="../../partners/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">For clinics</a>
 <a href="../../learn/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">Learn</a>
 <a href="../../about/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">About</a>
+<a href="../../patient-tools/dosing-calculator/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">Dosing calculator</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 18px">
 <a href="../../#book" style="background: linear-gradient(120deg, #8B6B2F, #C9A45C 38%, #F3DFA6 52%, #C9A45C 66%, #8B6B2F); color: #140F04; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; text-decoration: none; font-size: 14px; font-weight: 600; padding: 13px 20px; letter-spacing: 0.02em">Book free consultation</a>
@@ -54,19 +55,21 @@
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
 <form class="lux-card" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; background: #121211; border: 1px solid #2A2722; padding: 28px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Medication in vial (mg)<input type="number" id="calc-mg" value="10" step="any" min="0" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Diluent added (mL)<input type="number" id="calc-ml" value="2" step="any" min="0" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Prescribed dose (mg)<input type="number" id="calc-dose" value="0.5" step="any" min="0" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
-<span style="font-size: 12px; color: #8E8A82">Syringe scale: U-100 (100 units = 1 mL)</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Vial content: total medication in the vial (mg)<input type="number" id="calc-mg" value="10" step="any" min="0" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"><span style="font-size: 12px; color: #8E8A82">Example: 10 mg in the vial</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Total diluent added (mL)<input type="number" id="calc-ml" value="2" step="any" min="0" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"><span style="font-size: 12px; color: #8E8A82">Example: 2.0 mL bacteriostatic water</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Target dose per injection (mg)<input type="number" id="calc-dose" value="0.25" step="any" min="0" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"><span style="font-size: 12px; color: #8E8A82">Example: 0.25 mg</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Syringe or pen scale<select id="calc-scale" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"><option value="100">U-100 (1.0 mL = 100 units)</option><option value="50">U-50 (1.0 mL = 50 units)</option><option value="10">0 to 1 mL syringe marked in tenths (1.0 mL = 10 marks)</option></select><span style="font-size: 12px; color: #8E8A82">Choose how your syringe or pen is labeled</span></label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" id="calc-go" style="background: linear-gradient(120deg, #8B6B2F, #C9A45C 38%, #F3DFA6 52%, #C9A45C 66%, #8B6B2F); color: #140F04; border: 0; border-radius: 999px; font-family: Jost, system-ui, sans-serif; font-size: 14px; font-weight: 600; padding: 13px 24px; cursor: pointer">Calculate</button><button type="button" id="calc-reset" style="background: transparent; color: #F5F3EE; border: 1px solid #3A362F; border-radius: 999px; font-family: Jost, system-ui, sans-serif; font-size: 14px; padding: 13px 24px; cursor: pointer">Reset</button></div>
+<span style="font-size: 12px; color: #8E8A82">Tip: if your protocol is in mcg, convert to mg first (1,000 mcg = 1 mg).</span>
 </form>
 <div aria-live="polite" style="flex: 1 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #2A2722; border: 1px solid #2A2722; align-self: flex-start">
 <div class="lux-card" style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Concentration</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px"><span id="calc-conc">–</span></span><span style="font-size: 12px; color: #8E8A82">mg per mL</span></div>
 <div class="lux-card" style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Volume to draw</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px"><span id="calc-vol">–</span></span><span style="font-size: 12px; color: #8E8A82">mL</span></div>
-<div class="lux-card" style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">On a U-100 syringe</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px; color: #C9A45C"><span id="calc-units">–</span></span><span style="font-size: 12px; color: #8E8A82">units</span></div>
+<div class="lux-card" style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Units or marks to draw</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px; color: #C9A45C"><span id="calc-units">–</span></span><span style="font-size: 12px; color: #8E8A82"><span id="calc-unit-label">units</span></span></div>
 <div class="lux-card" style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Doses per vial</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px"><span id="calc-doses">–</span></span><span style="font-size: 12px; color: #8E8A82">approximate</span></div>
 </div>
 </div>
-<p style="margin: 0; font-size: 13px; color: #8E8A82; border-top: 1px solid #2A2722; padding-top: 18px">Educational use only, not medical advice. Products and devices vary. Verify every calculation with your provider or pharmacist. Questions: <a href="tel:+17206158162">(720) 615-8162</a>.</p>
+<p style="margin: 0; font-size: 13px; color: #8E8A82; border-top: 1px solid #2A2722; padding-top: 18px">Educational use only, not medical advice. Compounded and reconstituted products and devices vary. Always follow your prescribing instructions and verify every calculation with a licensed professional. Questions: <a href="tel:+17206158162">(720) 615-8162</a>.</p>
 </section>
 
 <footer style="width: 100%; box-sizing: border-box; background: #070708; border-top: 1px solid #2A2722; font-family: Jost, system-ui, sans-serif; color: #A8A49C; font-size: 14px; line-height: 1.6">
@@ -103,7 +106,7 @@
 <a href="../../learn/" style="color: #D9D5CC; text-decoration: none">Learning center</a>
 <a href="../../faq/" style="color: #D9D5CC; text-decoration: none">FAQ</a>
 <a target="_blank" rel="noopener" href="https://g.page/r/CUpdCh8K7G3tEAE" style="color: #D9D5CC; text-decoration: none">Google reviews</a>
-<a href="../../patient-tools/dosing-calculator/" style="color: #D9D5CC; text-decoration: none">Patient tools</a>
+<a href="../../patient-tools/dosing-calculator/" style="color: #D9D5CC; text-decoration: none">Dosing calculator</a>
 <a href="../../about/" style="color: #D9D5CC; text-decoration: none">Privacy and HIPAA notice</a>
 </nav>
 </div>
@@ -167,15 +170,19 @@ btns.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttrib
  btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
  document.querySelectorAll('a[data-topic]').forEach(function(c){c.style.display=(t==='All'||c.getAttribute('data-topic')===t)?'':'none';});});});
 var mg=document.getElementById('calc-mg');
-if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('calc-dose');
+if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('calc-dose'),sc=document.getElementById('calc-scale');
  function r(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString();}
- function calc(){var a=parseFloat(mg.value),b=parseFloat(ml.value),c=parseFloat(dose.value),ok=a>0&&b>0&&c>0;
+ function calc(){var a=parseFloat(mg.value),b=parseFloat(ml.value),c=parseFloat(dose.value),u=parseFloat(sc.value),ok=a>0&&b>0&&c>0;
   var conc=ok?a/b:0,vol=ok?c/conc:0;
   document.getElementById('calc-conc').textContent=ok?r(conc,2):'–';
   document.getElementById('calc-vol').textContent=ok?r(vol,3):'–';
-  document.getElementById('calc-units').textContent=ok?r(vol*100,1):'–';
-  document.getElementById('calc-doses').textContent=ok?Math.floor(a/c).toString():'–';}
- [mg,ml,dose].forEach(function(i){i.addEventListener('input',calc);});calc();}
+  document.getElementById('calc-units').textContent=ok?r(vol*u,1):'–';
+  document.getElementById('calc-unit-label').textContent=u===10?'marks':'units';
+  document.getElementById('calc-doses').textContent=ok?r(a/c,1):'–';}
+ [mg,ml,dose,sc].forEach(function(i){i.addEventListener('input',calc);i.addEventListener('change',calc);});
+ document.getElementById('calc-go').addEventListener('click',calc);
+ document.getElementById('calc-reset').addEventListener('click',function(){mg.value='10';ml.value='2';dose.value='0.25';sc.value='100';calc();});
+ calc();}
 </script>
 </body>
 </html>

@@ -25,19 +25,21 @@ a{color:#C9A45C}a:hover{color:#E2C68A}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
 <form style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; background: #121211; border: 1px solid #2A2722; padding: 28px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Medication in vial (mg)<input type="number" value="{{mg}}" onChange="{{setMg}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Diluent added (mL)<input type="number" value="{{ml}}" onChange="{{setMl}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Prescribed dose (mg)<input type="number" value="{{dose}}" onChange="{{setDose}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
-<span style="font-size: 12px; color: #8E8A82">Syringe scale: U-100 (100 units = 1 mL)</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Vial content: total medication in the vial (mg)<input type="number" value="{{mg}}" onChange="{{setMg}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"><span style="font-size: 12px; color: #8E8A82">Example: 10 mg in the vial</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Total diluent added (mL)<input type="number" value="{{ml}}" onChange="{{setMl}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"><span style="font-size: 12px; color: #8E8A82">Example: 2.0 mL bacteriostatic water</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Target dose per injection (mg)<input type="number" value="{{dose}}" onChange="{{setDose}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"><span style="font-size: 12px; color: #8E8A82">Example: 0.25 mg</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Syringe or pen scale<select value="{{scale}}" onChange="{{setScale}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"><option value="100">U-100 (1.0 mL = 100 units)</option><option value="50">U-50 (1.0 mL = 50 units)</option><option value="10">0 to 1 mL syringe marked in tenths (1.0 mL = 10 marks)</option></select><span style="font-size: 12px; color: #8E8A82">Choose how your syringe or pen is labeled</span></label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{calc}}" style="background: linear-gradient(120deg, #8B6B2F, #C9A45C 38%, #F3DFA6 52%, #C9A45C 66%, #8B6B2F); color: #140F04; border: 0; border-radius: 999px; font-family: Jost, system-ui, sans-serif; font-size: 14px; font-weight: 600; padding: 13px 24px; cursor: pointer">Calculate</button><button type="button" onClick="{{reset}}" style="background: transparent; color: #F5F3EE; border: 1px solid #3A362F; border-radius: 999px; font-family: Jost, system-ui, sans-serif; font-size: 14px; padding: 13px 24px; cursor: pointer">Reset</button></div>
+<span style="font-size: 12px; color: #8E8A82">Tip: if your protocol is in mcg, convert to mg first (1,000 mcg = 1 mg).</span>
 </form>
 <div aria-live="polite" style="flex: 1 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #2A2722; border: 1px solid #2A2722; align-self: flex-start">
 <div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Concentration</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px">{{conc}}</span><span style="font-size: 12px; color: #8E8A82">mg per mL</span></div>
 <div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Volume to draw</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px">{{vol}}</span><span style="font-size: 12px; color: #8E8A82">mL</span></div>
-<div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">On a U-100 syringe</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px; color: #C9A45C">{{units}}</span><span style="font-size: 12px; color: #8E8A82">units</span></div>
+<div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Units or marks to draw</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px; color: #C9A45C">{{units}}</span><span style="font-size: 12px; color: #8E8A82">{{unitLabel}}</span></div>
 <div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Doses per vial</span><span style="font-family: Cinzel, Georgia, serif; font-size: 34px">{{doses}}</span><span style="font-size: 12px; color: #8E8A82">approximate</span></div>
 </div>
 </div>
-<p style="margin: 0; font-size: 13px; color: #8E8A82; border-top: 1px solid #2A2722; padding-top: 18px">Educational use only, not medical advice. Products and devices vary. Verify every calculation with your provider or pharmacist. Questions: <a href="tel:+17206158162">(720) 615-8162</a>.</p>
+<p style="margin: 0; font-size: 13px; color: #8E8A82; border-top: 1px solid #2A2722; padding-top: 18px">Educational use only, not medical advice. Compounded and reconstituted products and devices vary. Always follow your prescribing instructions and verify every calculation with a licensed professional. Questions: <a href="tel:+17206158162">(720) 615-8162</a>.</p>
 </section>
 
 <dc-import name="Footer" hint-size="100%,380px"></dc-import>
@@ -45,19 +47,23 @@ a{color:#C9A45C}a:hover{color:#E2C68A}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { mg: '10', ml: '2', dose: '0.5' }; }
+constructor(p) { super(p); this.state = { mg: '10', ml: '2', dose: '0.25', scale: '100' }; }
 renderVals() {
-const mg = parseFloat(this.state.mg), ml = parseFloat(this.state.ml), dose = parseFloat(this.state.dose);
+const mg = parseFloat(this.state.mg), ml = parseFloat(this.state.ml), dose = parseFloat(this.state.dose), scale = parseFloat(this.state.scale);
 const ok = mg > 0 && ml > 0 && dose > 0;
 const conc = ok ? mg / ml : 0;
 const vol = ok ? dose / conc : 0;
 const fmt = (n, d) => ok ? (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toString() : '–';
 return {
-mg: this.state.mg, ml: this.state.ml, dose: this.state.dose,
+mg: this.state.mg, ml: this.state.ml, dose: this.state.dose, scale: this.state.scale,
 setMg: (e) => this.setState({ mg: e.target.value }),
 setMl: (e) => this.setState({ ml: e.target.value }),
 setDose: (e) => this.setState({ dose: e.target.value }),
-conc: fmt(conc, 2), vol: fmt(vol, 3), units: fmt(vol * 100, 1), doses: ok ? Math.floor(mg / dose).toString() : '–'
+setScale: (e) => this.setState({ scale: e.target.value }),
+calc: () => this.setState({}),
+reset: () => this.setState({ mg: '10', ml: '2', dose: '0.25', scale: '100' }),
+conc: fmt(conc, 2), vol: fmt(vol, 3), units: fmt(vol * scale, 1), unitLabel: scale === 10 ? 'marks' : 'units',
+doses: ok ? (Math.round(mg / dose * 10) / 10).toString() : '–'
 };
 }
 }
