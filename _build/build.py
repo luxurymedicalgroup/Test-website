@@ -26,6 +26,8 @@ LOGO_SRC = {
     "/_blob/ecea9d0cc1467ae0773cfae8c9caf902": "assets/video/lmg-hero.mp4",
     "/_blob/a3ffe332bf90e3cd714734f3bff5e351": "assets/img/lmg-hero-poster.jpg",
     "/_blob/ea142eea1de6aef4bd2acdf7f61f8e8e": "assets/img/lmg-clinic-partnership.jpg",
+    "/_blob/74a3ae80d644aead1860ca7fda2ef0ac": "assets/img/lmg-glp1-playbook-cover.jpg",
+    "/_blob/bb75dd2d09afe1c26d55365e1c120297": "assets/guides/lmg-glp1-strength-protein-playbook.pdf",
 }
 
 PAGES = {
@@ -82,6 +84,8 @@ PAGES["Quiz.dc.html"] = ("eligibility-quiz/", "Eligibility Quiz: Find Your Progr
     "Answer six quick questions to see which Luxury Medical Group program and membership fit your goals, then book a free consultation.")
 PAGES["Walkthrough.dc.html"] = ("membership-experience/", "A Day in Your Membership: Concierge Care, Week by Week | Luxury Medical Group",
     "See exactly how a Luxury Medical Group membership works: weekly care coordinator check-ins, cold-shipped delivery and a team that replies in 1 hour or less, 8 AM to 11 PM, 7 days a week.")
+PAGES["Guide.dc.html"] = ("glp-1-strength-guide/", "Free GLP-1 Strength & Protein Playbook (PDF) | Luxury Medical Group",
+    "Free 4-page guide for semaglutide and tirzepatide patients: daily protein targets, a beginner strength plan and a printable habit tracker.")
 CITY_PAGES = [("denver", "Denver"), ("colorado_springs", "Colorado Springs"), ("fort_collins", "Fort Collins"), ("aspen", "Aspen"), ("vail", "Vail")]
 for _slug, _name in CITY_PAGES:
     PAGES["City_%s.dc.html" % _slug] = ("locations/%s/" % _slug.replace("_", "-"),
