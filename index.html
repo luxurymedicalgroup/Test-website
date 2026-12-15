@@ -70,7 +70,7 @@
 </section>
 
 <section aria-label="Our story" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<video controls playsinline preload="metadata" poster="assets/img/lmg-launch-poster.jpg" src="assets/video/lmg-launch.mp4" style="flex: 0 1 360px; min-width: 0; width: 360px; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; border: 1px solid #2A2722; display: block"></video>
+<video autoplay muted loop playsinline controls preload="auto" poster="assets/img/lmg-launch-poster.jpg" src="assets/video/lmg-launch.mp4" style="flex: 0 1 360px; min-width: 0; width: 360px; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; border: 1px solid #2A2722; display: block"></video>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Watch</span>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 44px; line-height: 1.1">Meet Luxury Medical Group</h2>
@@ -202,6 +202,7 @@
 </footer>
 </div>
 <script>
+document.querySelectorAll('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch){p.catch(function(){});}});
 document.querySelectorAll('form[data-demo-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});
  f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.textContent='Preview only: connect this form to your booking system';});});});
 var btns=document.querySelectorAll('.topic-btn');
