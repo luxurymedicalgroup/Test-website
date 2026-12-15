@@ -82,6 +82,11 @@ PAGES["Quiz.dc.html"] = ("eligibility-quiz/", "Eligibility Quiz: Find Your Progr
     "Answer six quick questions to see which Luxury Medical Group program and membership fit your goals, then book a free consultation.")
 PAGES["Walkthrough.dc.html"] = ("membership-experience/", "A Day in Your Membership: Concierge Care, Week by Week | Luxury Medical Group",
     "See exactly how a Luxury Medical Group membership works: weekly care coordinator check-ins, cold-shipped delivery and a team that replies in 1 hour or less, 8 AM to 11 PM, 7 days a week.")
+CITY_PAGES = [("denver", "Denver"), ("colorado_springs", "Colorado Springs"), ("fort_collins", "Fort Collins"), ("aspen", "Aspen"), ("vail", "Vail")]
+for _slug, _name in CITY_PAGES:
+    PAGES["City_%s.dc.html" % _slug] = ("locations/%s/" % _slug.replace("_", "-"),
+        "Concierge Weight Loss & Peptide Therapy in %s, CO | Luxury Medical Group" % _name,
+        "Physician-guided weight loss, peptide therapy and recovery care for %s by telehealth, cold-shipped to your home. Based in Denver. Free consultation." % _name)
 NOINDEX_ALWAYS = {"Calculator.dc.html"}
 PAGES["PeptideLibrary.dc.html"] = ("peptide-library/", "Peptide Knowledge: Research & Evidence for 48 Peptides | Luxury Medical Group",
     "A guide to BPC-157, TB-500, GHK-Cu, NAD+, semaglutide, tirzepatide and more: what each is, how it works and what the research shows.")
@@ -122,7 +127,7 @@ def fix_links(markup, page_path):
         dest = PAGES[target][0]
         url = rel(page_path, dest) or "./"
         return 'href="%s%s"' % (url, frag)
-    markup = re.sub(r'href="([A-Za-z]+\.dc\.html)(#[\w-]+)?"', repl, markup)
+    markup = re.sub(r'href="([A-Za-z_]+\.dc\.html)(#[\w-]+)?"', repl, markup)
     for blob, asset in LOGO_SRC.items():
         markup = markup.replace(blob, rel(page_path, asset))
     return markup
@@ -174,7 +179,7 @@ TOPICS = ["All", "Weight management", "Peptides", "Healthy aging", "Recovery", "
 def render_page(name, markup):
     if name == "Locations.dc.html":
         tpl = template_of(markup)
-        markup = sc_for(markup, "\n".join(fill(tpl, "c", {"name": n, "line": l}) for n, l in CO))
+        markup = sc_for(markup, "\n".join(fill(tpl, "c", {"name": n, "line": l}).replace('href="#denver"', 'href="City_%s.dc.html"' % n.lower().replace(" ", "_")) for n, l in CO))
         tpl = template_of(markup)
         markup = sc_for(markup, "\n".join(fill(tpl, "s", s) for s in STATES))
     elif name == "Partners.dc.html":
@@ -278,6 +283,11 @@ def schema_for(name, path, title, desc, markup):
         graph.append({"@type": "MedicalWebPage", "headline": title, "url": url, "description": desc,
                       "dateModified": "2026-12-14", "about": about,
                       "author": {"@type": "Organization", "name": "Luxury Medical Group editorial team", "url": SITE + "/learn/"}, "publisher": {"@id": ORG["@id"]}})
+    elif name.startswith("City_"):
+        city = re.search(r" in (.*?), CO", title).group(1)
+        graph.append({"@type": "Service", "name": "Concierge weight loss and peptide therapy in %s, Colorado" % city, "provider": {"@id": ORG["@id"]},
+                      "areaServed": {"@type": "City", "name": city, "containedInPlace": {"@type": "State", "name": "Colorado"}},
+                      "availableChannel": {"@type": "ServiceChannel", "name": "Telehealth"}, "url": url})
     elif name in ("WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html", "RecoveryService.dc.html", "PerformanceService.dc.html"):
         svc = {"@type": "Service", "name": re.sub(r"\s*\|.*", "", title), "provider": {"@id": ORG["@id"]},
                "areaServed": "US", "url": url}
@@ -289,6 +299,8 @@ def schema_for(name, path, title, desc, markup):
         crumbs = [("Home", SITE + "/")]
         if path.startswith("learn/") and path != "learn/":
             crumbs.append(("Learn", SITE + "/learn/"))
+        if path.startswith("locations/") and path != "locations/":
+            crumbs.append(("Locations", SITE + "/locations/"))
         if path.startswith("peptide-library/") and path != "peptide-library/":
             crumbs.append(("Peptide knowledge", SITE + "/peptide-library/"))
         crumbs.append((re.sub(r"\s*[|:].*", "", title), url))
