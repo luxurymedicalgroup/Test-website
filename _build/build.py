@@ -17,7 +17,9 @@ SITE = "https://www.luxurymedicalgroup.com"
 LOGO_SRC = {
     "/_blob/3d86838a015f6870df5cab18a353e996": "assets/lmg-mark.png",
     "/_blob/2dfe814760a78ba187c5703c15df6102": "assets/lmg-logo-full.png",
+    "/_blob/f8046e594c42d21d82ecf526c3682204": "assets/lmg-wordmark.png",
 }
+VIDEO_URL = "https://www.luxurymedicalgroup.com/media/launch.mp4"
 
 PAGES = {
     "Main.dc.html": ("", "Concierge Weight Management & Longevity Care | Luxury Medical Group",
@@ -152,6 +154,9 @@ def render_page(name, markup):
         markup = markup.replace('<form style=', '<form data-demo-form style=')
     if name == "Main.dc.html":
         markup = markup.replace('<form style=', '<form data-demo-form style=')
+        markup, n = re.subn(r'<div data-picture-slot[^>]*>Launch video[^<]*</div>',
+            '<video controls playsinline preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #2A2722; display: block" src="VIDEO_SRC">Your browser does not support video.</video>'.replace("VIDEO_SRC", VIDEO_URL), markup)
+        assert n == 1, "video slot not found"
     if "{{" in markup:
         raise SystemExit("Unrendered template value left in %s" % name)
     return markup
