@@ -44,6 +44,10 @@ PAGES = {
         "Physician-reviewed articles on weight management, GLP-1 medicines, peptides, recovery and healthy aging."),
     "RetatrutideArticle.dc.html": ("learn/retatrutide-fda-approval-status/", "Retatrutide FDA Approval Status, Results & Availability (2026) | LMG",
         "Is retatrutide FDA approved? When it may be available, how it compares with tirzepatide and semaglutide, side effects, and options you can start today."),
+    "PeptidesArticle.dc.html": ("learn/glp-1-and-peptides-research/", "GLP-1s and Peptides: What the Research Says About Combining Them | LMG",
+        "What large trials show about combining GLP-1s with other hormone peptides, what is still early research, and how a provider decides what fits your plan."),
+    "ExerciseArticle.dc.html": ("learn/exercise-and-nutrition-on-glp-1/", "Why Exercise and Diet Matter on GLP-1s: Protect Muscle and Keep Results | LMG",
+        "How strength training and protein protect muscle on semaglutide and tirzepatide, with a simple weekly plan and protein targets."),
     "Partners.dc.html": ("partners/", "Partner with Luxury Medical Group | Peptide & GLP-1 Programs for Clinics",
         "Physician-guided peptide and GLP-1 programs for medical practices, med spas, chiropractors, red light studios, gyms and wellness businesses."),
     "Calculator.dc.html": ("patient-tools/dosing-calculator/", "Dosing Calculator for Members | Luxury Medical Group",
@@ -112,12 +116,13 @@ PARTNER_TYPES = [
     ("Corporate and first responder groups", "Wellness programs for teams and departments."),
 ]
 ARTICLES = [
+    ("Weight management", "Why exercise and diet are key to getting the most from your GLP-1", 7, "ExerciseArticle.dc.html"),
     ("Weight management", "Retatrutide: FDA approval status, results and when it may be available", 9, "RetatrutideArticle.dc.html"),
     ("Weight management", "How GLP-1 medicines work, explained by a physician", 6, None),
     ("Weight management", "What concierge weight loss costs, and what is included", 5, None),
     ("Healthy aging", "Which biomarkers matter most after 40", 7, None),
     ("Recovery", "Sleep, shift work and metabolism: what the research shows", 8, None),
-    ("Peptides", "Peptide therapy: what is proven, what is early and what is hype", 9, None),
+    ("Peptides", "GLP-1s and peptides: what the research says about using them together", 8, "PeptidesArticle.dc.html"),
     ("First responders", "A wellness plan for 24-hour shifts", 6, None),
 ]
 TOPICS = ["All", "Weight management", "Peptides", "Healthy aging", "Recovery", "First responders"]
@@ -196,9 +201,12 @@ def schema_for(name, path, title, desc, markup):
         graph += [ORG, PHYSICIAN]
     elif name == "About.dc.html":
         graph += [ORG, PHYSICIAN]
-    elif name == "RetatrutideArticle.dc.html":
+    elif name.endswith("Article.dc.html"):
+        about = {"RetatrutideArticle.dc.html": {"@type": "Drug", "name": "Retatrutide"},
+                 "PeptidesArticle.dc.html": {"@type": "MedicalTherapy", "name": "GLP-1 and peptide combination therapy"},
+                 "ExerciseArticle.dc.html": {"@type": "MedicalTherapy", "name": "Exercise and nutrition during GLP-1 treatment"}}[name]
         graph.append({"@type": "MedicalWebPage", "headline": title, "url": url, "description": desc,
-                      "dateModified": "2026-12-14", "about": {"@type": "Drug", "name": "Retatrutide"},
+                      "dateModified": "2026-12-14", "about": about,
                       "reviewedBy": {"@id": PHYSICIAN["@id"]}, "publisher": {"@id": ORG["@id"]}})
     elif name in ("WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html"):
         svc = {"@type": "Service", "name": re.sub(r"\s*\|.*", "", title), "provider": {"@id": ORG["@id"]},
@@ -370,7 +378,7 @@ def main():
         content = re.sub(r'<dc-import name="Header"[^>]*></dc-import>', header, content)
         content = re.sub(r'<dc-import name="Footer"[^>]*></dc-import>', footer, content)
         content = render_page(name, content)
-        if name != "RetatrutideArticle.dc.html":
+        if not name.endswith("Article.dc.html"):
             content = content.replace("<section", "<section data-fx", 1)
         content = fix_links(content, path)
         out_dir = os.path.join(OUT, path)

@@ -23,6 +23,8 @@ GOLD_WORDS = {
     "Learn.dc.html": "healthy aging",
     "Partners.dc.html": "Expand your possibilities.",
     "RetatrutideArticle.dc.html": "when it may be available",
+    "PeptidesArticle.dc.html": "using them together",
+    "ExerciseArticle.dc.html": "getting the most from your GLP-1",
 }
 GOLD_SPAN = ('<span style="background: linear-gradient(100deg, #8B6B2F, #F3DFA6 28%, #C9A45C 50%, #F3DFA6 72%, #8B6B2F); '
              '-webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent">%s</span>')

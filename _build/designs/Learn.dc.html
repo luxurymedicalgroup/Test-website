@@ -20,7 +20,6 @@ a{color:#C9A45C}a:hover{color:#E2C68A}
 <section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 40px; display: flex; flex-direction: column; gap: 18px">
 <span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Learning center</span>
 <h1 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 49px; line-height: 1.12; max-width: 860px; text-transform: uppercase; letter-spacing: 0.04em">Clear, physician-reviewed answers on metabolic health and <span style="background: linear-gradient(100deg, #8B6B2F, #F3DFA6 28%, #C9A45C 50%, #F3DFA6 72%, #8B6B2F); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent">healthy aging</span></h1>
-<p style="margin: 0; font-size: 18px; color: #D9D5CC; max-width: 760px">Every article is reviewed by our medical director, dated and linked to its sources. We separate established evidence from early research.</p>
 <div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px">
 <sc-for list="{{topics}}" as="t" hint-placeholder-count="6">
 <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.name}}</button>
@@ -57,12 +56,13 @@ class Component extends DCLogic {
 constructor(p) { super(p); this.state = { topic: 'All' }; }
 renderVals() {
 const articles = [
+{ topic: 'Weight management', title: 'Why exercise and diet are key to getting the most from your GLP-1', read: 7, href: 'ExerciseArticle.dc.html' },
 { topic: 'Weight management', title: 'Retatrutide: FDA approval status, results and when it may be available', read: 9, href: 'RetatrutideArticle.dc.html' },
 { topic: 'Weight management', title: 'How GLP-1 medicines work, explained by a physician', read: 6 },
 { topic: 'Weight management', title: 'What concierge weight loss costs, and what is included', read: 5 },
 { topic: 'Healthy aging', title: 'Which biomarkers matter most after 40', read: 7 },
 { topic: 'Recovery', title: 'Sleep, shift work and metabolism: what the research shows', read: 8 },
-{ topic: 'Peptides', title: 'Peptide therapy: what is proven, what is early and what is hype', read: 9 },
+{ topic: 'Peptides', title: 'GLP-1s and peptides: what the research says about using them together', read: 8, href: 'PeptidesArticle.dc.html' },
 { topic: 'First responders', title: 'A wellness plan for 24-hour shifts', read: 6 }
 ];
 const names = ['All', 'Weight management', 'Peptides', 'Healthy aging', 'Recovery', 'First responders'];
