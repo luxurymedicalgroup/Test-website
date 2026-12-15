@@ -18,8 +18,12 @@ LOGO_SRC = {
     "/_blob/3d86838a015f6870df5cab18a353e996": "assets/lmg-mark.png",
     "/_blob/2dfe814760a78ba187c5703c15df6102": "assets/lmg-logo-full.png",
     "/_blob/f8046e594c42d21d82ecf526c3682204": "assets/lmg-wordmark.png",
+    "/_blob/57f957bdc34ee36ccad8e4ee19ca49cc": "assets/img/dr-hill.jpg",
+    "/_blob/13305fa522bec8fc082ffa58e23d450f": "assets/img/chandler-phillips.jpg",
+    "/_blob/da8242336dd13aecc0f62bb63ebee4f0": "assets/img/nicole-reinhardt.jpg",
+    "/_blob/18463938aed40ed22696727bdc1ecf2a": "assets/img/lmg-launch-poster.jpg",
+    "/_blob/9fad73bf716936d8ea61ed299ac42d35": "assets/video/lmg-launch.mp4",
 }
-VIDEO_URL = "https://www.luxurymedicalgroup.com/media/launch.mp4"
 
 PAGES = {
     "Main.dc.html": ("", "Concierge Weight Management & Longevity Care | Luxury Medical Group",
@@ -154,9 +158,6 @@ def render_page(name, markup):
         markup = markup.replace('<form style=', '<form data-demo-form style=')
     if name == "Main.dc.html":
         markup = markup.replace('<form style=', '<form data-demo-form style=')
-        markup, n = re.subn(r'<div data-picture-slot[^>]*>Launch video[^<]*</div>',
-            '<video controls playsinline preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #2A2722; display: block" src="VIDEO_SRC">Your browser does not support video.</video>'.replace("VIDEO_SRC", VIDEO_URL), markup)
-        assert n == 1, "video slot not found"
     if "{{" in markup:
         raise SystemExit("Unrendered template value left in %s" % name)
     return markup
@@ -295,6 +296,7 @@ def main():
     with open(os.path.join(OUT, "assets", "site.css"), "w") as f:
         f.write(CSS)
     for asset in LOGO_SRC.values():
+        os.makedirs(os.path.dirname(os.path.join(OUT, asset)), exist_ok=True)
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), asset), os.path.join(OUT, asset))
     for name, (path, title, desc) in PAGES.items():
         content = body_of(read(name))
