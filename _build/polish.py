@@ -26,6 +26,7 @@ GOLD_WORDS = {
     "PeptidesArticle.dc.html": "using them together",
     "ExerciseArticle.dc.html": "getting the most from your GLP-1",
     "RecoveryService.dc.html": "physician-guided recovery plan",
+    "PeptideLibrary.dc.html": "every peptide we offer",
     "PeptidesRecoveryArticle.dc.html": "how they may support healing",
 }
 GOLD_SPAN = ('<span style="background: linear-gradient(100deg, #8B6B2F, #F3DFA6 28%, #C9A45C 50%, #F3DFA6 72%, #8B6B2F); '

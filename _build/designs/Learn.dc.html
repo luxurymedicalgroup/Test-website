@@ -56,17 +56,20 @@ class Component extends DCLogic {
 constructor(p) { super(p); this.state = { topic: 'All' }; }
 renderVals() {
 const articles = [
+{ topic: 'Guides', title: 'Semaglutide vs tirzepatide: which works better for weight loss?', read: 7, href: 'SemaVsTirzArticle.dc.html' },
+{ topic: 'Guides', title: 'How much does concierge medical weight loss cost in 2026?', read: 6, href: 'WeightLossCostArticle.dc.html' },
+{ topic: 'Guides', title: 'How much does peptide therapy cost?', read: 5, href: 'PeptideCostArticle.dc.html' },
+{ topic: 'Guides', title: 'Concierge weight loss vs GLP-1 telehealth apps: what is the difference?', read: 5, href: 'ConciergeVsAppsArticle.dc.html' },
+{ topic: 'Recovery', title: 'BPC-157 vs TB-500: differences, research and how they are used', read: 6, href: 'BPCvsTBArticle.dc.html' },
+{ topic: 'First responders', title: 'Shift work, sleep and metabolism: a health plan for first responders', read: 6, href: 'FRShiftWorkArticle.dc.html' },
+{ topic: 'First responders', title: 'Recovering from duty injuries: a guide for police, fire and EMS', read: 5, href: 'FRInjuryArticle.dc.html' },
+{ topic: 'First responders', title: 'Building a department wellness program for first responders', read: 5, href: 'FRDeptArticle.dc.html' },
 { topic: 'Weight management', title: 'Why exercise and diet are key to getting the most from your GLP-1', read: 7, href: 'ExerciseArticle.dc.html' },
 { topic: 'Weight management', title: 'Retatrutide: FDA approval status, results and when it may be available', read: 9, href: 'RetatrutideArticle.dc.html' },
-{ topic: 'Weight management', title: 'How GLP-1 medicines work, explained by a physician', read: 6 },
-{ topic: 'Weight management', title: 'What concierge weight loss costs, and what is included', read: 5 },
-{ topic: 'Healthy aging', title: 'Which biomarkers matter most after 40', read: 7 },
 { topic: 'Recovery', title: 'Peptides and injury recovery: how they may support healing and what the research shows', read: 11, href: 'PeptidesRecoveryArticle.dc.html' },
-{ topic: 'Recovery', title: 'Sleep, shift work and metabolism: what the research shows', read: 8 },
 { topic: 'Peptides', title: 'GLP-1s and peptides: what the research says about using them together', read: 8, href: 'PeptidesArticle.dc.html' },
-{ topic: 'First responders', title: 'A wellness plan for 24-hour shifts', read: 6 }
 ];
-const names = ['All', 'Weight management', 'Peptides', 'Healthy aging', 'Recovery', 'First responders'];
+const names = ['All', 'Guides', 'Weight management', 'Peptides', 'Healthy aging', 'Recovery', 'First responders'];
 const cur = this.state.topic;
 const topics = names.map((n) => {
 const on = n === cur;

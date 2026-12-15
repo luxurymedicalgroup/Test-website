@@ -52,16 +52,49 @@ PAGES = {
         "Physician-guided injury recovery for athletes, first responders and active adults: evaluation, a return-to-activity plan, nutrition, sleep and provider-reviewed peptide options."),
     "PeptidesRecoveryArticle.dc.html": ("learn/peptides-injury-recovery/", "How Peptides May Support Injury Healing: BPC-157, TB-500 & GHK-Cu Research | LMG",
         "How BPC-157, thymosin beta-4 (TB-500) and GHK-Cu are thought to support tissue repair, what animal and human studies show, and what is proven to speed recovery."),
+    "PerformanceService.dc.html": ("performance/", "Performance Optimization | Physician-Guided Energy, Strength & Body Composition | LMG",
+        "Physician-guided performance plans for athletes, executives and first responders: evaluation, optional labs, strength, nutrition, sleep and provider-reviewed peptides."),
+    "FAQHub.dc.html": ("faq/", "Frequently Asked Questions | Luxury Medical Group",
+        "47 answers about Luxury Medical Group: pricing, weight management, GLP-1s, peptides, injury recovery, cold shipping, locations and membership."),
+    "SemaVsTirzArticle.dc.html": ("learn/semaglutide-vs-tirzepatide/", "Semaglutide vs Tirzepatide (2026): Results, Side Effects & Cost | LMG",
+        "Tirzepatide produced 20.2% vs 13.7% weight loss in the head-to-head SURMOUNT-5 trial. Compare mechanism, side effects and 2026 cash prices."),
+    "WeightLossCostArticle.dc.html": ("learn/concierge-weight-loss-cost/", "How Much Does Concierge Weight Loss Cost in 2026? | Luxury Medical Group",
+        "Concierge medical weight loss pricing from $179 to $999 per month, what is included, how it compares with brand self-pay prices and what to ask."),
+    "PeptideCostArticle.dc.html": ("learn/peptide-therapy-cost/", "How Much Does Peptide Therapy Cost? | Luxury Medical Group",
+        "Peptide therapy memberships from $499 to $999 per month, what drives cost and how to judge peptide quality and evidence."),
+    "ConciergeVsAppsArticle.dc.html": ("learn/concierge-vs-glp-1-apps/", "Concierge Weight Loss vs GLP-1 Telehealth Apps | Luxury Medical Group",
+        "How concierge medical weight loss compares with GLP-1 telehealth apps on care team, check-ins, scope and price."),
+    "BPCvsTBArticle.dc.html": ("learn/bpc-157-vs-tb-500/", "BPC-157 vs TB-500: Differences, Research & Status | Luxury Medical Group",
+        "How BPC-157 and TB-500 differ, what animal and human research shows, whether they are combined and their 2026 regulatory status."),
+    "FRShiftWorkArticle.dc.html": ("learn/first-responder-shift-work-sleep/", "Shift Work, Sleep & Metabolism for First Responders | Luxury Medical Group",
+        "How night and rotating shifts affect sleep, weight and metabolism, and a practical health plan for police, fire and EMS."),
+    "FRInjuryArticle.dc.html": ("learn/first-responder-injury-recovery/", "Recovering From Duty Injuries: Police, Fire & EMS Guide | Luxury Medical Group",
+        "The most common first responder injuries and what speeds recovery: diagnosis, progressive loading, sleep, nutrition and return-to-duty planning."),
+    "FRDeptArticle.dc.html": ("learn/first-responder-department-wellness/", "Building a First Responder Department Wellness Program | Luxury Medical Group",
+        "The components of a confidential, non-punitive first responder wellness program and how Luxury Medical Group supports departments."),
     "Partners.dc.html": ("partners/", "Partner with Luxury Medical Group | Peptide & GLP-1 Programs for Clinics",
         "Physician-guided peptide and GLP-1 programs for medical practices, med spas, chiropractors, red light studios, gyms and wellness businesses."),
     "Calculator.dc.html": ("patient-tools/dosing-calculator/", "Dosing Calculator for Members | Luxury Medical Group",
         "Converts a provider-prescribed dose into volume and syringe units. For current members only."),
 }
 NOINDEX_ALWAYS = {"Calculator.dc.html"}
+PAGES["PeptideLibrary.dc.html"] = ("peptide-library/", "Peptide Library: Research, Evidence & Status for 48 Peptides | Luxury Medical Group",
+    "An evidence-graded guide to BPC-157, TB-500, GHK-Cu, NAD+, semaglutide, tirzepatide and more: what each is, how it works, research and regulatory status.")
+_man = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "peptides", "manifest.json")
+if os.path.exists(_man):
+    for _m in json.load(open(_man)):
+        PAGES[_m["file"]] = ("peptide-library/%s/" % _m["slug"], "%s: What It Is, How It Works & Research | LMG Peptide Library" % _m["name"],
+                             _m["desc"] if len(_m["desc"]) < 150 else _m["desc"][:147].rsplit(" ", 1)[0] + "...")
+
+
+PEP_DIR = os.path.join(os.path.dirname(os.path.abspath(SRC)), "peptides")
 
 
 def read(name):
-    with open(os.path.join(SRC, name), encoding="utf-8") as f:
+    path = os.path.join(SRC, name)
+    if not os.path.exists(path):
+        path = os.path.join(PEP_DIR, name)
+    with open(path, encoding="utf-8") as f:
         return f.read()
 
 
@@ -144,6 +177,9 @@ def render_page(name, markup):
         markup = sc_for(markup, "\n".join(fill(tpl, "t", {"name": n, "line": l}) for n, l in PARTNER_TYPES))
         markup = markup.replace('<form style=', '<form data-demo-form style=')
     elif name == "Learn.dc.html":
+        src_js = read("Learn.dc.html")
+        TOPICS[:] = re.findall(r"'([^']+)'", re.search(r"const names = \[(.*?)\];", src_js).group(1))
+        ARTICLES[:] = [(t, ti, int(r), h) for t, ti, r, h in re.findall(r"\{ topic: '([^']+)', title: '([^']+)', read: (\d+), href: '([^']+)' \}", src_js)]
         btn_tpl = template_of(markup)
         btns = []
         for t in TOPICS:
@@ -223,15 +259,19 @@ def schema_for(name, path, title, desc, markup):
         graph += [ORG, PHYSICIAN]
     elif name == "About.dc.html":
         graph += [ORG, PHYSICIAN]
+    elif name.startswith("Pep_"):
+        graph.append({"@type": "MedicalWebPage", "headline": title, "url": url, "description": desc, "dateModified": "2026-12-14",
+                      "about": {"@type": "Drug", "name": re.sub(r":.*", "", title)},
+                      "author": {"@type": "Organization", "name": "Luxury Medical Group editorial team"}, "publisher": {"@id": ORG["@id"]}})
     elif name.endswith("Article.dc.html"):
         about = {"RetatrutideArticle.dc.html": {"@type": "Drug", "name": "Retatrutide"},
                  "PeptidesArticle.dc.html": {"@type": "MedicalTherapy", "name": "GLP-1 and peptide combination therapy"},
                  "ExerciseArticle.dc.html": {"@type": "MedicalTherapy", "name": "Exercise and nutrition during GLP-1 treatment"},
-                 "PeptidesRecoveryArticle.dc.html": {"@type": "MedicalTherapy", "name": "Peptides in soft-tissue injury recovery"}}[name]
+                 "PeptidesRecoveryArticle.dc.html": {"@type": "MedicalTherapy", "name": "Peptides in soft-tissue injury recovery"}}.get(name, {"@type": "Thing", "name": re.sub(r"\s*[|:(].*", "", title)})
         graph.append({"@type": "MedicalWebPage", "headline": title, "url": url, "description": desc,
                       "dateModified": "2026-12-14", "about": about,
                       "author": {"@type": "Organization", "name": "Luxury Medical Group editorial team", "url": SITE + "/learn/"}, "publisher": {"@id": ORG["@id"]}})
-    elif name in ("WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html", "RecoveryService.dc.html"):
+    elif name in ("WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html", "RecoveryService.dc.html", "PerformanceService.dc.html"):
         svc = {"@type": "Service", "name": re.sub(r"\s*\|.*", "", title), "provider": {"@id": ORG["@id"]},
                "areaServed": "US", "url": url}
         if name == "Memberships.dc.html":
@@ -242,6 +282,8 @@ def schema_for(name, path, title, desc, markup):
         crumbs = [("Home", SITE + "/")]
         if path.startswith("learn/") and path != "learn/":
             crumbs.append(("Learn", SITE + "/learn/"))
+        if path.startswith("peptide-library/") and path != "peptide-library/":
+            crumbs.append(("Peptide library", SITE + "/peptide-library/"))
         crumbs.append((re.sub(r"\s*[|:].*", "", title), url))
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
@@ -441,7 +483,7 @@ def main():
         content = re.sub(r'<dc-import name="Header"[^>]*></dc-import>', header, content)
         content = re.sub(r'<dc-import name="Footer"[^>]*></dc-import>', footer, content)
         content = render_page(name, content)
-        if not name.endswith("Article.dc.html"):
+        if not name.endswith("Article.dc.html") and not name.startswith("Pep_") and name != "FAQHub.dc.html":
             content = content.replace("<section", "<section data-fx", 1)
         content = fix_links(content, path)
         content = tag_cards(content)
