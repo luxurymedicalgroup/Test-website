@@ -310,7 +310,7 @@ GROUPS = [
         ("What is Luxury Medical Group?", "A cash-pay concierge wellness clinic based in Denver, Colorado, offering physician-guided weight management, peptide therapy, hormone support and injury recovery by telehealth in all 50 states and internationally where legally permitted."),
         ("How do I get started?", "Book a free consultation. Our team reviews your goals and history, a provider confirms eligibility, and your plan begins with weekly care coordinator check-ins."),
         ("Is the consultation free?", "Yes. The first consultation is free and carries no obligation."),
-        ("Do you have a physical clinic?", "We are headquartered in Denver, Colorado, and care is delivered by telehealth."),
+        ("Do you have a physical clinic?", "We are based in Denver, Colorado, and serve patients nationwide through telehealth."),
         ("Who is the medical director?", "Dr. James O. Hill II, DO, a board-certified emergency physician."),
         ("Who founded Luxury Medical Group?", "Chandler Phillips, a former law enforcement officer with SWAT experience, and Nicole Reinhardt, who brings a background in personal training and nutrition coaching. Both are Certified Peptide Specialists."),
         ('What makes concierge care different?', 'You work with one dedicated physician-led team, get weekly check-ins and have direct access when questions come up, instead of a rotating clinician pool.'),
@@ -357,7 +357,7 @@ GROUPS = [
     ]),
     ("Shipping and locations", [
         ("How do I receive my treatment?", "Every order is cold-shipped directly to your home in temperature-controlled packaging."),
-        ("Which states do you serve?", "All 50 states by telehealth, from our Denver headquarters."),
+        ("Which states do you serve?", "All 50 states by telehealth. We are based in Denver, Colorado."),
         ("Do you serve international clients?", "Yes, where legally permitted. Our team confirms what we can offer in your country before you begin."),
         ("Which Colorado cities do you serve?", "Denver, Colorado Springs, Fort Collins, Aspen, Vail and the rest of Colorado."),
     ]),

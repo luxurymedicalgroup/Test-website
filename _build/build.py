@@ -143,7 +143,7 @@ def fill(tpl, var, item):
 
 
 STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming']
-CO = [("Denver", "Headquarters and telehealth"), ("Colorado Springs", "El Paso County"), ("Fort Collins", "Larimer County"), ("Aspen", "Pitkin County"), ("Vail", "Eagle County")]
+CO = [("Denver", "Our home base, served by telehealth"), ("Colorado Springs", "El Paso County"), ("Fort Collins", "Larimer County"), ("Aspen", "Pitkin County"), ("Vail", "Eagle County")]
 PARTNER_TYPES = [
     ("Medical and family practices", "Add metabolic and longevity care without building it in-house."),
     ("Med spas", "Pair aesthetic services with physician-guided wellness."),
