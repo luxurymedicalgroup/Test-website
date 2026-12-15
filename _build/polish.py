@@ -25,7 +25,7 @@ GOLD_WORDS = {
     "RetatrutideArticle.dc.html": "when it may be available",
     "PeptidesArticle.dc.html": "using them together",
     "ExerciseArticle.dc.html": "getting the most from your GLP-1",
-    "RecoveryService.dc.html": "physician-guided recovery plan",
+    "RecoveryService.dc.html": "team-guided recovery plan",
     "PeptideLibrary.dc.html": "every peptide we offer",
     "PeptidesRecoveryArticle.dc.html": "how they may support healing",
 }

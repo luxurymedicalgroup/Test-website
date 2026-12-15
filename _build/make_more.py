@@ -227,7 +227,7 @@ body = "\n\n".join([
         "<strong>Strength train twice a week.</strong> Muscle protects metabolism and reduces injury risk.",
         "<strong>Know your numbers.</strong> Waist, blood pressure, blood sugar and lipids reveal risk early."]),
     H2.format(id="lmg", t="How Luxury Medical Group helps"),
-    P.format(t="Founded by a former SWAT officer, our first responder program offers 20% off every membership, telehealth visits and messaging that fit nights and rotations, weekly care coordinator check-ins, and physician-guided weight and metabolic care."),
+    P.format(t="Founded by a former SWAT officer, our first responder program offers 20% off every membership, telehealth visits and messaging that fit nights and rotations, weekly care coordinator check-ins, and Luxury Medical Group team-guided weight and metabolic care."),
 ])
 faqs = [
     ("Does shift work cause weight gain?", "Research links night and rotating shifts to higher rates of obesity and abdominal fat, partly through disrupted sleep, appetite hormones and eating patterns."),
@@ -283,7 +283,7 @@ body = "\n\n".join([
     P.format(t="The Wellness-Fitness Initiative framework includes five components:"),
     ul(["Medical evaluation", "Physical fitness", "Rehabilitation and injury prevention", "Behavioral health", "Data collection to measure results"]),
     H2.format(id="lmg", t="How Luxury Medical Group supports departments"),
-    ul(["Physician-guided weight, metabolic and recovery care for members who opt in.",
+    ul(["Team-guided weight, metabolic and recovery care for members who opt in.",
         "Confidential care: individual health information is never shared with the department.",
         "Shift-friendly telehealth and weekly care coordinator check-ins.",
         "20% off memberships for eligible first responders and veterans."]),
@@ -307,7 +307,7 @@ fix("FRDeptArticle.dc.html")
 # ======================= 9. FAQ hub =======================
 GROUPS = [
     ("Getting started", [
-        ("What is Luxury Medical Group?", "A cash-pay concierge wellness clinic based in Denver, Colorado, offering physician-guided weight management, peptide therapy, hormone support and injury recovery by telehealth in all 50 states and internationally where legally permitted."),
+        ("What is Luxury Medical Group?", "A cash-pay concierge wellness clinic based in Denver, Colorado, offering team-guided weight management, peptide therapy, hormone support and injury recovery by telehealth in all 50 states and internationally where legally permitted."),
         ("How do I get started?", "Book a free consultation. Our team reviews your goals and history, a provider confirms eligibility, and your plan begins with weekly care coordinator check-ins."),
         ("Is the consultation free?", "Yes. The first consultation is free and carries no obligation."),
         ("Do you have a physical clinic?", "We are based in Denver, Colorado, and serve patients nationwide through telehealth."),
@@ -351,7 +351,7 @@ GROUPS = [
     ("Injury recovery and performance", [
         ("What injuries do you help with?", "Tendon, ligament and muscle injuries, post-surgery recovery alongside your surgeon's plan, joint discomfort and training or duty wear-and-tear."),
         ("Do I still need physical therapy?", "In most cases, yes. Progressive loading is the best-proven treatment for tendon and muscle injuries. Your physical therapist or chiropractor is welcome to contact our team."),
-        ("What is performance optimization?", "Physician-guided plans for energy, strength, endurance and body composition, built for athletes, executives and first responders."),
+        ("What is performance optimization?", "Luxury Medical Group team-guided plans for energy, strength, endurance and body composition, built for athletes, executives and first responders."),
         ('Can you help after surgery?', "Yes, alongside your surgeon's plan. We do not change post-surgical instructions without your surgical team."),
         ('Do you work with athletes?', 'Yes. We build recovery and performance plans for competitive and recreational athletes.'),
     ]),

@@ -32,15 +32,15 @@ LOGO_SRC = {
 
 PAGES = {
     "Main.dc.html": ("", "Concierge Weight Management & Longevity Care | Luxury Medical Group",
-        "Physician-guided weight management, peptide therapy and hormone support by telehealth nationwide, cold-shipped to your home. Based in Denver, Colorado. Book a free consultation."),
-    "WeightManagement.dc.html": ("medical-weight-loss/", "Medical Weight Loss by Telehealth | Physician-Guided | Luxury Medical Group",
-        "Physician-guided medical weight management with GLP-1 medicine when clinically appropriate, monthly check-ins and concierge support. Nationwide from Denver."),
+        "Team-guided weight management, peptide therapy and hormone support by telehealth nationwide, cold-shipped to your home. Based in Denver, Colorado. Book a free consultation."),
+    "WeightManagement.dc.html": ("medical-weight-loss/", "Medical Weight Loss by Telehealth | Team-Guided | Luxury Medical Group",
+        "Team-guided medical weight management with GLP-1 medicine when clinically appropriate, monthly check-ins and concierge support. Nationwide from Denver."),
     "Memberships.dc.html": ("memberships-pricing/", "Concierge Wellness Membership Pricing ($499-$999/mo) | Luxury Medical Group",
         "Compare Luxury Medical Group memberships from $499 to $999 per month. Provider evaluation, weekly care coordinator check-ins and concierge support. Lab panel: one-time $300."),
     "About.dc.html": ("about/", "About Us and Our Physician | Luxury Medical Group",
         "Meet Dr. James O. Hill II, DO, medical director, and founders Chandler Phillips and Nicole Reinhardt of Luxury Medical Group in Denver, Colorado."),
     "FirstResponders.dc.html": ("first-responders/", "First Responder Wellness Program | 20% Off | Luxury Medical Group",
-        "Physician-guided wellness for police, fire, EMS, dispatch, corrections and veterans, with 20% off memberships. Founded by a former SWAT officer."),
+        "Team-guided wellness for police, fire, EMS, dispatch, corrections and veterans, with 20% off memberships. Founded by a former SWAT officer."),
     "Locations.dc.html": ("locations/", "Locations: Colorado, All 50 States & International | Luxury Medical Group",
         "Based in Denver and serving Colorado Springs, Fort Collins, Aspen, Vail, all 50 states by telehealth, and international clients where legally permitted."),
     "Learn.dc.html": ("learn/", "Learning Center: Metabolic Health and Healthy Aging | Luxury Medical Group",
@@ -51,12 +51,12 @@ PAGES = {
         "What large trials show about combining GLP-1s with other hormone peptides, what is still early research, and how a provider decides what fits your plan."),
     "ExerciseArticle.dc.html": ("learn/exercise-and-nutrition-on-glp-1/", "Why Exercise and Diet Matter on GLP-1s: Protect Muscle and Keep Results | LMG",
         "How strength training and protein protect muscle on semaglutide and tirzepatide, with a simple weekly plan and protein targets."),
-    "RecoveryService.dc.html": ("injury-recovery/", "Injury Recovery & Peptide Therapy | Physician-Guided | Luxury Medical Group",
-        "Physician-guided injury recovery for athletes, first responders and active adults: evaluation, a return-to-activity plan, nutrition, sleep and peptide options reviewed by your peptide specialist."),
+    "RecoveryService.dc.html": ("injury-recovery/", "Injury Recovery & Peptide Therapy | Team-Guided | Luxury Medical Group",
+        "Team-guided injury recovery for athletes, first responders and active adults: evaluation, a return-to-activity plan, nutrition, sleep and peptide options reviewed by your peptide specialist."),
     "PeptidesRecoveryArticle.dc.html": ("learn/peptides-injury-recovery/", "How Peptides May Support Injury Healing: BPC-157, TB-500 & GHK-Cu Research | LMG",
         "How BPC-157, thymosin beta-4 (TB-500) and GHK-Cu are thought to support tissue repair, what animal and human studies show, and what is proven to speed recovery."),
-    "PerformanceService.dc.html": ("performance/", "Performance Optimization | Physician-Guided Energy, Strength & Body Composition | LMG",
-        "Physician-guided performance plans for athletes, executives and first responders: evaluation, optional labs, strength, nutrition, sleep and peptides reviewed by your peptide specialist."),
+    "PerformanceService.dc.html": ("performance/", "Performance Optimization | Team-Guided Energy, Strength & Body Composition | LMG",
+        "Luxury Medical Group team-guided performance plans for athletes, executives and first responders: evaluation, optional labs, strength, nutrition, sleep and peptides reviewed by your peptide specialist."),
     "FAQHub.dc.html": ("faq/", "Frequently Asked Questions | Luxury Medical Group",
         "47 answers about Luxury Medical Group: pricing, weight management, GLP-1s, peptides, injury recovery, cold shipping, locations and membership."),
     "SemaVsTirzArticle.dc.html": ("learn/semaglutide-vs-tirzepatide/", "Semaglutide vs Tirzepatide (2026): Results, Side Effects & Cost | LMG",
@@ -80,7 +80,7 @@ PAGES = {
     "FRDeptArticle.dc.html": ("learn/first-responder-department-wellness/", "Building a First Responder Department Wellness Program | Luxury Medical Group",
         "The components of a confidential, non-punitive first responder wellness program and how Luxury Medical Group supports departments."),
     "Partners.dc.html": ("partners/", "Partner with Luxury Medical Group | Peptide & GLP-1 Programs for Clinics",
-        "Physician-guided peptide and GLP-1 programs for medical practices, med spas, chiropractors, red light studios, gyms and wellness businesses."),
+        "Team-guided peptide and GLP-1 programs for medical practices, med spas, chiropractors, red light studios, gyms and wellness businesses."),
     "Calculator.dc.html": ("patient-tools/dosing-calculator/", "Dosing Calculator for Members | Luxury Medical Group",
         "Converts a provider-prescribed dose into volume and syringe units. For current members only."),
 }
@@ -94,7 +94,7 @@ CITY_PAGES = [("denver", "Denver"), ("colorado_springs", "Colorado Springs"), ("
 for _slug, _name in CITY_PAGES:
     PAGES["City_%s.dc.html" % _slug] = ("locations/%s/" % _slug.replace("_", "-"),
         "Concierge Weight Loss & Peptide Therapy in %s, CO | Luxury Medical Group" % _name,
-        "Physician-guided weight loss, peptide therapy and recovery care for %s by telehealth, cold-shipped to your home. Based in Denver. Free consultation." % _name)
+        "Luxury Medical Group team-guided weight loss, peptide therapy and recovery care for %s by telehealth, cold-shipped to your home. Based in Denver. Free consultation." % _name)
 NOINDEX_ALWAYS = {"Calculator.dc.html"}
 PAGES["PeptideLibrary.dc.html"] = ("peptide-library/", "Peptide Knowledge: Research & Evidence for 48 Peptides | Luxury Medical Group",
     "A guide to BPC-157, TB-500, GHK-Cu, NAD+, semaglutide, tirzepatide and more: what each is, how it works and what the research shows.")
@@ -164,7 +164,7 @@ STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Conne
 CO = [("Denver", "Our home base, served by telehealth"), ("Colorado Springs", "El Paso County"), ("Fort Collins", "Larimer County"), ("Aspen", "Pitkin County"), ("Vail", "Eagle County")]
 PARTNER_TYPES = [
     ("Medical and family practices", "Add metabolic and longevity care without building it in-house."),
-    ("Med spas", "Pair aesthetic services with physician-guided wellness."),
+    ("Med spas", "Pair aesthetic services with Luxury Medical Group team-guided wellness."),
     ("Chiropractors and physical therapists", "Support recovery and body composition for your patients."),
     ("Red light and recovery studios", "Extend your recovery offering with clinical care."),
     ("Gyms, Pilates and private clubs", "Give members a trusted medical partner."),
@@ -615,7 +615,7 @@ def main():
         else:
             f.write("# Preview build: keep crawlers out. Run build.py --production for the live site.\nUser-agent: *\nDisallow: /\n")
     with open(os.path.join(OUT, "llms.txt"), "w") as f:
-        f.write("# Luxury Medical Group\n\n> Physician-guided concierge wellness clinic based in Denver, Colorado, providing medical weight management, peptide therapy and hormone support by telehealth across the United States and internationally where legally permitted. Orders are cold-shipped to patients' homes. Medical director: Dr. James O. Hill II, DO. Memberships $499-$999 per month; lab panel is a one-time $300 purchase. Cash-pay.\n\n## Key pages\n")
+        f.write("# Luxury Medical Group\n\n> Team-guided concierge wellness clinic based in Denver, Colorado, providing medical weight management, peptide therapy and hormone support by telehealth across the United States and internationally where legally permitted. Orders are cold-shipped to patients' homes. Medical director: Dr. James O. Hill II, DO. Memberships $499-$999 per month; lab panel is a one-time $300 purchase. Cash-pay.\n\n## Key pages\n")
         for n, (p, t, d) in PAGES.items():
             if n in NOINDEX_ALWAYS:
                 continue
