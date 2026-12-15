@@ -8,18 +8,18 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0B0B0C}
 a{color:#C9A45C}a:hover{color:#E2C68A}
 </style>
 </helmet>
-<div style="background: #0B0B0C; color: #F5F3EE; font-family: Inter, sans-serif; line-height: 1.6">
+<div style="background: #0B0B0C; color: #F5F3EE; font-family: Jost, system-ui, sans-serif; line-height: 1.6">
 <dc-import name="Header" hint-size="100%,88px"></dc-import>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 40px; display: flex; flex-direction: column; gap: 18px">
 <span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Learning center</span>
-<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 60px; line-height: 1.05; max-width: 860px">Clear, physician-reviewed answers on metabolic health and healthy aging</h1>
+<h1 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 49px; line-height: 1.12; max-width: 860px; text-transform: uppercase; letter-spacing: 0.04em">Clear, physician-reviewed answers on metabolic health and <span style="background: linear-gradient(100deg, #8B6B2F, #F3DFA6 28%, #C9A45C 50%, #F3DFA6 72%, #8B6B2F); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent">healthy aging</span></h1>
 <p style="margin: 0; font-size: 18px; color: #D9D5CC; max-width: 760px">Every article is reviewed by our medical director, dated and linked to its sources. We separate established evidence from early research.</p>
 <div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px">
 <sc-for list="{{topics}}" as="t" hint-placeholder-count="6">
@@ -32,7 +32,7 @@ a{color:#C9A45C}a:hover{color:#E2C68A}
 <sc-for list="{{shown}}" as="a" hint-placeholder-count="6">
 <a href="{{a.href}}" style="text-decoration: none; color: #F5F3EE; display: flex; flex-direction: column; gap: 12px; border: 1px solid #2A2722; padding: 28px; background: #121211">
 <span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">{{a.topic}}</span>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; line-height: 1.2">{{a.title}}</h2>
+<h2 data-polished style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2">{{a.title}}</h2>
 <span style="color: #A8A49C; font-size: 14px">Reviewed by Dr. James O. Hill II, DO · {{a.read}} min read</span>
 </a>
 </sc-for>
@@ -40,11 +40,11 @@ a{color:#C9A45C}a:hover{color:#E2C68A}
 
 <section style="background: #121211; border-top: 1px solid #2A2722; border-bottom: 1px solid #2A2722">
 <div style="max-width: 900px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 36px">The LMG Letter</h2>
+<h2 data-polished style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 31px">The LMG Letter</h2>
 <p style="margin: 0; color: #A8A49C">One thoughtful email a month on metabolic health and longevity. No spam. Unsubscribe anytime.</p>
 <form style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%">
 <label style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Email address<input type="email" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 15px"></label>
-<button type="button" style="align-self: flex-end; background: #C9A45C; color: #0B0B0C; border: 0; font-weight: 600; font-size: 15px; padding: 16px 26px; cursor: pointer">Subscribe</button>
+<button type="button" style="align-self: flex-end; background: linear-gradient(120deg, #8B6B2F, #C9A45C 38%, #F3DFA6 52%, #C9A45C 66%, #8B6B2F); color: #140F04; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; border: 0; font-weight: 600; font-size: 15px; padding: 16px 26px; cursor: pointer">Subscribe</button>
 </form>
 </div>
 </section>
@@ -70,7 +70,7 @@ const cur = this.state.topic;
 const topics = names.map((n) => {
 const on = n === cur;
 return { name: n, on: on ? 'true' : 'false', pick: () => this.setState({ topic: n }),
-style: 'min-height: 44px; padding: 10px 18px; font: 500 14px Inter, sans-serif; cursor: pointer; border: 1px solid ' + (on ? '#C9A45C' : '#3A362F') + '; background: ' + (on ? '#C9A45C' : 'transparent') + '; color: ' + (on ? '#0B0B0C' : '#D9D5CC') };
+style: 'min-height: 44px; padding: 10px 18px; font: 500 14px Jost, sans-serif; cursor: pointer; border: 1px solid ' + (on ? '#C9A45C' : '#3A362F') + '; background: ' + (on ? '#C9A45C' : 'transparent') + '; color: ' + (on ? '#0B0B0C' : '#D9D5CC') };
 });
 const all = articles.map((a) => ({ ...a, href: a.href || '#article' }));
 const shown = cur === 'All' ? all : all.filter((a) => a.topic === cur);

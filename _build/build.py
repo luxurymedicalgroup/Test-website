@@ -221,6 +221,39 @@ def schema_for(name, path, title, desc, markup):
 
 
 SCRIPT = """<script>
+
+(function(){
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-fx]').forEach(function(sec){
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('class','fx fx-veins');svg.setAttribute('viewBox','0 0 1200 800');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#8b6b2f" stop-opacity="0"/><stop offset=".5" stop-color="#f3dfa6"/><stop offset="1" stop-color="#8b6b2f" stop-opacity="0"/></linearGradient></defs>'+
+  [['M-40 640 C160 540 280 660 440 520 S720 400 880 440 S1100 280 1260 320',1.3,13],
+   ['M-40 190 C130 250 310 130 470 230 S650 340 830 260 S1050 130 1260 170',0.7,24],
+   ['M-40 420 C200 360 340 470 520 390 S800 250 960 330 S1140 420 1260 380',0.9,18],
+   ['M-40 760 C220 700 380 780 600 690 S900 600 1260 660',0.6,28],
+   ['M200 -40 C260 160 180 300 300 460 S420 720 380 860',0.5,22],
+   ['M900 -40 C860 140 960 280 900 420 S820 680 940 860',0.6,26]].map(function(p){return '<path d="'+p[0]+'" stroke-width="'+p[1]+'" style="animation-duration:'+p[2]+'s"/>';}).join('');
+ sec.insertBefore(svg,sec.firstChild);
+ var c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');sec.insertBefore(c,sec.firstChild);
+ var ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,parts=[],vis=true;
+ function size(){var r=sec.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+ function seed(){parts=[];var n=Math.round(Math.min(90,W*H/14000));for(var i=0;i<n;i++)parts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,vy:-(Math.random()*.25+.05),vx:(Math.random()-.5)*.12,a:Math.random()*Math.PI*2,s:Math.random()*.02+.005});}
+ function draw(){ctx.clearRect(0,0,W,H);for(var i=0;i<parts.length;i++){var p=parts[i];p.x+=p.vx;p.y+=p.vy;p.a+=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}
+  var al=.25+.55*(0.5+0.5*Math.sin(p.a));var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,'rgba(243,223,166,'+al+')');g.addColorStop(1,'rgba(201,164,92,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r*4,0,Math.PI*2);ctx.fill();}
+  if(vis&&!reduce)requestAnimationFrame(draw);}
+ size();seed();draw();
+ window.addEventListener('resize',function(){size();seed();if(reduce)draw();});
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){var was=vis;vis=e[0].isIntersecting;if(vis&&!was&&!reduce)requestAnimationFrame(draw);}).observe(sec);}
+});
+if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+ document.querySelectorAll('section:not([data-fx]),article > h2').forEach(function(el){el.classList.add('reveal');io.observe(el);});}
+})();
+
+(function(){var h=document.querySelector('header');if(!h)return;var nav=h.querySelector('nav[aria-label="Main"]');var cta=h.querySelector('a[style*="linear-gradient(120deg"]');if(!nav||!cta)return;
+ var b=document.createElement('button');b.type='button';b.className='menu-btn';b.setAttribute('aria-label','Open menu');b.setAttribute('aria-expanded','false');
+ b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+ cta.parentElement.appendChild(b);b.addEventListener('click',function(){var o=h.classList.toggle('menu-open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});})();
 document.querySelectorAll('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch){p.catch(function(){});}});
 document.querySelectorAll('form[data-demo-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});
  f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.textContent='Preview only: connect this form to your booking system';});});});
@@ -240,13 +273,44 @@ if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('c
  [mg,ml,dose].forEach(function(i){i.addEventListener('input',calc);});calc();}
 </script>"""
 
-CSS = """*{box-sizing:border-box}
+CSS = """
+/* ---- Live-site polish: gold veins, particles, sheen, glass header, reveals ---- */
+@keyframes sheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes vein{0%{stroke-dashoffset:1600}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-1600}}
+span[style*="background-clip: text"]{background-size:200% auto!important;animation:sheen 7s linear infinite}
+header{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.82)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,164,92,.22)!important}
+[data-fx]{position:relative;overflow:hidden;isolation:isolate}
+[data-fx]>*:not(.fx){position:relative;z-index:1}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.fx-veins{opacity:.6}
+.fx-veins path{fill:none;stroke:url(#vg);stroke-dasharray:1600;animation:vein linear infinite}
+a[style*="linear-gradient(120deg"],button[style*="linear-gradient(120deg"]{background-size:200% auto!important;transition:background-position .6s ease,box-shadow .3s ease,transform .3s ease;box-shadow:0 8px 24px rgba(201,164,92,.18)}
+a[style*="linear-gradient(120deg"]:hover,button[style*="linear-gradient(120deg"]:hover{background-position:100% 50%!important;box-shadow:0 12px 34px rgba(201,164,92,.35);transform:translateY(-1px)}
+a[style*="border-radius: 999px"][style*="rgba(5,5,5,0.4)"]{transition:background .3s ease,box-shadow .3s ease}
+a[style*="border-radius: 999px"][style*="rgba(5,5,5,0.4)"]:hover{background:rgba(201,164,92,.12)!important;box-shadow:0 0 0 4px rgba(201,164,92,.08)}
+a[style*="padding: 32px"],a[style*="padding: 28px"]{transition:box-shadow .35s ease,transform .35s ease}
+a[style*="padding: 32px"]:hover,a[style*="padding: 28px"]:hover{box-shadow:inset 0 0 0 1px #C9A45C,0 18px 40px rgba(0,0,0,.45);transform:translateY(-2px)}
+img[src*="assets/img/"]{box-shadow:0 0 0 6px rgba(201,164,92,.06),0 30px 70px rgba(0,0,0,.6)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(5,5,5,.4);color:#F5F3EE;cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:900px){
+ header nav[aria-label="Main"]{display:none!important;width:100%;flex-direction:column;gap:0!important;padding:8px 0 4px}
+ header.menu-open nav[aria-label="Main"]{display:flex!important}
+ header nav[aria-label="Main"] a{padding:12px 0!important;border-top:1px solid rgba(201,164,92,.15)}
+ .menu-btn{display:inline-flex}
+ header a[style*="linear-gradient(120deg"]{padding:11px 16px!important;font-size:11px!important}
+ header img[alt=""]{height:44px!important}header img[alt="Luxury Medical Group"]{height:30px!important}
+}
+@media (prefers-reduced-motion:reduce){span[style*="background-clip: text"],.fx-veins path{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+*{box-sizing:border-box}
 body{margin:0;background:#0B0B0C}
 a{color:#C9A45C}a:hover{color:#E2C68A}
 details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
 img{max-width:100%}
-.topic-btn{min-height:44px;padding:10px 18px;font:500 14px Inter,sans-serif;cursor:pointer;border:1px solid #3A362F;background:transparent;color:#D9D5CC}
+.topic-btn{min-height:44px;padding:10px 20px;border-radius:999px;font:500 14px Jost,sans-serif;cursor:pointer;border:1px solid #3A362F;background:transparent;color:#D9D5CC}
 .topic-btn[aria-pressed="true"]{border-color:#C9A45C;background:#C9A45C;color:#0B0B0C}
 [data-picture-slot]{position:relative}
 .preview-bar{background:#C9A45C;color:#0B0B0C;font:600 13px Inter,sans-serif;text-align:center;padding:8px 16px}
@@ -279,7 +343,7 @@ def page_html(name, path, title, desc, content):
 <link rel="icon" href="{icon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{css}">
 <script type="application/ld+json">{schema}</script>
 </head>
@@ -306,6 +370,8 @@ def main():
         content = re.sub(r'<dc-import name="Header"[^>]*></dc-import>', header, content)
         content = re.sub(r'<dc-import name="Footer"[^>]*></dc-import>', footer, content)
         content = render_page(name, content)
+        if name != "RetatrutideArticle.dc.html":
+            content = content.replace("<section", "<section data-fx", 1)
         content = fix_links(content, path)
         out_dir = os.path.join(OUT, path)
         os.makedirs(out_dir, exist_ok=True)
