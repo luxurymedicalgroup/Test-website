@@ -125,6 +125,7 @@
 </div>
 <nav aria-label="Services" style="display: flex; flex-direction: column; gap: 8px">
 <span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Care</span>
+<a href="../../eligibility-quiz/" style="color: #C9A45C; text-decoration: none">Find your program (2-minute quiz)</a>
 <a href="../../medical-weight-loss/" style="color: #D9D5CC; text-decoration: none">Medical weight management</a>
 <a href="../../medical-weight-loss/" style="color: #D9D5CC; text-decoration: none">Peptide therapy</a>
 <a href="../../medical-weight-loss/" style="color: #D9D5CC; text-decoration: none">Hormone support</a>
@@ -224,6 +225,63 @@ if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('c
  document.getElementById('calc-go').addEventListener('click',calc);
  document.getElementById('calc-reset').addEventListener('click',function(){mg.value='10';ml.value='2';dose.value='0.25';sc.value='100';calc();});
  calc();}
+(function(){var root=document.querySelector('[data-quiz]');if(!root)return;
+var L={};document.querySelectorAll('[data-quiz-link]').forEach(function(a){L[a.getAttribute('data-quiz-link')]=a.getAttribute('href');});
+var GOALS=[['weight','Lose weight'],['recovery','Recover from an injury'],['performance','Performance, energy and strength'],['aging','Healthy aging and longevity'],['hormone','Hormone support']];
+var A={goal:null,extras:[],ft:'',inch:'',lbs:'',cond:null,safety:[],who:null,where:null};var step=0;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function steps(){var s=['goal','extras'];if(A.goal==='weight'||A.extras.indexOf('weight')>-1)s.push('body');s.push('safety','who','where');return s;}
+var BTN='text-align:left;background:#0B0B0C;color:#F5F3EE;border:1px solid #3A362F;border-radius:14px;padding:16px 18px;font-family:Jost,system-ui,sans-serif;font-size:16px;cursor:pointer;width:100%';
+var ON='text-align:left;background:rgba(201,164,92,.14);color:#F5F3EE;border:1px solid #C9A45C;border-radius:14px;padding:16px 18px;font-family:Jost,system-ui,sans-serif;font-size:16px;cursor:pointer;width:100%';
+var GOLD='background:linear-gradient(120deg,#8B6B2F,#C9A45C 38%,#F3DFA6 52%,#C9A45C 66%,#8B6B2F);color:#140F04;border:0;border-radius:999px;font-family:Jost,system-ui,sans-serif;font-size:14px;font-weight:600;padding:14px 26px;cursor:pointer;text-decoration:none;display:inline-block;text-transform:uppercase;letter-spacing:.1em';
+var GHOST='background:transparent;color:#F5F3EE;border:1px solid #3A362F;border-radius:999px;font-family:Jost,system-ui,sans-serif;font-size:14px;padding:13px 24px;cursor:pointer;text-decoration:none;display:inline-block';
+var INP='background:#0B0B0C;border:1px solid #3A362F;border-radius:14px;color:#F5F3EE;padding:14px;font-size:16px;width:100%;box-sizing:border-box;font-family:inherit';
+function head(n,total,q,sub){return '<div style="display:flex;justify-content:space-between;font-size:13px;color:#A8A49C"><span>Question '+n+' of '+total+'</span><span>About 2 minutes</span></div><div style="height:4px;background:#2A2722;border-radius:999px"><div style="width:'+Math.round(n/total*100)+'%;height:4px;background:#C9A45C;border-radius:999px;transition:width .3s"></div></div><h2 style="margin:0;font-family:Cinzel,Georgia,serif;font-weight:500;font-size:26px">'+q+'</h2>'+(sub?'<p style="margin:0;color:#A8A49C;font-size:14px">'+sub+'</p>':'');}
+function opts(list,sel,multi){return '<div style="display:flex;flex-direction:column;gap:10px">'+list.map(function(o){var on=multi?sel.indexOf(o[0])>-1:sel===o[0];return '<button type="button" data-v="'+o[0]+'" aria-pressed="'+on+'" style="'+(on?ON:BTN)+'">'+(multi?(on?'✓ ':'')+'':'')+esc(o[1])+'</button>';}).join('')+'</div>';}
+function nav(canNext,last){return '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:4px">'+(step>0?'<button type="button" data-back style="'+GHOST+'">Back</button>':'<span></span>')+'<button type="button" data-next style="'+GOLD+(canNext?'':';opacity:.45;cursor:not-allowed')+'"'+(canNext?'':' disabled')+'>'+(last?'See my match':'Next')+'</button></div>';}
+function bmi(){var h=(parseFloat(A.ft)||0)*12+(parseFloat(A.inch)||0),w=parseFloat(A.lbs);return h>0&&w>0?703*w/(h*h):null;}
+function render(){var S=steps(),k=S[step],n=step+1,t=S.length,last=step===t-1,h='';
+ if(k==='goal'){h=head(n,t,'What is your main goal?')+opts(GOALS,A.goal,false)+nav(!!A.goal,last);}
+ else if(k==='extras'){h=head(n,t,'Anything else you would like help with?','Choose any that apply, or skip.')+opts(GOALS.filter(function(g){return g[0]!==A.goal;}),A.extras,true)+nav(true,last);}
+ else if(k==='body'){var b=bmi();h=head(n,t,'Your height and weight','Used to estimate your BMI, one of the factors providers consider for GLP-1 programs.')+
+  '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A8A49C">Feet<input data-f="ft" type="number" min="3" max="8" value="'+esc(A.ft)+'" style="'+INP+'"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A8A49C">Inches<input data-f="inch" type="number" min="0" max="11" value="'+esc(A.inch)+'" style="'+INP+'"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A8A49C">Weight (lbs)<input data-f="lbs" type="number" min="60" max="700" value="'+esc(A.lbs)+'" style="'+INP+'"></label></div>'+
+  '<div data-bmi style="font-size:15px;color:#D9D5CC">'+(b?'Estimated BMI: <strong style="color:#C9A45C">'+b.toFixed(1)+'</strong>':'')+'</div>'+
+  '<p style="margin:0;font-size:15px;color:#F5F3EE">Do you have high blood pressure, prediabetes or type 2 diabetes, high cholesterol or sleep apnea?</p>'+opts([['yes','Yes'],['no','No'],['unsure','Not sure']],A.cond,false)+nav(!!b&&!!A.cond,last);}
+ else if(k==='safety'){h=head(n,t,'Do any of these apply to you?','Choose any that apply. This helps your provider prepare, and it does not rule you out.')+opts([['preg','Pregnant, breastfeeding or planning a pregnancy'],['mtc','Personal or family history of medullary thyroid cancer or MEN2'],['panc','History of pancreatitis'],['t1d','Type 1 diabetes'],['none','None of these']],A.safety,true)+nav(A.safety.length>0,last);}
+ else if(k==='who'){h=head(n,t,'Do you serve or have you served?','Eligible first responders and veterans receive 20% off memberships.')+opts([['fr','Police, fire, EMS, dispatch or corrections'],['vet','Military veteran'],['no','Neither']],A.who,false)+nav(!!A.who,last);}
+ else if(k==='where'){h=head(n,t,'Where do you live?')+opts([['co','Colorado'],['us','Another U.S. state'],['intl','Outside the United States']],A.where,false)+nav(!!A.where,last);}
+ root.innerHTML=h;wire(k);}
+function wire(k){root.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-v');
+  if(k==='goal'){A.goal=v;A.extras=A.extras.filter(function(x){return x!==v;});}
+  else if(k==='extras'){var i=A.extras.indexOf(v);if(i>-1)A.extras.splice(i,1);else A.extras.push(v);}
+  else if(k==='body')A.cond=v;
+  else if(k==='safety'){if(v==='none')A.safety=A.safety.indexOf('none')>-1?[]:['none'];else{A.safety=A.safety.filter(function(x){return x!=='none';});var j=A.safety.indexOf(v);if(j>-1)A.safety.splice(j,1);else A.safety.push(v);}}
+  else if(k==='who')A.who=v;else if(k==='where')A.where=v;render();});});
+ root.querySelectorAll('[data-f]').forEach(function(i){i.addEventListener('input',function(){A[i.getAttribute('data-f')]=i.value;var b=bmi(),out=root.querySelector('[data-bmi]');out.innerHTML=b?'Estimated BMI: <strong style="color:#C9A45C">'+b.toFixed(1)+'</strong>':'';var nx=root.querySelector('[data-next]');var ok=!!b&&!!A.cond;nx.disabled=!ok;nx.style.opacity=ok?'1':'.45';nx.style.cursor=ok?'pointer':'not-allowed';});});
+ var bk=root.querySelector('[data-back]');if(bk)bk.addEventListener('click',function(){step--;render();});
+ var nx=root.querySelector('[data-next]');if(nx)nx.addEventListener('click',function(){if(nx.disabled)return;if(step===steps().length-1)result();else{step++;render();}root.scrollIntoView({behavior:'smooth',block:'start'});});}
+function result(){var wantsW=A.goal==='weight'||A.extras.indexOf('weight')>-1,b=bmi(),glp=wantsW&&b&&(b>=30||(b>=27&&A.cond!=='no'));
+ var others=[A.goal].concat(A.extras).filter(function(x){return x!=='weight';}).length;var prog,link,plan,price;
+ var PROG={weight:['Medical weight management','weight'],recovery:['Injury recovery','recovery'],performance:['Performance optimization','performance'],aging:['Longevity and healthy aging','peptides'],hormone:['Hormone support','memberships']};
+ if(wantsW&&glp){prog=PROG.weight;var ex=[A.goal].concat(A.extras).filter(function(x){return x!=='weight';}).length;
+  if(ex>=2){plan='Platinum';price=999;}else if(ex===1){plan='Gold';price=799;}else{plan='Silver';price=699;}}
+ else{prog=PROG[A.goal==='weight'?(A.extras.filter(function(x){return x!=='weight';})[0]||'weight'):A.goal];if(others>=2){plan='Quad Stack';price=699;}else{plan='Triple Stack';price=499;}}
+ var disc=A.who==='fr'||A.who==='vet';var notes=[];
+ if(wantsW&&!glp)notes.push('Based on your BMI, a GLP-1 program may not be the first step. Your provider can review other options for your goals during your consultation.');
+ if(wantsW&&glp)notes.push('Your BMI'+(b?' ('+b.toFixed(1)+')':'')+' is in a range where providers commonly consider GLP-1 programs. Final eligibility is confirmed after your evaluation.');
+ if(A.safety.length&&A.safety.indexOf('none')<0)notes.push('You noted a health history item that your provider will review. Some medicines may not be right for you, and your provider will tailor the plan to keep you safe.');
+ if(A.where==='intl')notes.push('For clients outside the U.S., our team confirms what we can offer in your country before you begin.');
+ if(A.where==='co')notes.push('We are based in Denver and care for patients across Colorado by telehealth.');
+ var pr=disc?'<span style="text-decoration:line-through;color:#8E8A82;font-size:20px;margin-right:10px">$'+price+'</span>$'+Math.round(price*.8):'$'+price;
+ root.innerHTML='<span style="color:#C9A45C;font-size:12px;letter-spacing:.24em;text-transform:uppercase">Your match</span>'+
+ '<h2 style="margin:0;font-family:Cinzel,Georgia,serif;font-weight:500;font-size:32px">'+prog[0]+'</h2>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">'+
+ '<div style="flex:1 1 260px;border:1px solid #2A2722;border-radius:16px;background:radial-gradient(circle at top left,rgba(201,164,92,.14),#0B0B0C);padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#A8A49C">Suggested membership</span><span style="font-family:Cinzel,Georgia,serif;font-size:26px">'+plan+'</span><span style="font-size:30px;font-family:Cinzel,Georgia,serif;color:#C9A45C">'+pr+'<span style="font-family:Jost,system-ui,sans-serif;font-size:14px;color:#A8A49C"> /month</span></span>'+(disc?'<span style="font-size:13px;color:#D9D5CC">Includes your 20% '+(A.who==='fr'?'first responder':'veteran')+' discount</span>':'')+'</div>'+
+ '<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#D9D5CC">'+notes.map(function(x){return '<p style="margin:0">'+x+'</p>';}).join('')+'</div></div>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:6px"><a href="'+L.book+'" style="'+GOLD+'">Book your free consultation</a><a href="'+L[prog[1]]+'" style="'+GHOST+'">Learn about '+prog[0].toLowerCase()+'</a><a href="'+L.memberships+'" style="'+GHOST+'">Compare memberships</a>'+(disc?'<a href="'+L.responders+'" style="'+GHOST+'">First responder program</a>':'')+'</div>'+
+ '<button type="button" data-restart style="align-self:flex-start;background:none;border:0;color:#A8A49C;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px;padding:0">Start over</button>';
+ root.querySelector('[data-restart]').addEventListener('click',function(){A={goal:null,extras:[],ft:'',inch:'',lbs:'',cond:null,safety:[],who:null,where:null};step=0;render();});}
+render();})();
 </script>
 </body>
 </html>

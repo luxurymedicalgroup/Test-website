@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eligibility quiz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#C9A45C}a:hover{color:#E2C68A}
+</style>
+</helmet>
+<div style="background: #0B0B0C; color: #F5F3EE; font-family: Jost, system-ui, sans-serif; line-height: 1.6">
+<dc-import name="Header" hint-size="100%,88px"></dc-import>
+
+<section style="max-width: 860px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">2-minute eligibility quiz</span>
+<h1 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 43px; line-height: 1.12; text-transform: uppercase; letter-spacing: 0.04em">Find your program</h1>
+<p style="margin: 0; color: #D9D5CC; max-width: 640px">Answer a few quick questions and we will match you with the program and membership that fit your goals. Then book your free consultation.</p>
+</div>
+
+<div data-quiz aria-live="polite" style="border: 1px solid #C9A45C; background: #121211; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #A8A49C"><span>Question 1 of 6</span><span>About 2 minutes</span></div>
+<div style="height: 4px; background: #2A2722; border-radius: 999px"><div style="width: 16%; height: 4px; background: #C9A45C; border-radius: 999px"></div></div>
+<h2 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 26px">What is your main goal?</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" style="text-align: left; background: #0B0B0C; color: #F5F3EE; border: 1px solid #3A362F; border-radius: 14px; padding: 16px 18px; font-family: Jost, system-ui, sans-serif; font-size: 16px">Lose weight</button>
+<button type="button" style="text-align: left; background: #0B0B0C; color: #F5F3EE; border: 1px solid #3A362F; border-radius: 14px; padding: 16px 18px; font-family: Jost, system-ui, sans-serif; font-size: 16px">Recover from an injury</button>
+<button type="button" style="text-align: left; background: #0B0B0C; color: #F5F3EE; border: 1px solid #3A362F; border-radius: 14px; padding: 16px 18px; font-family: Jost, system-ui, sans-serif; font-size: 16px">Performance, energy and strength</button>
+<button type="button" style="text-align: left; background: #0B0B0C; color: #F5F3EE; border: 1px solid #3A362F; border-radius: 14px; padding: 16px 18px; font-family: Jost, system-ui, sans-serif; font-size: 16px">Healthy aging and longevity</button>
+<button type="button" style="text-align: left; background: #0B0B0C; color: #F5F3EE; border: 1px solid #3A362F; border-radius: 14px; padding: 16px 18px; font-family: Jost, system-ui, sans-serif; font-size: 16px">Hormone support</button>
+</div>
+</div>
+
+<p style="margin: 0; font-size: 13px; color: #8E8A82; border-top: 1px solid #2A2722; padding-top: 18px">This quiz is a starting point, not a diagnosis. Your answers stay in your browser and are not sent anywhere. A licensed provider confirms eligibility and any treatment after a medical evaluation. Questions: <a href="tel:+17206158162">(720) 615-8162</a>.</p>
+<div hidden><a data-quiz-link="weight" href="WeightManagement.dc.html">w</a><a data-quiz-link="recovery" href="RecoveryService.dc.html">r</a><a data-quiz-link="performance" href="PerformanceService.dc.html">p</a><a data-quiz-link="peptides" href="PeptideLibrary.dc.html">k</a><a data-quiz-link="memberships" href="Memberships.dc.html">m</a><a data-quiz-link="responders" href="FirstResponders.dc.html">f</a><a data-quiz-link="book" href="Main.dc.html#book">b</a></div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
