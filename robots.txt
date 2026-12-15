@@ -1,0 +1,3 @@
+# Preview build: keep crawlers out. Run build.py --production for the live site.
+User-agent: *
+Disallow: /

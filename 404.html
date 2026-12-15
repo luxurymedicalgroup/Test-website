@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Luxury Medical Group</title>
+<meta name="description" content="This page could not be found.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.luxurymedicalgroup.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page not found | Luxury Medical Group">
+<meta property="og:description" content="This page could not be found.">
+<meta property="og:url" content="https://www.luxurymedicalgroup.com/">
+<meta property="og:image" content="https://www.luxurymedicalgroup.com/assets/lmg-logo-full.png">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="assets/lmg-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": []}</script>
+</head>
+<body>
+<div class="preview-bar">Preview site: not the live Luxury Medical Group website. Bracketed items still need confirming.</div>
+<header style="width: 100%; box-sizing: border-box; background: #0B0B0C; border-bottom: 1px solid #2A2722; font-family: Inter, sans-serif; color: #F5F3EE">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="./" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F5F3EE">
+<img src="assets/lmg-mark.png" alt="Luxury Medical Group monogram" style="height: 46px; width: auto; display: block">
+<span style="display: flex; flex-direction: column; line-height: 1.1">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.04em">Luxury Medical Group</span>
+<span style="font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Concierge care, nationwide</span>
+</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px">
+<a href="medical-weight-loss/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">Weight management</a>
+<a href="memberships-pricing/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">Memberships</a>
+<a href="locations/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">Locations</a>
+<a href="first-responders/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">First responders</a>
+<a href="partners/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">For clinics</a>
+<a href="learn/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">Learn</a>
+<a href="about/" style="color: #D9D5CC; text-decoration: none; padding: 10px 0">About</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px">
+<a href="./#book" style="background: #C9A45C; color: #0B0B0C; text-decoration: none; font-size: 14px; font-weight: 600; padding: 13px 20px; letter-spacing: 0.02em">Book free consultation</a>
+</div>
+</div>
+</header><main style="max-width:900px;margin:0 auto;padding:120px 32px;color:#F5F3EE;font-family:Inter,sans-serif"><h1 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:56px;margin:0 0 16px">Page not found</h1><p style="color:#D9D5CC">The page you are looking for has moved. <a href="/">Return home</a>.</p></main>
+<script>
+document.querySelectorAll('form[data-demo-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});
+ f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.textContent='Preview only: connect this form to your booking system';});});});
+var btns=document.querySelectorAll('.topic-btn');
+btns.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-topic');
+ btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+ document.querySelectorAll('a[data-topic]').forEach(function(c){c.style.display=(t==='All'||c.getAttribute('data-topic')===t)?'':'none';});});});
+var mg=document.getElementById('calc-mg');
+if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('calc-dose');
+ function r(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString();}
+ function calc(){var a=parseFloat(mg.value),b=parseFloat(ml.value),c=parseFloat(dose.value),ok=a>0&&b>0&&c>0;
+  var conc=ok?a/b:0,vol=ok?c/conc:0;
+  document.getElementById('calc-conc').textContent=ok?r(conc,2):'–';
+  document.getElementById('calc-vol').textContent=ok?r(vol,3):'–';
+  document.getElementById('calc-units').textContent=ok?r(vol*100,1):'–';
+  document.getElementById('calc-doses').textContent=ok?Math.floor(a/c).toString():'–';}
+ [mg,ml,dose].forEach(function(i){i.addEventListener('input',calc);});calc();}
+</script>
+</body>
+</html>

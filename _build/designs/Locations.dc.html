@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Locations: Colorado and nationwide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#C9A45C}a:hover{color:#E2C68A}
+</style>
+</helmet>
+<div style="background: #0B0B0C; color: #F5F3EE; font-family: Inter, sans-serif; line-height: 1.6">
+<dc-import name="Header" hint-size="100%,88px"></dc-import>
+
+<section style="max-width: 900px; margin: 0 auto; padding: 88px 32px 56px; display: flex; flex-direction: column; gap: 18px">
+<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Locations</span>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 60px; line-height: 1.05">Based in Denver. Serving patients nationwide.</h1>
+<p style="margin: 0; font-size: 18px; color: #D9D5CC">Luxury Medical Group is headquartered in Denver, Colorado, and provides physician-guided care by telehealth in all 50 states. Medication is shipped temperature-controlled where permitted.</p>
+</section>
+
+<section style="background: #121211; border-top: 1px solid #2A2722; border-bottom: 1px solid #2A2722">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px">Colorado</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #2A2722; border: 1px solid #2A2722">
+<sc-for list="{{coCities}}" as="c" hint-placeholder-count="5">
+<a href="#denver" style="background: #121211; padding: 28px; text-decoration: none; color: #F5F3EE; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600">{{c.name}}</span><span style="color: #A8A49C; font-size: 14px">{{c.line}}</span></a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="denver" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">City page template</span>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 44px; line-height: 1.1">Concierge weight management in Denver</h2>
+<p style="margin: 0; color: #D9D5CC">Denver residents get the same physician-guided care as every member, with the convenience of a local team. [Write 300+ words of genuinely local content per city: neighborhoods served, local partners, Colorado-specific notes. Never copy between city pages.]</p>
+<ul style="margin: 0; padding-left: 20px; color: #A8A49C; display: flex; flex-direction: column; gap: 6px"><li>Services available in Denver</li><li>Local referral partners [names, with permission]</li><li>Reviews from Denver members [real, consented]</li></ul>
+</div>
+<div data-picture-slot style="flex: 1 1 420px; min-width: 0; aspect-ratio: 4 / 3; background: #1A1916; border: 1px solid #2A2722; display: flex; align-items: center; justify-content: center; color: #8E8A82; font-size: 13px">Embedded Google map of service area</div>
+</section>
+
+<section style="background: #121211; border-top: 1px solid #2A2722">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px">States we serve</h2>
+<p style="margin: 0; color: #A8A49C">Each state links to its own page covering telehealth availability, provider licensure and shipping in that state.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px 20px">
+<sc-for list="{{states}}" as="s" hint-placeholder-count="50">
+<a href="#state" style="color: #D9D5CC; text-decoration: none; padding: 8px 0; border-bottom: 1px solid #2A2722; font-size: 15px">{{s}}</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+renderVals() {
+const states = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+const coCities = [
+{ name: 'Denver', line: 'Headquarters and telehealth' },
+{ name: 'Castle Rock', line: 'Douglas County' },
+{ name: 'Parker', line: 'Douglas County' },
+{ name: 'Lone Tree', line: 'Douglas County' },
+{ name: 'Colorado Springs', line: 'El Paso County' }
+];
+return { states: states, coCities: coCities };
+}
+}
+</script>
+</body>
+</html>

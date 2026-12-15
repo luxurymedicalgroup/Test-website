@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient tools: dosing calculator</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#C9A45C}a:hover{color:#E2C68A}
+</style>
+</helmet>
+<div style="background: #0B0B0C; color: #F5F3EE; font-family: Inter, sans-serif; line-height: 1.6">
+<dc-import name="Header" hint-size="100%,88px"></dc-import>
+
+<section style="max-width: 1000px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Patient tools · for current members</span>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 52px; line-height: 1.05">Dosing calculator</h1>
+<p style="margin: 0; color: #D9D5CC">Converts the dose your provider prescribed into the volume and syringe units to draw. Always follow your provider's written instructions, and call us before changing anything.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<form style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; background: #121211; border: 1px solid #2A2722; padding: 28px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Medication in vial (mg)<input type="number" value="{{mg}}" onChange="{{setMg}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Diluent added (mL)<input type="number" value="{{ml}}" onChange="{{setMl}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Prescribed dose (mg)<input type="number" value="{{dose}}" onChange="{{setDose}}" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 16px"></label>
+<span style="font-size: 12px; color: #8E8A82">Syringe scale: U-100 (100 units = 1 mL)</span>
+</form>
+<div aria-live="polite" style="flex: 1 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #2A2722; border: 1px solid #2A2722; align-self: flex-start">
+<div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Concentration</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 34px">{{conc}}</span><span style="font-size: 12px; color: #8E8A82">mg per mL</span></div>
+<div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Volume to draw</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 34px">{{vol}}</span><span style="font-size: 12px; color: #8E8A82">mL</span></div>
+<div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">On a U-100 syringe</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #C9A45C">{{units}}</span><span style="font-size: 12px; color: #8E8A82">units</span></div>
+<div style="background: #0B0B0C; padding: 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8E8A82">Doses per vial</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 34px">{{doses}}</span><span style="font-size: 12px; color: #8E8A82">approximate</span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #8E8A82; border-top: 1px solid #2A2722; padding-top: 18px">Educational use only, not medical advice. Products and devices vary. Verify every calculation with your provider or pharmacist. Questions: <a href="tel:+17206158162">(720) 615-8162</a>.</p>
+</section>
+
+<dc-import name="Footer" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { mg: '10', ml: '2', dose: '0.5' }; }
+renderVals() {
+const mg = parseFloat(this.state.mg), ml = parseFloat(this.state.ml), dose = parseFloat(this.state.dose);
+const ok = mg > 0 && ml > 0 && dose > 0;
+const conc = ok ? mg / ml : 0;
+const vol = ok ? dose / conc : 0;
+const fmt = (n, d) => ok ? (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toString() : '–';
+return {
+mg: this.state.mg, ml: this.state.ml, dose: this.state.dose,
+setMg: (e) => this.setState({ mg: e.target.value }),
+setMl: (e) => this.setState({ ml: e.target.value }),
+setDose: (e) => this.setState({ dose: e.target.value }),
+conc: fmt(conc, 2), vol: fmt(vol, 3), units: fmt(vol * 100, 1), doses: ok ? Math.floor(mg / dose).toString() : '–'
+};
+}
+}
+</script>
+</body>
+</html>
