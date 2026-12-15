@@ -325,7 +325,7 @@ GROUPS = [
         ("Do taxes or shipping apply?", "Taxes and shipping may apply depending on your location and order."),
         ('Are there à la carte options?', 'Yes. GLP-1 programs and other services are available outside of full memberships.'),
         ('Is pricing published upfront?', 'Yes. Every membership price is listed on our memberships page before you start.'),
-        ('Can I use an HSA or FSA?', 'Eligibility depends on your plan administrator. Contact our team and we will provide what your administrator needs.'),
+        ('Can I use an HSA or FSA?', 'HSA and FSA cards can typically be used, but eligibility depends on your plan. Check with your plan administrator, and contact our team if they need anything from us.'),
     ]),
     ("Weight management", [
         ("Who is a candidate for GLP-1 medication?", "Eligibility depends on your health history and a provider's evaluation. Your free consultation is the first step."),
