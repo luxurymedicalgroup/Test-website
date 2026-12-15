@@ -31,7 +31,7 @@ PAGES = {
     "WeightManagement.dc.html": ("medical-weight-loss/", "Medical Weight Loss by Telehealth | Physician-Guided | Luxury Medical Group",
         "Physician-guided medical weight management with GLP-1 medicine when clinically appropriate, monthly check-ins and concierge support. Nationwide from Denver."),
     "Memberships.dc.html": ("memberships-pricing/", "Concierge Wellness Membership Pricing ($499-$999/mo) | Luxury Medical Group",
-        "Compare Luxury Medical Group memberships from $499 to $999 per month. Provider evaluation, monthly check-ins and concierge support. Lab panel available for $300."),
+        "Compare Luxury Medical Group memberships from $499 to $999 per month. Provider evaluation, weekly care coordinator check-ins and concierge support. Lab panel: one-time $300."),
     "About.dc.html": ("about/", "About Us and Our Physician | Luxury Medical Group",
         "Meet Dr. James O. Hill II, DO, medical director, and founders Chandler Phillips and Nicole Reinhardt of Luxury Medical Group in Denver, Colorado."),
     "FirstResponders.dc.html": ("first-responders/", "First Responder Wellness Program | 20% Off | Luxury Medical Group",
@@ -203,7 +203,7 @@ def schema_for(name, path, title, desc, markup):
                "areaServed": "US", "url": url}
         if name == "Memberships.dc.html":
             svc["offers"] = [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "USD"} for n, p in
-                             (("Triple Stack", "499"), ("Quad Stack", "699"), ("Silver", "699"), ("Gold", "799"), ("Platinum", "999"), ("Lab panel add-on", "300"))]
+                             (("Triple Stack", "499"), ("Quad Stack", "699"), ("Silver", "699"), ("Gold", "799"), ("Platinum", "999"), ("Lab panel (one-time purchase)", "300"))]
         graph.append(svc)
     if path:
         crumbs = [("Home", SITE + "/")]
@@ -325,7 +325,7 @@ def main():
         else:
             f.write("# Preview build: keep crawlers out. Run build.py --production for the live site.\nUser-agent: *\nDisallow: /\n")
     with open(os.path.join(OUT, "llms.txt"), "w") as f:
-        f.write("# Luxury Medical Group\n\n> Physician-guided concierge wellness clinic based in Denver, Colorado, providing medical weight management, peptide therapy and hormone care by telehealth across the United States. Medical director: Dr. James O. Hill II, DO. Memberships $499-$999 per month; lab panel $300 add-on. Cash-pay.\n\n## Key pages\n")
+        f.write("# Luxury Medical Group\n\n> Physician-guided concierge wellness clinic based in Denver, Colorado, providing medical weight management, peptide therapy and hormone care by telehealth across the United States. Medical director: Dr. James O. Hill II, DO. Memberships $499-$999 per month; lab panel is a one-time $300 purchase. Cash-pay.\n\n## Key pages\n")
         for n, (p, t, d) in PAGES.items():
             if n in NOINDEX_ALWAYS:
                 continue
