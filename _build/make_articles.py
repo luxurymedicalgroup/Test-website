@@ -114,7 +114,7 @@ body1 = "\n\n".join([
     P.format(t="Peptides discussed for recovery and wellness, such as BPC-157, TB-500 and MOTS-c, have far less human research. For BPC-157, the human data consist of three small uncontrolled pilot studies with about 30 people in total. No controlled trial has tested these peptides together with a GLP-1 medicine, so claims that they \"stack\" with GLP-1s for better results are not yet supported by human evidence."),
     P.format(t="Their legal status is also changing. In July 2026 an FDA advisory committee recommended allowing six peptides, including BPC-157, TB-500 and MOTS-c, to be compounded with a prescription, against the advice of FDA's own scientists. Even if that is adopted, compounding access is not FDA approval, and there are still no validated doses or long-term safety data."),
     H2.format(id="fit", t="Where peptides can fit in your plan"),
-    ul(["A licensed provider decides whether any peptide suits your goals, history and other medications.",
+    ul(["Your peptide specialist reviews whether any peptide suits your goals, history and other medications.",
         "Peptides are considered only where they are legally available and clinically appropriate.",
         "We tell you which options have strong human evidence and which are early research.",
         "Nutrition, strength training and sleep stay at the center of every plan."]),
@@ -123,7 +123,7 @@ faqs1 = [
     ("Can I take peptides with semaglutide or tirzepatide?", "Possibly, but only with a provider's review. Combinations of approved hormone peptides are well studied; most wellness peptides have not been tested alongside GLP-1s."),
     ("Which peptide combination has the most evidence?", "Combinations that target several weight-loss hormones, such as tirzepatide (GIP and GLP-1) and cagrilintide plus semaglutide, have the strongest evidence from large trials."),
     ("Are compounded peptides FDA approved?", "No. Compounded medicines are not reviewed by the FDA for safety, effectiveness or manufacturing quality before they are sold."),
-    ("Does Luxury Medical Group offer peptide therapy?", "Yes. Our providers consider peptide options only where they are legally available and clinically appropriate for you."),
+    ("Does Luxury Medical Group offer peptide therapy?", "Yes. Our peptide specialists consider peptide options only where they are legally available and clinically appropriate for you."),
 ]
 sources1 = [
     ("American College of Cardiology: REDEFINE 1 and REDEFINE 2 (2025)", "https://www.acc.org/latest-in-cardiology/journal-scans/2025/07/02/14/43/redefine-1-and-redefine-2"),
@@ -136,7 +136,7 @@ sources1 = [
 article("PeptidesArticle.dc.html", "Article: GLP-1s and peptides",
         "Peptides · 2026 update",
         "GLP-1s and peptides: what the research says about using them together", 8,
-        "The strongest evidence for pairing peptides comes from combining weight-loss hormones: tirzepatide (GIP and GLP-1) and cagrilintide plus semaglutide each produced more weight loss in large trials than a single hormone alone. Recovery peptides such as BPC-157 have very little human research and have not been tested alongside GLP-1s. A provider should decide what fits your plan.",
+        "The strongest evidence for pairing peptides comes from combining weight-loss hormones: tirzepatide (GIP and GLP-1) and cagrilintide plus semaglutide each produced more weight loss in large trials than a single hormone alone. Recovery peptides such as BPC-157 have very little human research and have not been tested alongside GLP-1s. Your peptide specialist will help decide what fits your plan.",
         [("why", "Why combine them?"), ("strong", "Strong evidence"), ("early", "Early evidence"), ("fit", "Where peptides fit"), ("faq", "FAQ")],
         body1, faqs1, sources1, 4300)
 
@@ -211,10 +211,10 @@ if "--recovery" in sys.argv:
             "<strong>Protein and nutrition.</strong> Enough protein and overall calories give healing tissue the building blocks it needs.",
             "<strong>The right diagnosis.</strong> Imaging or a specialist visit when needed, so you treat the actual injury."]),
         H2.format(id="plan", t="How we build an injury recovery plan"),
-        ul(["A provider evaluation of your injury, history, goals and any surgeon or physical therapist instructions.",
+        ul(["An evaluation of your injury, history, goals and any surgeon or physical therapist instructions.",
             "Coordination with physical therapists, chiropractors and orthopedic specialists in our partner network.",
             "Nutrition and sleep guidance to support repair.",
-            "Peptide options considered by your provider only where legally available and clinically appropriate.",
+            "Peptide options considered by your peptide specialist only where legally available and clinically appropriate.",
             "Weekly check-ins with your care coordinator team as you progress."]),
         H2.format(id="status", t="The legal status of recovery peptides"),
         P.format(t="BPC-157, TB-500 and similar peptides are not FDA-approved medicines. In July 2026 an FDA advisory committee recommended allowing several of them, including BPC-157 and TB-500, to be compounded with a prescription, while FDA's own scientists advised against it. Rules are still changing and vary by state, which is why a licensed provider should guide any use."),

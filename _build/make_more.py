@@ -124,7 +124,7 @@ fix("WeightLossCostArticle.dc.html")
 # ======================= 3. Cost of peptide therapy =======================
 body = "\n\n".join([
     H2.format(id="short", t="The short answer"),
-    P.format(t="Peptide therapy at Luxury Medical Group is offered through memberships from $499 to $999 per month, depending on how many provider-selected peptide options you receive and whether a GLP-1 program is included."),
+    P.format(t="Peptide therapy at Luxury Medical Group is offered through memberships from $499 to $999 per month, depending on how many specialist-selected peptide options you receive and whether a GLP-1 program is included."),
     H2.format(id="pricing", t="Peptide membership pricing"),
     table(["Membership", "Monthly", "Peptide options", "GLP-1 program"], [
         ["Triple Stack", "$499", "3", "No"],
@@ -135,7 +135,7 @@ body = "\n\n".join([
     ]),
     note("All options require medical evaluation and are considered only where legally available and clinically appropriate. Labs are a one-time $300 add-on."),
     H2.format(id="drivers", t="What drives the cost of peptide therapy"),
-    ul(["<strong>Medical oversight.</strong> A provider evaluation and ongoing check-ins.",
+    ul(["<strong>Medical oversight.</strong> An evaluation by your peptide specialist and ongoing check-ins.",
         "<strong>Sourcing and quality.</strong> Prescriptions from licensed pharmacies cost more than unregulated \"research use only\" vials, which carry no guarantee of purity or content.",
         "<strong>Number of peptides.</strong> Plans with more options cost more.",
         "<strong>Cold-chain shipping.</strong> Peptides need temperature-controlled handling."]),
@@ -150,7 +150,7 @@ faqs = [
 sources = [("AJMC: what to know about FDA's 2026 peptide reversal", "https://ajmc.com/view/5-things-to-know-about-the-fda-s-peptide-reversal")]
 article("PeptideCostArticle.dc.html", "Article: cost of peptide therapy", "Guides · 2026 update",
         "How much does peptide therapy cost?", 5,
-        "Peptide therapy at Luxury Medical Group is offered through memberships from $499 to $999 per month, depending on the number of provider-selected peptide options and whether a GLP-1 program is included. Cost reflects medical oversight, pharmacy sourcing and cold-chain shipping, and every option is considered only where legally available and clinically appropriate.",
+        "Peptide therapy at Luxury Medical Group is offered through memberships from $499 to $999 per month, depending on the number of specialist-selected peptide options and whether a GLP-1 program is included. Cost reflects medical oversight, pharmacy sourcing and cold-chain shipping, and every option is considered only where legally available and clinically appropriate.",
         [("short", "The short answer"), ("pricing", "Membership pricing"), ("drivers", "What drives cost"), ("evidence", "Know what you pay for"), ("faq", "FAQ")],
         body, faqs, sources, 3800)
 fix("PeptideCostArticle.dc.html")
@@ -200,7 +200,7 @@ body = "\n\n".join([
 ])
 faqs = [
     ("Which is better, BPC-157 or TB-500?", "Neither has strong human evidence for injuries. BPC-157 has more animal musculoskeletal research; thymosin beta-4, the basis of TB-500, has human skin-ulcer data."),
-    ("Can BPC-157 and TB-500 be taken together?", "They are often combined, but the combination has not been studied in human trials. A provider should decide whether either fits your plan."),
+    ("Can BPC-157 and TB-500 be taken together?", "They are often combined, but the combination has not been studied in human trials. Your peptide specialist will help decide whether either fits your plan."),
 ]
 sources = [
     ("BPC-157 systematic review (PMC)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12313605/"),
@@ -255,7 +255,7 @@ body = "\n\n".join([
         "<strong>Protein and nutrition</strong> to supply healing tissue.",
         "<strong>A return-to-duty plan</strong> that rebuilds strength for the specific demands of the job."]),
     H2.format(id="peptides", t="Where peptides fit"),
-    P.format(t="Recovery peptides such as BPC-157 and TB-500 show promise in animal studies but have limited human evidence. They may be considered by a provider as an addition to proven rehab, never a replacement. See our injury recovery article for the full research."),
+    P.format(t="Recovery peptides such as BPC-157 and TB-500 show promise in animal studies but have limited human evidence. They may be considered by your peptide specialist as an addition to proven rehab, never a replacement. See our injury recovery article for the full research."),
     H2.format(id="prevent", t="Preventing the next injury"),
     ul(["Strength train at least twice a week with an emphasis on the back, hips and shoulders.",
         "Warm up before physical tasks when possible.",
@@ -271,7 +271,7 @@ sources = [
 ]
 article("FRInjuryArticle.dc.html", "Article: duty injury recovery", "First responders · 2026",
         "Recovering from duty injuries: a guide for police, fire and EMS", 5,
-        "Strains, sprains and muscular pain are the most common first responder injuries, with overexertion a leading cause. Recovery is fastest with an accurate diagnosis, progressive loading rehab, sleep, nutrition and a structured return-to-duty plan. Recovery peptides may be considered by a provider as an addition to proven rehab.",
+        "Strains, sprains and muscular pain are the most common first responder injuries, with overexertion a leading cause. Recovery is fastest with an accurate diagnosis, progressive loading rehab, sleep, nutrition and a structured return-to-duty plan. Recovery peptides may be considered by your peptide specialist as an addition to proven rehab.",
         [("common", "Common injuries"), ("recover", "What speeds recovery"), ("peptides", "Where peptides fit"), ("prevent", "Prevention"), ("faq", "FAQ")],
         body, faqs, sources, 3800)
 fix("FRInjuryArticle.dc.html")
@@ -346,7 +346,7 @@ GROUPS = [
         ("Why not buy peptides online?", "Products sold as \"research use only\" are not regulated for human use, and their purity and content are not guaranteed."),
         ('What is the peptide knowledge center?', 'A guide to every peptide we offer, explaining what each is, how it is thought to work, and what the research shows.'),
         ('What is the difference between BPC-157 and TB-500?', 'BPC-157 is linked to blood vessel growth and collagen-producing cells; TB-500, based on thymosin beta-4, helps repair cells migrate into injured tissue and limits scarring.'),
-        ('Can peptides be combined with GLP-1s?', 'Combinations of hormone peptides such as tirzepatide are well studied; most wellness peptides have not been tested alongside GLP-1s. Your provider decides what fits.'),
+        ('Can peptides be combined with GLP-1s?', 'Combinations of hormone peptides such as tirzepatide are well studied. Your peptide specialist helps decide what fits.'),
     ]),
     ("Injury recovery and performance", [
         ("What injuries do you help with?", "Tendon, ligament and muscle injuries, post-surgery recovery alongside your surgeon's plan, joint discomfort and training or duty wear-and-tear."),
