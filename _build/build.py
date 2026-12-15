@@ -64,8 +64,8 @@ PAGES = {
         "Peptide therapy memberships from $499 to $999 per month, what drives cost and how to judge peptide quality and evidence."),
     "ConciergeVsAppsArticle.dc.html": ("learn/concierge-vs-glp-1-apps/", "Concierge Weight Loss vs GLP-1 Telehealth Apps | Luxury Medical Group",
         "How concierge medical weight loss compares with GLP-1 telehealth apps on care team, check-ins, scope and price."),
-    "BPCvsTBArticle.dc.html": ("learn/bpc-157-vs-tb-500/", "BPC-157 vs TB-500: Differences, Research & Status | Luxury Medical Group",
-        "How BPC-157 and TB-500 differ, what animal and human research shows, whether they are combined and their 2026 regulatory status."),
+    "BPCvsTBArticle.dc.html": ("learn/bpc-157-vs-tb-500/", "BPC-157 vs TB-500: Differences & Research | Luxury Medical Group",
+        "How BPC-157 and TB-500 differ, what animal and human research shows, and whether they are combined."),
     "FRShiftWorkArticle.dc.html": ("learn/first-responder-shift-work-sleep/", "Shift Work, Sleep & Metabolism for First Responders | Luxury Medical Group",
         "How night and rotating shifts affect sleep, weight and metabolism, and a practical health plan for police, fire and EMS."),
     "FRInjuryArticle.dc.html": ("learn/first-responder-injury-recovery/", "Recovering From Duty Injuries: Police, Fire & EMS Guide | Luxury Medical Group",
@@ -78,8 +78,8 @@ PAGES = {
         "Converts a provider-prescribed dose into volume and syringe units. For current members only."),
 }
 NOINDEX_ALWAYS = {"Calculator.dc.html"}
-PAGES["PeptideLibrary.dc.html"] = ("peptide-library/", "Peptide Library: Research, Evidence & Status for 48 Peptides | Luxury Medical Group",
-    "An evidence-graded guide to BPC-157, TB-500, GHK-Cu, NAD+, semaglutide, tirzepatide and more: what each is, how it works, research and regulatory status.")
+PAGES["PeptideLibrary.dc.html"] = ("peptide-library/", "Peptide Library: Research & Evidence for 48 Peptides | Luxury Medical Group",
+    "A guide to BPC-157, TB-500, GHK-Cu, NAD+, semaglutide, tirzepatide and more: what each is, how it works and what the research shows.")
 _man = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "peptides", "manifest.json")
 if os.path.exists(_man):
     for _m in json.load(open(_man)):

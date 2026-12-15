@@ -197,8 +197,6 @@ body = "\n\n".join([
     ]),
     H2.format(id="together", t="Are they used together?"),
     P.format(t="They are often combined because they act on different repair pathways, but the combination has not been tested in human trials. Any plan should support proven rehab such as progressive loading, sleep and nutrition, not replace it."),
-    H2.format(id="status", t="Regulatory status"),
-    P.format(t="Neither is FDA approved. Both were placed on FDA's restricted compounding list in 2023; HHS announced in February 2026 plans to move them back, and an FDA advisory committee reviewed them in July 2026. Final status is still being worked out."),
 ])
 faqs = [
     ("Which is better, BPC-157 or TB-500?", "Neither has strong human evidence for injuries. BPC-157 has more animal musculoskeletal research; thymosin beta-4, the basis of TB-500, has human skin-ulcer data."),
@@ -212,7 +210,7 @@ sources = [
 article("BPCvsTBArticle.dc.html", "Article: BPC-157 vs TB-500", "Recovery · 2026 update",
         "BPC-157 vs TB-500: differences, research and how they are used", 6,
         "BPC-157 is linked mainly to blood vessel growth and collagen-producing cells; TB-500, based on thymosin beta-4, helps repair cells migrate into injured tissue and limits scarring. BPC-157 has more animal musculoskeletal research, while thymosin beta-4 has human skin-ulcer data. Neither is FDA approved, and the combination has not been studied in people.",
-        [("difference", "The main difference"), ("together", "Using them together"), ("status", "Regulatory status"), ("faq", "FAQ")],
+        [("difference", "The main difference"), ("together", "Using them together"), ("faq", "FAQ")],
         body, faqs, sources, 3800)
 fix("BPCvsTBArticle.dc.html")
 
@@ -342,11 +340,11 @@ GROUPS = [
     ]),
     ("Peptides", [
         ("What are peptides?", "Short chains of amino acids that act as signals in the body. Some, like semaglutide, are FDA-approved medicines; many others are early research compounds."),
-        ("Are peptides FDA approved?", "Some are, for specific uses, such as tesamorelin, bremelanotide (PT-141) and elamipretide (SS-31). Many popular wellness peptides are not. Our peptide library lists the status of each."),
+        ("Are peptides FDA approved?", "Some are, for specific uses, such as tesamorelin, bremelanotide (PT-141) and elamipretide (SS-31). Many popular wellness peptides are not."),
         ("Do peptides help injuries heal?", "Peptides such as BPC-157 and TB-500 show promise in animal studies, but human evidence for injuries is limited. They may support, not replace, proven rehab."),
         ("Are peptides safe?", "Safety data vary widely by peptide, and many lack long-term human data. A provider reviews your history and considers options only where legally available and clinically appropriate."),
         ("Why not buy peptides online?", "Products sold as \"research use only\" are not regulated for human use, and their purity and content are not guaranteed."),
-        ('What is the peptide library?', 'An evidence-graded guide to every peptide we offer, explaining what each is, how it is thought to work, the research and its regulatory status.'),
+        ('What is the peptide library?', 'A guide to every peptide we offer, explaining what each is, how it is thought to work, and what the research shows.'),
         ('What is the difference between BPC-157 and TB-500?', 'BPC-157 is linked to blood vessel growth and collagen-producing cells; TB-500, based on thymosin beta-4, helps repair cells migrate into injured tissue and limits scarring.'),
         ('Can peptides be combined with GLP-1s?', 'Combinations of hormone peptides such as tirzepatide are well studied; most wellness peptides have not been tested alongside GLP-1s. Your provider decides what fits.'),
     ]),

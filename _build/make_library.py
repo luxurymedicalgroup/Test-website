@@ -89,18 +89,16 @@ def esc(t):
 for p in P:
     n = esc(p["name"])
     related = [q for q in P if q["cat"] == p["cat"] and q["slug"] != p["slug"]][:6]
-    faqs = [("Is %s FDA approved?" % p["name"], p["legal"]),
-            ("What does the research show about %s?" % p["name"], p["research"]),
+    faqs = [("What does the research show about %s?" % p["name"], p["research"]),
             ("How is %s thought to work?" % p["name"], p["how"]),
             ("Does Luxury Medical Group offer %s?" % p["name"],
              "Our providers consider %s only where it is legally available and clinically appropriate for you. Book a free consultation to discuss your goals." % p["name"])]
-    srcs = SOURCES.get(p["slug"], []) + [("PubMed: published research on %s" % p["name"], "https://pubmed.ncbi.nlm.nih.gov/?term=" + p["name"].replace(" ", "+").replace("+", "%2B") if False else "https://pubmed.ncbi.nlm.nih.gov/?term=" + "+".join(p["name"].replace("+", " ").split())), GENERAL_SOURCE]
+    srcs = SOURCES.get(p["slug"], []) + [("PubMed: published research on %s" % p["name"], "https://pubmed.ncbi.nlm.nih.gov/?term=" + p["name"].replace(" ", "+").replace("+", "%2B") if False else "https://pubmed.ncbi.nlm.nih.gov/?term=" + "+".join(p["name"].replace("+", " ").split()))]
     body = []
     body.append('<article style="max-width: 820px; margin: 0 auto; padding: 32px 32px 88px; display: flex; flex-direction: column; gap: 20px; font-size: 17px; color: #D9D5CC">')
     body.append('<nav aria-label="Breadcrumb" style="font-size: 13px; color: #8E8A82"><a href="Main.dc.html" style="color: #A8A49C; text-decoration: none">Home</a> / <a href="PeptideLibrary.dc.html" style="color: #A8A49C; text-decoration: none">Peptide library</a> / %s</nav>' % n)
     body.append('<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">%s</span>' % esc(CATNAME[p["cat"]]))
     body.append('<h1 style="margin: 0; font-family: \'Cormorant Garamond\', serif; font-weight: 500; font-size: 52px; line-height: 1.08; color: #F5F3EE">%s: what it is, how it works and what the research shows</h1>' % n)
-    body.append(badge(p["status"]))
     body.append('<span style="font-size: 14px; color: #A8A49C">Also known as %s · Written by the Luxury Medical Group editorial team · Updated December 14, 2026</span>' % esc(p["aka"]))
     body.append('<aside aria-label="Quick answer" style="background: #121211; border: 1px solid #C9A45C; padding: 24px 28px; display: flex; flex-direction: column; gap: 8px">'
                 '<strong style="color: #C9A45C; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Quick answer</strong>'
@@ -111,8 +109,6 @@ for p in P:
     body.append('<p style="margin: 0">%s</p>' % esc(p["how"]))
     body.append(H2 % ("research", "What the research shows"))
     body.append('<p style="margin: 0">%s</p>' % esc(p["research"]))
-    body.append(H2 % ("status", "Regulatory status"))
-    body.append('<p style="margin: 0">%s</p>' % esc(p["legal"]))
     body.append('<p style="margin: 0; font-size: 15px; color: #A8A49C">This page is educational and does not include dosing. Any use of %s is decided with a licensed provider after a medical evaluation.</p>' % n)
     body.append('<div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="Main.dc.html#book" style="background: #C9A45C; color: #0B0B0C; text-decoration: none; font-weight: 600; padding: 16px 26px">Book a free consultation</a>'
                 '<a href="PeptideLibrary.dc.html" style="border: 1px solid #C9A45C; color: #F5F3EE; text-decoration: none; padding: 15px 26px">Back to the peptide library</a></div>')
