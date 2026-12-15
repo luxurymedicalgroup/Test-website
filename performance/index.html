@@ -219,14 +219,12 @@ btns.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttrib
  document.querySelectorAll('a[data-topic]').forEach(function(c){c.style.display=(t==='All'||c.getAttribute('data-topic')===t)?'':'none';});});});
 var mg=document.getElementById('calc-mg');
 if(mg){var ml=document.getElementById('calc-ml'),dose=document.getElementById('calc-dose'),sc=document.getElementById('calc-scale');
- function r(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString();}
  function calc(){var a=parseFloat(mg.value),b=parseFloat(ml.value),c=parseFloat(dose.value),u=parseFloat(sc.value),ok=a>0&&b>0&&c>0;
   var conc=ok?a/b:0,vol=ok?c/conc:0;
-  document.getElementById('calc-conc').textContent=ok?r(conc,2):'–';
-  document.getElementById('calc-vol').textContent=ok?r(vol,3):'–';
-  document.getElementById('calc-units').textContent=ok?r(vol*u,1):'–';
-  document.getElementById('calc-unit-label').textContent=u===10?'marks':'units';
-  document.getElementById('calc-doses').textContent=ok?r(a/c,1):'–';}
+  document.getElementById('calc-conc').textContent=ok?conc.toFixed(3)+' mg/mL':'—';
+  document.getElementById('calc-vol').textContent=ok?vol.toFixed(3)+' mL':'—';
+  document.getElementById('calc-units').textContent=ok?(vol*u).toFixed(1)+' units/marks':'—';
+  document.getElementById('calc-doses').textContent=ok?(a/c).toFixed(1)+' doses':'—';}
  [mg,ml,dose,sc].forEach(function(i){i.addEventListener('input',calc);i.addEventListener('change',calc);});
  document.getElementById('calc-go').addEventListener('click',calc);
  document.getElementById('calc-reset').addEventListener('click',function(){mg.value='10';ml.value='2';dose.value='0.25';sc.value='100';calc();});
