@@ -53,7 +53,7 @@ details summary{cursor:pointer;list-style:none}
 <nav aria-label="Breadcrumb" style="font-size: 13px; color: #8E8A82"><a href="Main.dc.html" style="color: #A8A49C; text-decoration: none">Home</a> / <a href="Learn.dc.html" style="color: #A8A49C; text-decoration: none">Learn</a> / %(crumb)s</nav>
 <span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">%(eyebrow)s</span>
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 54px; line-height: 1.08; color: #F5F3EE">%(h1)s</h1>
-<span style="font-size: 14px; color: #A8A49C">Medically reviewed by Dr. James O. Hill II, DO [pending review] · Updated December 14, 2026 · %(minutes)s min read</span>
+<span style="font-size: 14px; color: #A8A49C">Written by the Luxury Medical Group editorial team · Updated December 14, 2026 · %(minutes)s min read</span>
 
 <aside aria-label="Quick answer" style="background: #121211; border: 1px solid #C9A45C; padding: 26px 28px; display: flex; flex-direction: column; gap: 8px">
 <strong style="color: #C9A45C; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Quick answer</strong>
@@ -185,3 +185,66 @@ article("ExerciseArticle.dc.html", "Article: exercise and nutrition on GLP-1s",
         [("muscle", "Muscle on a GLP-1"), ("strength", "Strength training"), ("protein", "Protein and diet"), ("results", "Keeping your results"), ("lmg", "How we support you"), ("faq", "FAQ")],
         body2, faqs2, sources2, 4500)
 print("written")
+
+# ---------- Article 3: Peptides and injury recovery ----------
+if "--recovery" in sys.argv:
+    body3 = "\n\n".join([
+        H2.format(id="healing", t="How injuries heal"),
+        P.format(t="Soft-tissue healing runs in three overlapping stages: inflammation, which clears damage; repair, when new blood vessels and collagen form; and remodeling, when that new tissue is strengthened by load over weeks to months. Tendons and ligaments have a limited blood supply, which is why they heal slowly and why researchers have looked for ways to support the repair stage."),
+        H2.format(id="how", t="How peptides are thought to support healing"),
+        P.format(t="Peptides are short chains of amino acids that act as signals in the body. Researchers study several of them because, in laboratory and animal studies, they appear to switch on the same pathways the body uses to repair tissue:"),
+        ul(["<strong>BPC-157</strong>, a peptide derived from a protein in gastric juice, activates pathways tied to new blood vessel growth (VEGFR2) and nitric oxide signaling, and increases fibroblast activity, the cells that lay down new collagen.",
+            "<strong>Thymosin beta-4</strong> (the natural peptide behind TB-500) binds actin, a structural protein, and helps repair cells migrate to an injury, form new blood vessels and reduce scar formation.",
+            "<strong>GHK-Cu</strong>, a copper peptide found in human plasma, attracts immune and blood-vessel cells to a wound and stimulates collagen production."]),
+        H2.format(id="research", t="What the research shows on peptides for injury recovery"),
+        P.format(t="The mechanisms are promising, but the strength of evidence differs widely between peptides and between animals and people:"),
+        table(["Peptide", "Strongest evidence", "Human evidence for injuries"], [
+            ["BPC-157", "Rodent studies of tendon, ligament, muscle and bone injuries showed faster, stronger healing", "Very limited. A 2025 systematic review found 35 preclinical studies and 1 clinical study, with no clinical safety data"],
+            ["Thymosin beta-4 / TB-500", "Animal wound, eye and heart studies; phase 2 human trials in skin ulcers", "In two phase 2 ulcer trials it sped healing by almost a month in patients who healed. Musculoskeletal human data are limited"],
+            ["GHK-Cu", "Animal wound studies; long use in skin-care products", "Topical skin data exist; no strong human studies of injected GHK-Cu for wounds or injuries"],
+        ]),
+        '<p style="margin: 0; font-size: 14px; color: #A8A49C">Animal results do not always carry over to people. None of these peptides is FDA approved to treat injuries.</p>',
+        H2.format(id="proven", t="What is proven to speed recovery"),
+        P.format(t="Whatever else is part of a plan, these foundations have the strongest human evidence:"),
+        ul(["<strong>Progressive loading.</strong> Exercise therapy that gradually increases load is the first-line treatment for tendon injuries, backed by three decades of research on pain and function.",
+            "<strong>Sleep.</strong> Sleep supports tissue regeneration and immune function, and athletes who sleep less than about 7 hours have a higher injury risk.",
+            "<strong>Protein and nutrition.</strong> Enough protein and overall calories give healing tissue the building blocks it needs.",
+            "<strong>The right diagnosis.</strong> Imaging or a specialist visit when needed, so you treat the actual injury."]),
+        H2.format(id="plan", t="How we build an injury recovery plan"),
+        ul(["A provider evaluation of your injury, history, goals and any surgeon or physical therapist instructions.",
+            "Coordination with physical therapists, chiropractors and orthopedic specialists in our partner network.",
+            "Nutrition and sleep guidance to support repair.",
+            "Peptide options considered by your provider only where legally available and clinically appropriate.",
+            "Weekly check-ins with your care coordinator team as you progress."]),
+        H2.format(id="status", t="The legal status of recovery peptides"),
+        P.format(t="BPC-157, TB-500 and similar peptides are not FDA-approved medicines. In July 2026 an FDA advisory committee recommended allowing several of them, including BPC-157 and TB-500, to be compounded with a prescription, while FDA's own scientists advised against it. Rules are still changing and vary by state, which is why a licensed provider should guide any use."),
+        H2.format(id="urgent", t="When to see a doctor right away"),
+        P.format(t="Get urgent care for a visible deformity, a popping injury with rapid swelling, inability to bear weight, numbness or weakness, or signs of infection. Peptides are not a substitute for diagnosis, surgery or physical therapy when those are needed."),
+    ])
+    faqs3 = [
+        ("Do peptides heal injuries?", "In animal studies, peptides such as BPC-157 and thymosin beta-4 sped up tendon, ligament, muscle and skin healing. Human evidence for injuries is still very limited, so they are best viewed as a possible addition to proven care, not a replacement."),
+        ("What is the difference between BPC-157 and TB-500?", "BPC-157 is linked mainly to blood-vessel growth and collagen-producing cells. TB-500 is based on thymosin beta-4, which helps repair cells move into an injury and limits scarring."),
+        ("Can peptides replace physical therapy?", "No. Progressive loading exercise is the best-proven treatment for tendon and muscle injuries. Any peptide plan should support rehab, not replace it."),
+        ("How long does a tendon injury take to heal?", "Many tendon injuries take weeks to months, because tendons have a limited blood supply. A structured loading program shortens recovery and lowers the risk of reinjury."),
+        ("Is BPC-157 legal?", "BPC-157 is not FDA approved. Its compounding status has been under review in 2026 and rules vary by state, so it should only be considered under a licensed provider's care."),
+    ]
+    sources3 = [
+        ("McGuire et al.: BPC-157 for musculoskeletal healing, narrative review (PMC)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446177/"),
+        ("BPC-157 in orthopaedic sports medicine: systematic review (HSS Journal, 2025)", "https://pubmed.ncbi.nlm.nih.gov/40756949/"),
+        ("BPC-157 systematic review: 35 preclinical studies, 1 clinical study (PMC)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12313605/"),
+        ("Gwyer et al.: BPC 157 and musculoskeletal soft tissue healing (Cell Tissue Res, 2019)", "https://pubmed.ncbi.nlm.nih.gov/30915550/"),
+        ("Thymosin beta-4: a multi-functional regenerative peptide (PubMed)", "https://pubmed.ncbi.nlm.nih.gov/22074294/"),
+        ("Thymosin beta-4 accelerates dermal healing in animal models and patients (PubMed)", "https://pubmed.ncbi.nlm.nih.gov/23050815/"),
+        ("GHK peptide in skin regeneration (PMC)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508379/"),
+        ("GoodRx: what is GHK-Cu", "https://www.goodrx.com/health-topic/peptides/what-is-ghk-cu"),
+        ("Exercise therapy for tendinopathy: evidence synthesis (PMC)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10641714/"),
+        ("Sleep monitoring, immune function and injury risk in athletes (PMC)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666701/"),
+        ("AJMC: what to know about FDA's peptide reversal (2026)", "https://ajmc.com/view/5-things-to-know-about-the-fda-s-peptide-reversal"),
+    ]
+    article("PeptidesRecoveryArticle.dc.html", "Article: peptides and injury recovery",
+            "Recovery · 2026 update",
+            "Peptides and injury recovery: how they may support healing and what the research shows", 11,
+            "Peptides such as BPC-157, thymosin beta-4 (TB-500) and GHK-Cu activate repair pathways in laboratory and animal studies, including new blood vessel growth, collagen production and cell migration into injured tissue. Human evidence for injuries is still limited, so the best results come from pairing any peptide plan with proven care: progressive loading, sleep, nutrition and an accurate diagnosis.",
+            [("healing", "How injuries heal"), ("how", "How peptides may help"), ("research", "What the research shows"), ("proven", "What is proven"), ("plan", "Our recovery plan"), ("status", "Legal status"), ("urgent", "When to see a doctor"), ("faq", "FAQ")],
+            body3, faqs3, sources3, 6200)
+    print("recovery article written")

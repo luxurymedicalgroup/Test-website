@@ -48,6 +48,10 @@ PAGES = {
         "What large trials show about combining GLP-1s with other hormone peptides, what is still early research, and how a provider decides what fits your plan."),
     "ExerciseArticle.dc.html": ("learn/exercise-and-nutrition-on-glp-1/", "Why Exercise and Diet Matter on GLP-1s: Protect Muscle and Keep Results | LMG",
         "How strength training and protein protect muscle on semaglutide and tirzepatide, with a simple weekly plan and protein targets."),
+    "RecoveryService.dc.html": ("injury-recovery/", "Injury Recovery & Peptide Therapy | Physician-Guided | Luxury Medical Group",
+        "Physician-guided injury recovery for athletes, first responders and active adults: evaluation, rehab coordination, nutrition, sleep and provider-reviewed peptide options."),
+    "PeptidesRecoveryArticle.dc.html": ("learn/peptides-injury-recovery/", "How Peptides May Support Injury Healing: BPC-157, TB-500 & GHK-Cu Research | LMG",
+        "How BPC-157, thymosin beta-4 (TB-500) and GHK-Cu are thought to support tissue repair, what animal and human studies show, and what is proven to speed recovery."),
     "Partners.dc.html": ("partners/", "Partner with Luxury Medical Group | Peptide & GLP-1 Programs for Clinics",
         "Physician-guided peptide and GLP-1 programs for medical practices, med spas, chiropractors, red light studios, gyms and wellness businesses."),
     "Calculator.dc.html": ("patient-tools/dosing-calculator/", "Dosing Calculator for Members | Luxury Medical Group",
@@ -121,6 +125,7 @@ ARTICLES = [
     ("Weight management", "How GLP-1 medicines work, explained by a physician", 6, None),
     ("Weight management", "What concierge weight loss costs, and what is included", 5, None),
     ("Healthy aging", "Which biomarkers matter most after 40", 7, None),
+    ("Recovery", "Peptides and injury recovery: how they may support healing and what the research shows", 11, "PeptidesRecoveryArticle.dc.html"),
     ("Recovery", "Sleep, shift work and metabolism: what the research shows", 8, None),
     ("Peptides", "GLP-1s and peptides: what the research says about using them together", 8, "PeptidesArticle.dc.html"),
     ("First responders", "A wellness plan for 24-hour shifts", 6, None),
@@ -221,11 +226,12 @@ def schema_for(name, path, title, desc, markup):
     elif name.endswith("Article.dc.html"):
         about = {"RetatrutideArticle.dc.html": {"@type": "Drug", "name": "Retatrutide"},
                  "PeptidesArticle.dc.html": {"@type": "MedicalTherapy", "name": "GLP-1 and peptide combination therapy"},
-                 "ExerciseArticle.dc.html": {"@type": "MedicalTherapy", "name": "Exercise and nutrition during GLP-1 treatment"}}[name]
+                 "ExerciseArticle.dc.html": {"@type": "MedicalTherapy", "name": "Exercise and nutrition during GLP-1 treatment"},
+                 "PeptidesRecoveryArticle.dc.html": {"@type": "MedicalTherapy", "name": "Peptides in soft-tissue injury recovery"}}[name]
         graph.append({"@type": "MedicalWebPage", "headline": title, "url": url, "description": desc,
                       "dateModified": "2026-12-14", "about": about,
                       "author": {"@type": "Organization", "name": "Luxury Medical Group editorial team", "url": SITE + "/learn/"}, "publisher": {"@id": ORG["@id"]}})
-    elif name in ("WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html"):
+    elif name in ("WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html", "RecoveryService.dc.html"):
         svc = {"@type": "Service", "name": re.sub(r"\s*\|.*", "", title), "provider": {"@id": ORG["@id"]},
                "areaServed": "US", "url": url}
         if name == "Memberships.dc.html":
@@ -332,7 +338,7 @@ img[src*="assets/img/"]{box-shadow:0 0 0 6px rgba(201,164,92,.06),0 30px 70px rg
 .reveal.in{opacity:1;transform:none}
 
 .menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(5,5,5,.4);color:#F5F3EE;cursor:pointer;align-items:center;justify-content:center}
-@media (max-width:900px){
+@media (max-width:1320px){
  header nav[aria-label="Main"]{display:none!important;width:100%;flex-direction:column;gap:0!important;padding:8px 0 4px}
  header.menu-open nav[aria-label="Main"]{display:flex!important}
  header nav[aria-label="Main"] a{padding:12px 0!important;border-top:1px solid rgba(201,164,92,.15)}
