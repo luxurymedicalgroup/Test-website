@@ -41,7 +41,7 @@ PAGES = {
     "Locations.dc.html": ("locations/", "Locations: Denver, Colorado and Nationwide Telehealth | Luxury Medical Group",
         "Based in Denver and serving Castle Rock, Parker, Lone Tree, Colorado Springs and patients in all 50 states by telehealth."),
     "Learn.dc.html": ("learn/", "Learning Center: Metabolic Health and Healthy Aging | Luxury Medical Group",
-        "Physician-reviewed articles on weight management, GLP-1 medicines, peptides, recovery and healthy aging."),
+        "Research-backed articles on weight management, GLP-1 medicines, peptides, recovery and healthy aging."),
     "RetatrutideArticle.dc.html": ("learn/retatrutide-fda-approval-status/", "Retatrutide FDA Approval Status, Results & Availability (2026) | LMG",
         "Is retatrutide FDA approved? When it may be available, how it compares with tirzepatide and semaglutide, side effects, and options you can start today."),
     "PeptidesArticle.dc.html": ("learn/glp-1-and-peptides-research/", "GLP-1s and Peptides: What the Research Says About Combining Them | LMG",
@@ -170,6 +170,23 @@ def render_page(name, markup):
     return markup
 
 
+def tag_cards(markup):
+    """Give bordered/padded content cards the premium card treatment; mark the featured plan."""
+    def tag(m):
+        t = m.group(0)
+        sm = re.search(r'style="([^"]*)"', t)
+        st = sm.group(1) if sm else ""
+        if "class=" in t or "border-radius: 999px" in st or not re.search(r"padding: (2[4-9]|3\d)px", st):
+            return t
+        featured = "border: 1px solid #C9A45C; background: #121211" in st
+        bordered = "border: 1px solid #2A2722" in st
+        filled = re.search(r"background: #(0B0B0C|121211); padding: (2[4-9]|3\d)px", st)
+        if not (featured or bordered or filled):
+            return t
+        cls = "lux-card featured" if featured else "lux-card"
+        return t.replace("<" + m.group(1) + " ", '<%s class="%s" ' % (m.group(1), cls), 1)
+    return re.sub(r"<(div|a|article|aside|form)\b[^>]*>", tag, markup)
+
 def faq_schema(markup):
     pairs = re.findall(r"<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>", markup, re.S)
     if not pairs:
@@ -207,7 +224,7 @@ def schema_for(name, path, title, desc, markup):
                  "ExerciseArticle.dc.html": {"@type": "MedicalTherapy", "name": "Exercise and nutrition during GLP-1 treatment"}}[name]
         graph.append({"@type": "MedicalWebPage", "headline": title, "url": url, "description": desc,
                       "dateModified": "2026-12-14", "about": about,
-                      "reviewedBy": {"@id": PHYSICIAN["@id"]}, "publisher": {"@id": ORG["@id"]}})
+                      "author": {"@type": "Organization", "name": "Luxury Medical Group editorial team", "url": SITE + "/learn/"}, "publisher": {"@id": ORG["@id"]}})
     elif name in ("WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html"):
         svc = {"@type": "Service", "name": re.sub(r"\s*\|.*", "", title), "provider": {"@id": ORG["@id"]},
                "areaServed": "US", "url": url}
@@ -262,6 +279,18 @@ if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(fu
  var b=document.createElement('button');b.type='button';b.className='menu-btn';b.setAttribute('aria-label','Open menu');b.setAttribute('aria-expanded','false');
  b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
  cta.parentElement.appendChild(b);b.addEventListener('click',function(){var o=h.classList.toggle('menu-open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});})();
+
+(function(){
+var bar=document.createElement('div');bar.className='progress';document.body.appendChild(bar);
+function prog(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}
+window.addEventListener('scroll',prog,{passive:true});prog();
+document.querySelectorAll('.lux-card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var nums=document.querySelectorAll('[data-count]');
+function run(el){var t=el.getAttribute('data-count');if(t===''||reduce)return;var target=parseFloat(t),pre=el.getAttribute('data-prefix')||'',suf=el.getAttribute('data-suffix')||'',st=null;
+ function step(ts){if(!st)st=ts;var k=Math.min(1,(ts-st)/1600);var e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(target*e)+suf;if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io2.unobserve(e.target);}});},{threshold:.6});nums.forEach(function(n){io2.observe(n);});}
+})();
 document.querySelectorAll('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch){p.catch(function(){});}});
 document.querySelectorAll('form[data-demo-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});
  f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.textContent='Preview only: connect this form to your booking system';});});});
@@ -311,6 +340,34 @@ img[src*="assets/img/"]{box-shadow:0 0 0 6px rgba(201,164,92,.06),0 30px 70px rg
  header a[style*="linear-gradient(120deg"]{padding:11px 16px!important;font-size:11px!important}
  header img[alt=""]{height:44px!important}header img[alt="Luxury Medical Group"]{height:30px!important}
 }
+
+/* ---- Premium layer ---- */
+html{scroll-behavior:smooth}
+::selection{background:#C9A45C;color:#0B0B0C}
+html{scrollbar-color:#8B6B2F #0B0B0C;scrollbar-width:thin}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:300;background:linear-gradient(90deg,#8B6B2F,#F3DFA6,#C9A45C);box-shadow:0 0 12px rgba(243,223,166,.6)}
+section[style*="border-top: 1px solid #2A2722"],section[style*="border-bottom: 1px solid #2A2722"]{border-image:linear-gradient(90deg,transparent,rgba(201,164,92,.45),transparent) 1!important}
+footer{position:relative;border-top:none!important}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(243,223,166,.7),transparent)}
+span[style*="letter-spacing: 0.24em"]::before{content:"";display:inline-block;width:28px;height:1px;margin-right:12px;vertical-align:middle;background:linear-gradient(90deg,transparent,#C9A45C)}
+.lux-card{position:relative;background:linear-gradient(160deg,#181715 0%,#0E0E0D 60%)!important;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease!important;overflow:hidden}
+.lux-card::before{content:"";position:absolute;inset:0;padding:1px;background:linear-gradient(140deg,rgba(243,223,166,.55),rgba(201,164,92,.06) 35%,rgba(201,164,92,.06) 65%,rgba(243,223,166,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;border-radius:inherit}
+.lux-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(243,223,166,.12),transparent 60%)}
+.lux-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(201,164,92,.35)!important}
+.lux-card:hover::after{opacity:1}
+.lux-card>*{position:relative;z-index:1}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(201,164,92,.6),0 0 40px rgba(201,164,92,.10)}50%{box-shadow:0 0 0 1px rgba(243,223,166,.9),0 0 70px rgba(201,164,92,.25)}}
+.featured{animation:glowpulse 4.5s ease-in-out infinite}
+section[style*="background: #C9A45C"]{background:linear-gradient(110deg,#8B6B2F,#C9A45C 28%,#F3DFA6 50%,#C9A45C 72%,#8B6B2F)!important;background-size:220% auto!important;animation:sheen 12s linear infinite}
+section[style*="background: #C9A45C"] h2{color:#140F04}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+[data-fx]>div>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+[data-fx]>div>*:nth-child(2){animation-delay:.12s}[data-fx]>div>*:nth-child(3){animation-delay:.24s}[data-fx]>div>*:nth-child(4){animation-delay:.36s}[data-fx]>div>*:nth-child(5){animation-delay:.48s}[data-fx]>div>*:nth-child(6){animation-delay:.6s}
+[data-count]{background:linear-gradient(100deg,#8B6B2F,#F3DFA6 30%,#C9A45C 55%,#F3DFA6 80%,#8B6B2F);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:sheen 8s linear infinite}
+img[src*="assets/img/"]{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+img[src*="assets/img/"]:hover{transform:scale(1.015);filter:brightness(1.05)}
+@media (prefers-reduced-motion:reduce){[data-fx]>div>*,.featured,section[style*="background: #C9A45C"],[data-count]{animation:none!important}.lux-card,.lux-card:hover{transform:none!important}}
 @media (prefers-reduced-motion:reduce){span[style*="background-clip: text"],.fx-veins path{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 *{box-sizing:border-box}
 body{margin:0;background:#0B0B0C}
@@ -381,6 +438,7 @@ def main():
         if not name.endswith("Article.dc.html"):
             content = content.replace("<section", "<section data-fx", 1)
         content = fix_links(content, path)
+        content = tag_cards(content)
         out_dir = os.path.join(OUT, path)
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:

@@ -28,6 +28,34 @@ img[src*="assets/img/"]{box-shadow:0 0 0 6px rgba(201,164,92,.06),0 30px 70px rg
  header a[style*="linear-gradient(120deg"]{padding:11px 16px!important;font-size:11px!important}
  header img[alt=""]{height:44px!important}header img[alt="Luxury Medical Group"]{height:30px!important}
 }
+
+/* ---- Premium layer ---- */
+html{scroll-behavior:smooth}
+::selection{background:#C9A45C;color:#0B0B0C}
+html{scrollbar-color:#8B6B2F #0B0B0C;scrollbar-width:thin}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:300;background:linear-gradient(90deg,#8B6B2F,#F3DFA6,#C9A45C);box-shadow:0 0 12px rgba(243,223,166,.6)}
+section[style*="border-top: 1px solid #2A2722"],section[style*="border-bottom: 1px solid #2A2722"]{border-image:linear-gradient(90deg,transparent,rgba(201,164,92,.45),transparent) 1!important}
+footer{position:relative;border-top:none!important}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(243,223,166,.7),transparent)}
+span[style*="letter-spacing: 0.24em"]::before{content:"";display:inline-block;width:28px;height:1px;margin-right:12px;vertical-align:middle;background:linear-gradient(90deg,transparent,#C9A45C)}
+.lux-card{position:relative;background:linear-gradient(160deg,#181715 0%,#0E0E0D 60%)!important;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease!important;overflow:hidden}
+.lux-card::before{content:"";position:absolute;inset:0;padding:1px;background:linear-gradient(140deg,rgba(243,223,166,.55),rgba(201,164,92,.06) 35%,rgba(201,164,92,.06) 65%,rgba(243,223,166,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;border-radius:inherit}
+.lux-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(243,223,166,.12),transparent 60%)}
+.lux-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(201,164,92,.35)!important}
+.lux-card:hover::after{opacity:1}
+.lux-card>*{position:relative;z-index:1}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(201,164,92,.6),0 0 40px rgba(201,164,92,.10)}50%{box-shadow:0 0 0 1px rgba(243,223,166,.9),0 0 70px rgba(201,164,92,.25)}}
+.featured{animation:glowpulse 4.5s ease-in-out infinite}
+section[style*="background: #C9A45C"]{background:linear-gradient(110deg,#8B6B2F,#C9A45C 28%,#F3DFA6 50%,#C9A45C 72%,#8B6B2F)!important;background-size:220% auto!important;animation:sheen 12s linear infinite}
+section[style*="background: #C9A45C"] h2{color:#140F04}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+[data-fx]>div>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+[data-fx]>div>*:nth-child(2){animation-delay:.12s}[data-fx]>div>*:nth-child(3){animation-delay:.24s}[data-fx]>div>*:nth-child(4){animation-delay:.36s}[data-fx]>div>*:nth-child(5){animation-delay:.48s}[data-fx]>div>*:nth-child(6){animation-delay:.6s}
+[data-count]{background:linear-gradient(100deg,#8B6B2F,#F3DFA6 30%,#C9A45C 55%,#F3DFA6 80%,#8B6B2F);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:sheen 8s linear infinite}
+img[src*="assets/img/"]{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+img[src*="assets/img/"]:hover{transform:scale(1.015);filter:brightness(1.05)}
+@media (prefers-reduced-motion:reduce){[data-fx]>div>*,.featured,section[style*="background: #C9A45C"],[data-count]{animation:none!important}.lux-card,.lux-card:hover{transform:none!important}}
 @media (prefers-reduced-motion:reduce){span[style*="background-clip: text"],.fx-veins path{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 *{box-sizing:border-box}
 body{margin:0;background:#0B0B0C}
