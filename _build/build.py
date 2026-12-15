@@ -210,7 +210,7 @@ ORG = {
     "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Place", "name": "International, where legally permitted"}],
     "medicalSpecialty": ["Obesity medicine", "Preventive medicine"],
     "founder": [{"@type": "Person", "name": "Chandler Phillips", "jobTitle": "Co-founder, Certified Peptide Specialist"}, {"@type": "Person", "name": "Nicole Reinhardt", "jobTitle": "Co-founder, Certified Peptide Specialist"}],
-    "sameAs": [],
+    "sameAs": ["https://g.page/r/CUpdCh8K7G3tEAE"],
 }
 PHYSICIAN = {"@type": "Physician", "@id": SITE + "/about/#dr-hill", "name": "Dr. James O. Hill II, DO",
              "medicalSpecialty": "Emergency medicine", "worksFor": {"@id": SITE + "/#org"}}
