@@ -49,7 +49,7 @@ PAGES = {
     "ExerciseArticle.dc.html": ("learn/exercise-and-nutrition-on-glp-1/", "Why Exercise and Diet Matter on GLP-1s: Protect Muscle and Keep Results | LMG",
         "How strength training and protein protect muscle on semaglutide and tirzepatide, with a simple weekly plan and protein targets."),
     "RecoveryService.dc.html": ("injury-recovery/", "Injury Recovery & Peptide Therapy | Physician-Guided | Luxury Medical Group",
-        "Physician-guided injury recovery for athletes, first responders and active adults: evaluation, rehab coordination, nutrition, sleep and provider-reviewed peptide options."),
+        "Physician-guided injury recovery for athletes, first responders and active adults: evaluation, a return-to-activity plan, nutrition, sleep and provider-reviewed peptide options."),
     "PeptidesRecoveryArticle.dc.html": ("learn/peptides-injury-recovery/", "How Peptides May Support Injury Healing: BPC-157, TB-500 & GHK-Cu Research | LMG",
         "How BPC-157, thymosin beta-4 (TB-500) and GHK-Cu are thought to support tissue repair, what animal and human studies show, and what is proven to speed recovery."),
     "Partners.dc.html": ("partners/", "Partner with Luxury Medical Group | Peptide & GLP-1 Programs for Clinics",
