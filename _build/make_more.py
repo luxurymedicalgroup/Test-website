@@ -342,7 +342,7 @@ GROUPS = [
         ("What are peptides?", "Short chains of amino acids that act as signals in the body. Some, like semaglutide, are FDA-approved medicines; many others are early research compounds."),
         ("Are peptides FDA approved?", "Some are, for specific uses, such as tesamorelin, bremelanotide (PT-141) and elamipretide (SS-31). Many popular wellness peptides are not."),
         ("Do peptides help injuries heal?", "Peptides such as BPC-157 and TB-500 show promise in animal studies, but human evidence for injuries is limited. They may support, not replace, proven rehab."),
-        ("Are peptides safe?", "Safety data vary widely by peptide, and many lack long-term human data. A provider reviews your history and considers options only where legally available and clinically appropriate."),
+        ("Are peptides safe?", "Safety varies by peptide. Our clinical team reviews your history and considers options only where legally available and clinically appropriate."),
         ("Why not buy peptides online?", "Products sold as \"research use only\" are not regulated for human use, and their purity and content are not guaranteed."),
         ('What is the peptide knowledge center?', 'A guide to every peptide we offer, explaining what each is, how it is thought to work, and what the research shows.'),
         ('What is the difference between BPC-157 and TB-500?', 'BPC-157 is linked to blood vessel growth and collagen-producing cells; TB-500, based on thymosin beta-4, helps repair cells migrate into injured tissue and limits scarring.'),
