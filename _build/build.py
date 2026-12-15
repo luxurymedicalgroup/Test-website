@@ -23,6 +23,8 @@ LOGO_SRC = {
     "/_blob/da8242336dd13aecc0f62bb63ebee4f0": "assets/img/nicole-reinhardt.jpg",
     "/_blob/18463938aed40ed22696727bdc1ecf2a": "assets/img/lmg-launch-poster.jpg",
     "/_blob/9fad73bf716936d8ea61ed299ac42d35": "assets/video/lmg-launch.mp4",
+    "/_blob/ecea9d0cc1467ae0773cfae8c9caf902": "assets/video/lmg-hero.mp4",
+    "/_blob/a3ffe332bf90e3cd714734f3bff5e351": "assets/img/lmg-hero-poster.jpg",
 }
 
 PAGES = {
