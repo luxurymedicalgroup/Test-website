@@ -29,7 +29,7 @@ LOGO_SRC = {
 
 PAGES = {
     "Main.dc.html": ("", "Concierge Weight Management & Longevity Care | Luxury Medical Group",
-        "Physician-guided weight management, peptide therapy and hormone care by telehealth nationwide. Based in Denver, Colorado. Book a free consultation."),
+        "Physician-guided weight management, peptide therapy and hormone support by telehealth nationwide, cold-shipped to your home. Based in Denver, Colorado. Book a free consultation."),
     "WeightManagement.dc.html": ("medical-weight-loss/", "Medical Weight Loss by Telehealth | Physician-Guided | Luxury Medical Group",
         "Physician-guided medical weight management with GLP-1 medicine when clinically appropriate, monthly check-ins and concierge support. Nationwide from Denver."),
     "Memberships.dc.html": ("memberships-pricing/", "Concierge Wellness Membership Pricing ($499-$999/mo) | Luxury Medical Group",
@@ -38,8 +38,8 @@ PAGES = {
         "Meet Dr. James O. Hill II, DO, medical director, and founders Chandler Phillips and Nicole Reinhardt of Luxury Medical Group in Denver, Colorado."),
     "FirstResponders.dc.html": ("first-responders/", "First Responder Wellness Program | 20% Off | Luxury Medical Group",
         "Physician-guided wellness for police, fire, EMS, dispatch, corrections and veterans, with 20% off memberships. Founded by a former SWAT officer."),
-    "Locations.dc.html": ("locations/", "Locations: Denver, Colorado and Nationwide Telehealth | Luxury Medical Group",
-        "Based in Denver and serving Castle Rock, Parker, Lone Tree, Colorado Springs and patients in all 50 states by telehealth."),
+    "Locations.dc.html": ("locations/", "Locations: Colorado, All 50 States & International | Luxury Medical Group",
+        "Based in Denver and serving Colorado Springs, Fort Collins, Aspen, Vail, all 50 states by telehealth, and international clients where legally permitted."),
     "Learn.dc.html": ("learn/", "Learning Center: Metabolic Health and Healthy Aging | Luxury Medical Group",
         "Research-backed articles on weight management, GLP-1 medicines, peptides, recovery and healthy aging."),
     "RetatrutideArticle.dc.html": ("learn/retatrutide-fda-approval-status/", "Retatrutide FDA Approval Status, Results & Availability (2026) | LMG",
@@ -110,7 +110,7 @@ def fill(tpl, var, item):
 
 
 STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming']
-CO = [("Denver", "Headquarters and telehealth"), ("Castle Rock", "Douglas County"), ("Parker", "Douglas County"), ("Lone Tree", "Douglas County"), ("Colorado Springs", "El Paso County")]
+CO = [("Denver", "Headquarters and telehealth"), ("Colorado Springs", "El Paso County"), ("Fort Collins", "Larimer County"), ("Aspen", "Pitkin County"), ("Vail", "Eagle County")]
 PARTNER_TYPES = [
     ("Medical and family practices", "Add metabolic and longevity care without building it in-house."),
     ("Med spas", "Pair aesthetic services with physician-guided wellness."),
@@ -207,7 +207,7 @@ ORG = {
     "url": SITE + "/", "logo": SITE + "/assets/lmg-logo-full.png", "telephone": "+1-720-615-8162",
     "email": "lmg@luxurymedicalgroup.com",
     "address": {"@type": "PostalAddress", "addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "US"},
-    "areaServed": {"@type": "Country", "name": "United States"},
+    "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Place", "name": "International, where legally permitted"}],
     "medicalSpecialty": ["Obesity medicine", "Preventive medicine"],
     "founder": [{"@type": "Person", "name": "Chandler Phillips", "jobTitle": "Co-founder, Certified Peptide Specialist"}, {"@type": "Person", "name": "Nicole Reinhardt", "jobTitle": "Co-founder, Certified Peptide Specialist"}],
     "sameAs": [],
@@ -466,7 +466,7 @@ def main():
         else:
             f.write("# Preview build: keep crawlers out. Run build.py --production for the live site.\nUser-agent: *\nDisallow: /\n")
     with open(os.path.join(OUT, "llms.txt"), "w") as f:
-        f.write("# Luxury Medical Group\n\n> Physician-guided concierge wellness clinic based in Denver, Colorado, providing medical weight management, peptide therapy and hormone care by telehealth across the United States. Medical director: Dr. James O. Hill II, DO. Memberships $499-$999 per month; lab panel is a one-time $300 purchase. Cash-pay.\n\n## Key pages\n")
+        f.write("# Luxury Medical Group\n\n> Physician-guided concierge wellness clinic based in Denver, Colorado, providing medical weight management, peptide therapy and hormone support by telehealth across the United States and internationally where legally permitted. Orders are cold-shipped to patients' homes. Medical director: Dr. James O. Hill II, DO. Memberships $499-$999 per month; lab panel is a one-time $300 purchase. Cash-pay.\n\n## Key pages\n")
         for n, (p, t, d) in PAGES.items():
             if n in NOINDEX_ALWAYS:
                 continue
