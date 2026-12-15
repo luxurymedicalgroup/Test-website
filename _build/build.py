@@ -79,6 +79,8 @@ PAGES = {
 }
 PAGES["Quiz.dc.html"] = ("eligibility-quiz/", "Eligibility Quiz: Find Your Program in 2 Minutes | Luxury Medical Group",
     "Answer six quick questions to see which Luxury Medical Group program and membership fit your goals, then book a free consultation.")
+PAGES["Walkthrough.dc.html"] = ("membership-experience/", "A Day in Your Membership: Concierge Care, Week by Week | Luxury Medical Group",
+    "See exactly how a Luxury Medical Group membership works: weekly care coordinator check-ins, cold-shipped delivery and a team that replies in 1 hour or less.")
 NOINDEX_ALWAYS = {"Calculator.dc.html"}
 PAGES["PeptideLibrary.dc.html"] = ("peptide-library/", "Peptide Knowledge: Research & Evidence for 48 Peptides | Luxury Medical Group",
     "A guide to BPC-157, TB-500, GHK-Cu, NAD+, semaglutide, tirzepatide and more: what each is, how it works and what the research shows.")
