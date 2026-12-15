@@ -25,6 +25,7 @@ LOGO_SRC = {
     "/_blob/9fad73bf716936d8ea61ed299ac42d35": "assets/video/lmg-launch.mp4",
     "/_blob/ecea9d0cc1467ae0773cfae8c9caf902": "assets/video/lmg-hero.mp4",
     "/_blob/a3ffe332bf90e3cd714734f3bff5e351": "assets/img/lmg-hero-poster.jpg",
+    "/_blob/ea142eea1de6aef4bd2acdf7f61f8e8e": "assets/img/lmg-clinic-partnership.jpg",
 }
 
 PAGES = {
