@@ -78,12 +78,12 @@ PAGES = {
         "Converts a provider-prescribed dose into volume and syringe units. For current members only."),
 }
 NOINDEX_ALWAYS = {"Calculator.dc.html"}
-PAGES["PeptideLibrary.dc.html"] = ("peptide-library/", "Peptide Library: Research & Evidence for 48 Peptides | Luxury Medical Group",
+PAGES["PeptideLibrary.dc.html"] = ("peptide-library/", "Peptide Knowledge: Research & Evidence for 48 Peptides | Luxury Medical Group",
     "A guide to BPC-157, TB-500, GHK-Cu, NAD+, semaglutide, tirzepatide and more: what each is, how it works and what the research shows.")
 _man = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "peptides", "manifest.json")
 if os.path.exists(_man):
     for _m in json.load(open(_man)):
-        PAGES[_m["file"]] = ("peptide-library/%s/" % _m["slug"], "%s: What It Is, How It Works & Research | LMG Peptide Library" % _m["name"],
+        PAGES[_m["file"]] = ("peptide-library/%s/" % _m["slug"], "%s: What It Is, How It Works & Research | LMG Peptide Knowledge" % _m["name"],
                              _m["desc"] if len(_m["desc"]) < 150 else _m["desc"][:147].rsplit(" ", 1)[0] + "...")
 
 
@@ -286,7 +286,7 @@ def schema_for(name, path, title, desc, markup):
         if path.startswith("learn/") and path != "learn/":
             crumbs.append(("Learn", SITE + "/learn/"))
         if path.startswith("peptide-library/") and path != "peptide-library/":
-            crumbs.append(("Peptide library", SITE + "/peptide-library/"))
+            crumbs.append(("Peptide knowledge", SITE + "/peptide-library/"))
         crumbs.append((re.sub(r"\s*[|:].*", "", title), url))
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})

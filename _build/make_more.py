@@ -140,7 +140,7 @@ body = "\n\n".join([
         "<strong>Number of peptides.</strong> Plans with more options cost more.",
         "<strong>Cold-chain shipping.</strong> Peptides need temperature-controlled handling."]),
     H2.format(id="evidence", t="Know what you are paying for"),
-    P.format(t="Peptides differ widely in their evidence. Some, like tesamorelin and bremelanotide, have FDA-approved forms; others, like BPC-157 and TB-500, rest mainly on animal research. Our peptide library grades every option so you know what the science does and does not show before you spend money."),
+    P.format(t="Peptides differ widely in their evidence. Some, like tesamorelin and bremelanotide, have FDA-approved forms; others, like BPC-157 and TB-500, rest mainly on animal research. Our peptide knowledge center explains every option so you know what the science does and does not show before you spend money."),
 ])
 faqs = [
     ("How much does BPC-157 cost?", "At Luxury Medical Group, peptides are offered within memberships from $499 per month rather than priced individually, and only where legally available and clinically appropriate."),
@@ -344,7 +344,7 @@ GROUPS = [
         ("Do peptides help injuries heal?", "Peptides such as BPC-157 and TB-500 show promise in animal studies, but human evidence for injuries is limited. They may support, not replace, proven rehab."),
         ("Are peptides safe?", "Safety data vary widely by peptide, and many lack long-term human data. A provider reviews your history and considers options only where legally available and clinically appropriate."),
         ("Why not buy peptides online?", "Products sold as \"research use only\" are not regulated for human use, and their purity and content are not guaranteed."),
-        ('What is the peptide library?', 'A guide to every peptide we offer, explaining what each is, how it is thought to work, and what the research shows.'),
+        ('What is the peptide knowledge center?', 'A guide to every peptide we offer, explaining what each is, how it is thought to work, and what the research shows.'),
         ('What is the difference between BPC-157 and TB-500?', 'BPC-157 is linked to blood vessel growth and collagen-producing cells; TB-500, based on thymosin beta-4, helps repair cells migrate into injured tissue and limits scarring.'),
         ('Can peptides be combined with GLP-1s?', 'Combinations of hormone peptides such as tirzepatide are well studied; most wellness peptides have not been tested alongside GLP-1s. Your provider decides what fits.'),
     ]),

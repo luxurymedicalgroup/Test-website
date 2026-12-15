@@ -96,7 +96,7 @@ for p in P:
     srcs = SOURCES.get(p["slug"], []) + [("PubMed: published research on %s" % p["name"], "https://pubmed.ncbi.nlm.nih.gov/?term=" + p["name"].replace(" ", "+").replace("+", "%2B") if False else "https://pubmed.ncbi.nlm.nih.gov/?term=" + "+".join(p["name"].replace("+", " ").split()))]
     body = []
     body.append('<article style="max-width: 820px; margin: 0 auto; padding: 32px 32px 88px; display: flex; flex-direction: column; gap: 20px; font-size: 17px; color: #D9D5CC">')
-    body.append('<nav aria-label="Breadcrumb" style="font-size: 13px; color: #8E8A82"><a href="Main.dc.html" style="color: #A8A49C; text-decoration: none">Home</a> / <a href="PeptideLibrary.dc.html" style="color: #A8A49C; text-decoration: none">Peptide library</a> / %s</nav>' % n)
+    body.append('<nav aria-label="Breadcrumb" style="font-size: 13px; color: #8E8A82"><a href="Main.dc.html" style="color: #A8A49C; text-decoration: none">Home</a> / <a href="PeptideLibrary.dc.html" style="color: #A8A49C; text-decoration: none">Peptide knowledge</a> / %s</nav>' % n)
     body.append('<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">%s</span>' % esc(CATNAME[p["cat"]]))
     body.append('<h1 style="margin: 0; font-family: \'Cormorant Garamond\', serif; font-weight: 500; font-size: 52px; line-height: 1.08; color: #F5F3EE">%s: what it is, how it works and what the research shows</h1>' % n)
     body.append('<span style="font-size: 14px; color: #A8A49C">Also known as %s · Written by the Luxury Medical Group editorial team · Updated December 14, 2026</span>' % esc(p["aka"]))
@@ -111,7 +111,7 @@ for p in P:
     body.append('<p style="margin: 0">%s</p>' % esc(p["research"]))
     body.append('<p style="margin: 0; font-size: 15px; color: #A8A49C">This page is educational and does not include dosing. Any use of %s is decided with a licensed provider after a medical evaluation.</p>' % n)
     body.append('<div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="Main.dc.html#book" style="background: #C9A45C; color: #0B0B0C; text-decoration: none; font-weight: 600; padding: 16px 26px">Book a free consultation</a>'
-                '<a href="PeptideLibrary.dc.html" style="border: 1px solid #C9A45C; color: #F5F3EE; text-decoration: none; padding: 15px 26px">Back to the peptide library</a></div>')
+                '<a href="PeptideLibrary.dc.html" style="border: 1px solid #C9A45C; color: #F5F3EE; text-decoration: none; padding: 15px 26px">Back to peptide knowledge</a></div>')
     body.append(H2 % ("faq", "%s FAQ" % n))
     for i, (q, a) in enumerate(faqs):
         body.append('<details%s style="border-bottom: 1px solid #2A2722; padding: 16px 0"><summary style="font-weight: 500; color: #F5F3EE">%s</summary><p style="margin: 10px 0 0">%s</p></details>' % (" open" if i == 0 else "", esc(q), esc(a)))
@@ -123,15 +123,15 @@ for p in P:
                 + "".join('<a href="%s">%s</a>' % (u, esc(t)) for t, u in srcs)
                 + '<span>This page is educational and is not medical advice.</span></section>')
     body.append('</article>')
-    doc = HEAD % ("Peptide library: " + p["name"]) + "\n".join(body) + TAIL % 3400
+    doc = HEAD % ("Peptide knowledge: " + p["name"]) + "\n".join(body) + TAIL % 3400
     with open(os.path.join(PEP_DIR, "Pep_%s.dc.html" % p["slug"].replace("-", "_").replace("+", "")), "w", encoding="utf-8") as f:
         f.write(doc)
 
 # ---------- library index artboard ----------
 parts = []
 parts.append('<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 40px; display: flex; flex-direction: column; gap: 18px">')
-parts.append('<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Peptide library</span>')
-parts.append('<h1 style="margin: 0; font-family: \'Cormorant Garamond\', serif; font-weight: 500; font-size: 60px; line-height: 1.05; max-width: 900px">The peptide library: research, status and evidence for every peptide we offer</h1>')
+parts.append('<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Peptide knowledge</span>')
+parts.append('<h1 style="margin: 0; font-family: \'Cormorant Garamond\', serif; font-weight: 500; font-size: 60px; line-height: 1.05; max-width: 900px">Peptide knowledge: research and evidence for every peptide we offer</h1>')
 parts.append('<p style="margin: 0; font-size: 18px; color: #D9D5CC; max-width: 820px">An evidence-graded guide to %d peptides and related compounds: what each one is, how it is thought to work, what human and animal research shows, and its current regulatory status. Every option is considered by our providers only where legally available and clinically appropriate.</p>' % len(P))
 legend = "".join('<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #A8A49C"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%%; background: %s"></span>%s</span>' % (BADGE_COLORS[k], v) for k, v in STATUS_LABEL.items())
 parts.append('<div aria-label="Evidence key" style="display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 8px">%s</div>' % legend)
@@ -156,7 +156,7 @@ parts.append('<section style="background: #121211; border-top: 1px solid #2A2722
              '<h2 style="margin: 0; font-family: \'Cormorant Garamond\', serif; font-weight: 500; font-size: 36px">How to read this library</h2>'
              '<p style="margin: 0; color: #D9D5CC">Each entry separates FDA-approved uses, approvals outside the U.S., formal clinical trials and early laboratory or animal research. Animal results do not always carry over to people, and no page includes dosing. Your provider decides what fits your plan after a medical evaluation.</p>'
              '<a href="Main.dc.html#book" style="align-self: flex-start; background: #C9A45C; color: #0B0B0C; text-decoration: none; font-weight: 600; padding: 16px 26px">Book a free consultation</a></div></section>')
-doc = HEAD % "Peptide library" + "\n".join(parts) + TAIL % 6200
+doc = HEAD % "Peptide knowledge" + "\n".join(parts) + TAIL % 6200
 with open(os.path.join(PROJECT, "PeptideLibrary.dc.html"), "w", encoding="utf-8") as f:
     f.write(doc)
 
