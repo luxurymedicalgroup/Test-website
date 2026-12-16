@@ -12,7 +12,7 @@
  * Public API (window.LMGMeta):
  *   LMGMeta.lead({email, phone, firstName, lastName})      call after a form submits successfully
  *   LMGMeta.initiateCheckout()                               call when a date/time is selected on booking
- *   LMGMeta.schedule({email, phone, firstName, lastName})   call after "Confirm Appointment" succeeds
+ *   LMGMeta.scheduleId() / LMGMeta.scheduleConfirmed(id)   booking page, see server/meta-capi/README.md
  *   LMGMeta.track(name, params)                              any other standard event
  * Forms can instead dispatch:  form.dispatchEvent(new CustomEvent('lmg:form-success', {bubbles:true}))
  * on a <form data-meta-lead> and the user fields are read from the form.
@@ -101,7 +101,12 @@
     track: function (name, params) { track(name, params); },
     lead: function (user) { return serverEvent('Lead', user); },
     initiateCheckout: function () { track('InitiateCheckout'); },
-    schedule: function (user) { return serverEvent('Schedule', user); }
+    /* Schedule: the server copy is sent by the booking API (submit-booking) after Boulevard
+       confirms, using this same id. Call before submitting, pass the returned id as metaEventId
+       along with LMGMeta.cookies(), then call LMGMeta.scheduleConfirmed(id) when it succeeds. */
+    scheduleId: function () { return newId('Schedule'); },
+    scheduleConfirmed: function (id) { track('Schedule', {}, id); },
+    cookies: function () { return { fbp: cookie('_fbp'), fbc: fbc(), eventSourceUrl: location.href.split('#')[0] }; }
   };
 
   /* PageView: every page */

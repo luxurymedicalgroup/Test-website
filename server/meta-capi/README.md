@@ -1,31 +1,56 @@
 # Meta Pixel + Conversions API: go-live checklist
 
-Pixel ID: 1733428704971975
+Pixel ID: 1733428704971975. Everything below is OFF until the new site is live on luxurymedicalgroup.com.
 
-## What is already built into this site
-- `assets/js/lmg-meta.js` is loaded on every page. It only sends to Meta on luxurymedicalgroup.com.
-  On the test site it logs events to the browser console and `window.__lmgMetaLog` instead.
+## 1. Website (this repo)
+- `assets/js/lmg-meta.js` loads on every page and only sends to Meta on luxurymedicalgroup.com.
+  Elsewhere it logs to the browser console and `window.__lmgMetaLog`.
 - PageView: every page. ViewContent: home, service pages, memberships, first responders, dosing calculator.
-- AddToCart: clicks on any consultation button and on the dosing calculator (link or Calculate).
-- Lead: the consultation form (`form[data-meta-lead]`) fires Lead only after a successful submit.
-  When the form is connected to its real destination, call this after the success response:
-  `form.dispatchEvent(new CustomEvent('lmg:form-success', {bubbles: true}))`
-- Booking page (when it moves over): call `LMGMeta.initiateCheckout()` when a date/time is selected,
-  and `LMGMeta.schedule({email, phone, firstName, lastName})` after "Confirm Appointment" succeeds.
-- Lead and Schedule go to Meta twice with the same event_id (browser Pixel + server CAPI), so Meta dedupes them.
+- AddToCart: clicks on consultation buttons and on the dosing calculator.
+- Lead: the consultation form (`form[data-meta-lead]`). When the form is connected for real, after a
+  successful submit run: `form.dispatchEvent(new CustomEvent('lmg:form-success', {bubbles: true}))`.
+  The browser posts the server copy to `https://luxury-booking-api.vercel.app/api/meta-capi`.
 
-## Server side (do once, at launch)
-1. Copy `api/meta-capi.js` into the existing Vercel project `luxury-booking-api` (folder `api/`).
-   The browser posts to `https://luxury-booking-api.vercel.app/api/meta-capi`.
-   To use another host, set `window.LMG_CAPI_ENDPOINT` before lmg-meta.js loads.
-2. In Vercel > Settings > Environment Variables add `META_CAPI_TOKEN` (the token from Meta). Never put it in page code or git.
-3. Optional while testing: `META_TEST_EVENT_CODE` from Events Manager > Test events. Remove it after.
-4. Deploy, then check Events Manager > Test events for PageView, ViewContent, AddToCart, Lead and Schedule,
-   and confirm Lead and Schedule show as "Deduplicated".
+## 2. Booking API (Vercel project luxury-booking-api)
+Files are in `booking-api/` here, and as a full project zip in the project files.
+- `lib/meta-capi.js`: shared helper. Hashes email, phone and names with SHA-256, adds IP and user agent.
+- `api/meta-capi.js`: relay for the website Lead event (only accepts requests from luxurymedicalgroup.com).
+- `api/submit-booking.js`: after Boulevard checkout succeeds, sends Schedule to Meta server side.
+  It never blocks or fails a booking if Meta is down.
+
+Vercel > Settings > Environment Variables:
+- `META_CAPI_TOKEN`: the token from Meta. Never put it in code or git.
+- `META_CAPI_ENABLED`: set to `true` on launch day. Until then nothing is sent.
+- Optional: `META_TEST_EVENT_CODE` while testing in Events Manager > Test events (remove after).
+
+## 3. booking.html (when it moves to the new site)
+Load the script in `<head>`: `<script src="/assets/js/lmg-meta.js" defer></script>`
+
+In the time-slot click handler, after `bookingSession.bookableTimeId = time.id;` add:
+```js
+window.LMGMeta && LMGMeta.initiateCheckout();
+```
+Before building `payload` in the submit handler add:
+```js
+const metaEventId = window.LMGMeta ? LMGMeta.scheduleId() : undefined;
+const metaCookies = window.LMGMeta ? LMGMeta.cookies() : {};
+```
+and add to `payload`: `metaEventId, fbp: metaCookies.fbp, fbc: metaCookies.fbc, eventSourceUrl: metaCookies.eventSourceUrl,`
+
+After the success check (right after the `throw new Error(boulevardMessage)` block) add:
+```js
+window.LMGMeta && LMGMeta.scheduleConfirmed(metaEventId);
+```
+Browser and server Schedule share the same event_id, so Meta counts each booking once.
+
+## 4. Check before launch
+In Events Manager > Test events, confirm PageView, ViewContent, AddToCart, Lead, InitiateCheckout and
+Schedule arrive, and that Lead and Schedule show as deduplicated.
 
 ## Privacy
-Events carry no health details (no treatments, conditions or quiz answers). Contact details are hashed with SHA-256 on the server before they reach Meta. Keep it that way.
+No health details (treatments, conditions, quiz answers, appointment type) are sent in any event.
+Keep it that way.
 
 ## Still open
-- Purchase: depends on where patients pay (Stripe, Boulevard, invoicing). Send Purchase with value and currency from that system.
-- The old Pixel 2125100464766664 is on the live site's jesse, karmel, sophia and thank-you pages. Decide whether to keep it.
+- Purchase: depends on where patients pay.
+- The old Pixel 2125100464766664 on the live jesse, karmel, sophia and thank-you pages.
