@@ -1,5 +1,5 @@
 /*
- * Luxury Medical Group: Meta Pixel + browser events, with Conversions API (CAPI) handoff.
+ * Luxury Medical Group: Google tag (GA4) + Meta Pixel browser events, with Conversions API (CAPI) handoff.
  *
  * - Loads the real Pixel only on luxurymedicalgroup.com. Everywhere else (preview, local)
  *   events are logged to the console and to window.__lmgMetaLog so they can be tested
@@ -23,6 +23,18 @@
   var host = location.hostname.toLowerCase();
   var LIVE = /(^|\.)luxurymedicalgroup\.com$/.test(host);
   var log = (window.__lmgMetaLog = window.__lmgMetaLog || []);
+
+  /* Google tag (gtag.js), GA4 property G-SNLV2G5QJD. Live domain only, like the Pixel. */
+  var GA_ID = 'G-SNLV2G5QJD';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  if (LIVE) {
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(g);
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+  }
 
   if (LIVE) {
     /* Meta Pixel base code */
@@ -99,7 +111,7 @@
   window.LMGMeta = {
     live: LIVE,
     track: function (name, params) { track(name, params); },
-    lead: function (user) { return serverEvent('Lead', user); },
+    lead: function (user) { if (LIVE) window.gtag('event', 'generate_lead'); return serverEvent('Lead', user); },
     initiateCheckout: function () { track('InitiateCheckout'); },
     /* Schedule: the server copy is sent by the booking API (submit-booking) after Boulevard
        confirms, using this same id. Call before submitting, pass the returned id as metaEventId
@@ -131,6 +143,6 @@
   /* Lead: fired only when a form reports a successful submit */
   document.addEventListener('lmg:form-success', function (e) {
     var form = e.target;
-    if (form && form.matches && form.matches('form[data-meta-lead]')) serverEvent('Lead', userFromForm(form));
+    if (form && form.matches && form.matches('form[data-meta-lead]')) { if (LIVE) window.gtag('event', 'generate_lead'); serverEvent('Lead', userFromForm(form)); }
   });
 })();

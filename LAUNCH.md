@@ -16,5 +16,5 @@ The preview stays hidden from Google until launch. On launch day:
      Fix the missing comma after "karmel-franklin" in booking.html's referral list first.
 3. **Forms.** Consultation, partner, guide and newsletter forms post to Formspree (form mzddpykw).
    Send one real test of each and confirm it arrives. Add luxurymedicalgroup.com to the Formspree form's allowed domains if restricted.
-4. **Meta Pixel and Conversions API.** Follow `server/meta-capi/README.md`.
+4. **Meta Pixel, Conversions API and Google Analytics.** Follow `server/meta-capi/README.md`. The Google tag (G-SNLV2G5QJD) turns on by itself once the site is on luxurymedicalgroup.com.
 5. **Search Console.** Verify the domain, submit `/sitemap.xml`, and watch the Coverage report for the first two weeks.
