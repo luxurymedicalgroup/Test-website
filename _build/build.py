@@ -193,7 +193,7 @@ def render_page(name, markup):
     elif name == "Partners.dc.html":
         tpl = template_of(markup)
         markup = sc_for(markup, "\n".join(fill(tpl, "t", {"name": n, "line": l}) for n, l in PARTNER_TYPES))
-        markup = markup.replace('<form style=', '<form data-demo-form style=')
+        markup = markup.replace('<form style=', '<form data-demo-form style=').replace('<form data-meta-lead style=', '<form data-demo-form data-meta-lead style=')
     elif name == "Learn.dc.html":
         src_js = read("Learn.dc.html")
         TOPICS[:] = re.findall(r"'([^']+)'", re.search(r"const names = \[(.*?)\];", src_js).group(1))
@@ -223,9 +223,9 @@ def render_page(name, markup):
         for out in ("conc", "vol", "units", "doses"):
             markup = markup.replace("{{%s}}" % out, '<span id="calc-%s">–</span>' % out)
     else:
-        markup = markup.replace('<form style=', '<form data-demo-form style=')
+        markup = markup.replace('<form style=', '<form data-demo-form style=').replace('<form data-meta-lead style=', '<form data-demo-form data-meta-lead style=')
     if name == "Main.dc.html":
-        markup = markup.replace('<form style=', '<form data-demo-form style=')
+        markup = markup.replace('<form style=', '<form data-demo-form style=').replace('<form data-meta-lead style=', '<form data-demo-form data-meta-lead style=')
     if "{{" in markup:
         raise SystemExit("Unrendered template value left in %s" % name)
     return markup
@@ -553,6 +553,7 @@ def page_html(name, path, title, desc, content):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{css}">
+<script src="{meta_js}" defer></script>
 <script type="application/ld+json">{schema}</script>
 </head>
 <body>
@@ -561,7 +562,7 @@ def page_html(name, path, title, desc, content):
 </body>
 </html>
 """.format(title=html.escape(title), desc=html.escape(desc), robots=robots, url=SITE + "/" + path, site=SITE,
-           icon=icon, css=css_href, schema=json.dumps(schema, ensure_ascii=False), bar=bar, content=content, script=SCRIPT)
+           icon=icon, css=css_href, meta_js=rel(path, "assets/js/lmg-meta.js"), schema=json.dumps(schema, ensure_ascii=False), bar=bar, content=content, script=SCRIPT)
 
 QUIZ_BANNER = (
     '<section aria-label="Find your program" style="background: #121211; border-top: 1px solid #2A2722">'
@@ -580,6 +581,8 @@ def main():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     with open(os.path.join(OUT, "assets", "site.css"), "w") as f:
         f.write(CSS)
+    os.makedirs(os.path.join(OUT, "assets", "js"), exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "js", "lmg-meta.js"), os.path.join(OUT, "assets", "js", "lmg-meta.js"))
     for asset in LOGO_SRC.values():
         os.makedirs(os.path.dirname(os.path.join(OUT, asset)), exist_ok=True)
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), asset), os.path.join(OUT, asset))
