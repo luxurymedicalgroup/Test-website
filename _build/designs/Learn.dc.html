@@ -41,9 +41,11 @@ a{color:#C9A45C}a:hover{color:#E2C68A}
 <div style="max-width: 900px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
 <h2 data-polished style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 31px">The LMG Letter</h2>
 <p style="margin: 0; color: #A8A49C">One thoughtful email a month on metabolic health and longevity. No spam. Unsubscribe anytime.</p>
-<form style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%">
-<label style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Email address<input type="email" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 15px"></label>
-<button type="button" style="align-self: flex-end; background: linear-gradient(120deg, #8B6B2F, #C9A45C 38%, #F3DFA6 52%, #C9A45C 66%, #8B6B2F); color: #140F04; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; border: 0; font-weight: 600; font-size: 15px; padding: 16px 26px; cursor: pointer">Subscribe</button>
+<form data-endpoint="https://formspree.io/f/mzddpykw" data-success="Thank you. You are subscribed to The LMG Letter." style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%">
+<input type="hidden" name="form" value="LMG Letter signup">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<label style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Email address<input name="email" required type="email" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 15px"></label>
+<button type="submit" style="align-self: flex-end; background: linear-gradient(120deg, #8B6B2F, #C9A45C 38%, #F3DFA6 52%, #C9A45C 66%, #8B6B2F); color: #140F04; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; border: 0; font-weight: 600; font-size: 15px; padding: 16px 26px; cursor: pointer">Subscribe</button>
 </form>
 </div>
 </section>

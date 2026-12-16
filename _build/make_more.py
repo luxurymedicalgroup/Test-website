@@ -359,7 +359,7 @@ GROUPS = [
         ("How do I receive my treatment?", "Every order is cold-shipped directly to your home in temperature-controlled packaging."),
         ("Which states do you serve?", "All 50 states by telehealth. We are based in Denver, Colorado."),
         ("Do you serve international clients?", "Yes, where legally permitted. Our team confirms what we can offer in your country before you begin."),
-        ("Which Colorado cities do you serve?", "Denver, Colorado Springs, Fort Collins, Aspen, Vail and the rest of Colorado."),
+        ("Which Colorado cities do you serve?", "Denver, Colorado Springs, Fort Collins, Aspen, Vail, Castle Rock, Lone Tree, Parker and the rest of Colorado."),
     ]),
     ("Membership and support", [
         ("How often will I hear from my team?", "Every member has weekly check-ins with a dedicated care coordinator team."),

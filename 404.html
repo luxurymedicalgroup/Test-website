@@ -92,7 +92,15 @@ function run(el){var t=el.getAttribute('data-count');if(t===''||reduce)return;va
  function step(ts){if(!st)st=ts;var k=Math.min(1,(ts-st)/1600);var e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(target*e)+suf;if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
 if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io2.unobserve(e.target);}});},{threshold:.6});nums.forEach(function(n){io2.observe(n);});}
 })();
+(function(){var vs=document.querySelectorAll('video[data-lazy-autoplay]');if(!vs.length)return;if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!v.paused&&v.muted){v.pause();}});},{rootMargin:'200px 0px'});vs.forEach(function(v){io.observe(v);});})();
 document.querySelectorAll('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch){p.catch(function(){});}});
+document.querySelectorAll('form[data-endpoint]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');if(!b||b.disabled)return;var t=b.textContent;b.disabled=true;b.textContent='Sending...';
+ var old=f.querySelector('[data-form-msg]');if(old)old.remove();
+ function msg(txt,ok){var m=document.createElement('p');m.setAttribute('data-form-msg','');m.setAttribute('role','status');m.style.cssText='grid-column:1/-1;flex-basis:100%;margin:0;font-size:15px;color:'+(ok?'#C9A45C':'#E8A0A0');m.textContent=txt;f.appendChild(m);}
+ fetch(f.getAttribute('data-endpoint'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status);
+  msg(f.getAttribute('data-success')||'Thank you. We received your message.',true);f.dispatchEvent(new CustomEvent('lmg:form-success',{bubbles:true}));f.reset();b.textContent='Sent';})
+ .catch(function(){b.disabled=false;b.textContent=t;msg('Something went wrong. Please call or text (720) 615-8162 and our team will help right away.',false);});});});
 document.querySelectorAll('form[data-demo-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});
  f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.textContent='Preview only: connect this form to your booking system';});});});
 var btns=document.querySelectorAll('.topic-btn');
@@ -148,7 +156,7 @@ function wire(k){root.querySelectorAll('[data-v]').forEach(function(b){b.addEven
  var nx=root.querySelector('[data-next]');if(nx)nx.addEventListener('click',function(){if(nx.disabled)return;if(step===steps().length-1)result();else{step++;render();}root.scrollIntoView({behavior:'smooth',block:'start'});});}
 function result(){var wantsW=A.goal==='weight'||A.extras.indexOf('weight')>-1,b=bmi(),glp=wantsW&&b&&(b>=30||(b>=27&&A.cond!=='no'));
  var others=[A.goal].concat(A.extras).filter(function(x){return x!=='weight';}).length;var prog,link,plan,price;
- var PROG={weight:['Medical weight management','weight'],recovery:['Injury recovery','recovery'],performance:['Performance optimization','performance'],aging:['Longevity and healthy aging','peptides'],hormone:['Hormone support','memberships']};
+ var PROG={weight:['Medical weight management','weight'],recovery:['Injury recovery','recovery'],performance:['Performance optimization','performance'],aging:['Longevity and healthy aging','peptides'],hormone:['Hormone support','hormone']};
  var PLANS={'Triple Stack':{p:499,s:'3 peptides, no GLP-1',i:['3 specialist-selected peptides','No GLP-1 medicine included']},'Quad Stack':{p:699,s:'4 peptides, no GLP-1',i:['4 specialist-selected peptides','No GLP-1 medicine included']},'Silver':{p:699,s:'GLP-1 + 2 supporting peptides',i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','2 specialist-selected supporting peptides']},'Gold':{p:799,s:'GLP-1 + 3 supporting peptides',i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','3 specialist-selected supporting peptides','Priority concierge support']},'Platinum':{p:999,s:'GLP-1 + 4 supporting peptides',i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','4 specialist-selected supporting peptides','Priority concierge support']}};
  var ALL=['Free consultation and team evaluation','Weekly care team check-ins','Direct access to your care team 7 days a week','Cold-shipped to your door'];
  if(wantsW&&glp){prog=PROG.weight;var ex=[A.goal].concat(A.extras).filter(function(x){return x!=='weight';}).length;

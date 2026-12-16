@@ -42,7 +42,7 @@ PAGES = {
     "FirstResponders.dc.html": ("first-responders/", "First Responder Wellness Program | 20% Off | Luxury Medical Group",
         "Team-guided wellness for police, fire, EMS, dispatch, corrections and veterans, with 20% off memberships. Founded by a former SWAT officer."),
     "Locations.dc.html": ("locations/", "Locations: Colorado, All 50 States & International | Luxury Medical Group",
-        "Based in Denver and serving Colorado Springs, Fort Collins, Aspen, Vail, all 50 states by telehealth, and international clients where legally permitted."),
+        "Based in Denver and serving Colorado Springs, Fort Collins, Aspen, Vail, Castle Rock, Lone Tree, Parker, all 50 states by telehealth, and international clients where legally permitted."),
     "Learn.dc.html": ("learn/", "Learning Center: Metabolic Health and Healthy Aging | Luxury Medical Group",
         "Research-backed articles on weight management, GLP-1 medicines, peptides, recovery and healthy aging."),
     "RetatrutideArticle.dc.html": ("learn/retatrutide-fda-approval-status/", "Retatrutide FDA Approval Status, Results & Availability (2026) | LMG",
@@ -90,7 +90,15 @@ PAGES["Walkthrough.dc.html"] = ("membership-experience/", "A Day in Your Members
     "See exactly how a Luxury Medical Group membership works: weekly care coordinator check-ins, cold-shipped delivery and a team that replies in 1 hour or less, 8 AM to 11 PM, 7 days a week.")
 PAGES["Guide.dc.html"] = ("glp-1-strength-guide/", "Free GLP-1 Strength & Protein Playbook (PDF) | Luxury Medical Group",
     "Free 4-page guide for semaglutide and tirzepatide patients: daily protein targets, a beginner strength plan and a printable habit tracker.")
-CITY_PAGES = [("denver", "Denver"), ("colorado_springs", "Colorado Springs"), ("fort_collins", "Fort Collins"), ("aspen", "Aspen"), ("vail", "Vail")]
+PAGES["SafetyArticle.dc.html"] = ("safety-and-eligibility/", "Treatment Safety & Eligibility: GLP-1 and Peptides | Luxury Medical Group",
+    "Who qualifies for GLP-1 weight loss medicine, who should not take it, common side effects, when to get help and how peptides are evaluated at Luxury Medical Group.")
+PAGES["EditorialArticle.dc.html"] = ("editorial-policy/", "Editorial & Medical Content Policy | Luxury Medical Group",
+    "How Luxury Medical Group researches, writes, updates and corrects its educational health content.")
+PAGES["DrHill.dc.html"] = ("about/dr-james-hill/", "Dr. James O. Hill II, DO | Medical Director | Luxury Medical Group",
+    "Dr. James O. Hill II, DO, is a board-certified emergency physician, U.S. Army veteran and medical director of Luxury Medical Group, licensed in all 50 states.")
+PAGES["HormoneService.dc.html"] = ("hormone-support/", "Hormone Support With Peptides by Telehealth | Luxury Medical Group",
+    "Peptide-based hormone support: growth hormone releasing peptides, kisspeptin and gonadorelin, with an optional $300 lab panel and weekly care team check-ins. Free consultation.")
+CITY_PAGES = [("denver", "Denver"), ("colorado_springs", "Colorado Springs"), ("fort_collins", "Fort Collins"), ("aspen", "Aspen"), ("vail", "Vail"), ("castle_rock", "Castle Rock"), ("lone_tree", "Lone Tree"), ("parker", "Parker")]
 for _slug, _name in CITY_PAGES:
     PAGES["City_%s.dc.html" % _slug] = ("locations/%s/" % _slug.replace("_", "-"),
         "Concierge Weight Loss & Peptide Therapy in %s, CO | Luxury Medical Group" % _name,
@@ -135,7 +143,7 @@ def fix_links(markup, page_path):
         dest = PAGES[target][0]
         url = rel(page_path, dest) or "./"
         return 'href="%s%s"' % (url, frag)
-    markup = re.sub(r'href="([A-Za-z_]+\.dc\.html)(#[\w-]+)?"', repl, markup)
+    markup = re.sub(r'href="([A-Za-z0-9_]+\.dc\.html)(#[\w-]+)?"', repl, markup)
     for blob, asset in LOGO_SRC.items():
         markup = markup.replace(blob, rel(page_path, asset))
     return markup
@@ -161,7 +169,7 @@ def fill(tpl, var, item):
 
 
 STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming']
-CO = [("Denver", "Our home base, served by telehealth"), ("Colorado Springs", "El Paso County"), ("Fort Collins", "Larimer County"), ("Aspen", "Pitkin County"), ("Vail", "Eagle County")]
+CO = [("Denver", "Our home base, served by telehealth"), ("Colorado Springs", "El Paso County"), ("Fort Collins", "Larimer County"), ("Aspen", "Pitkin County"), ("Vail", "Eagle County"), ("Castle Rock", "Douglas County"), ("Lone Tree", "Douglas County"), ("Parker", "Douglas County")]
 PARTNER_TYPES = [
     ("Medical and family practices", "Add metabolic and longevity care without building it in-house."),
     ("Med spas", "Pair aesthetic services with Luxury Medical Group team-guided wellness."),
@@ -268,8 +276,11 @@ ORG = {
     "founder": [{"@type": "Person", "name": "Chandler Phillips", "jobTitle": "Co-founder, Certified Peptide Specialist"}, {"@type": "Person", "name": "Nicole Reinhardt", "jobTitle": "Co-founder, Certified Peptide Specialist"}],
     "sameAs": ["https://g.page/r/CUpdCh8K7G3tEAE"],
 }
-PHYSICIAN = {"@type": "Physician", "@id": SITE + "/about/#dr-hill", "name": "Dr. James O. Hill II, DO",
-             "medicalSpecialty": "Emergency medicine", "worksFor": {"@id": SITE + "/#org"}}
+PHYSICIAN = {"@type": "Physician", "@id": SITE + "/about/dr-james-hill/#dr-hill", "name": "Dr. James O. Hill II, DO",
+             "url": SITE + "/about/dr-james-hill/", "image": SITE + "/assets/img/dr-hill.jpg",
+             "medicalSpecialty": "Emergency", "jobTitle": "Medical director",
+             "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nova Southeastern University College of Osteopathic Medicine"},
+             "worksFor": {"@id": SITE + "/#org"}}
 
 
 def schema_for(name, path, title, desc, markup):
@@ -279,6 +290,11 @@ def schema_for(name, path, title, desc, markup):
         graph += [ORG, PHYSICIAN]
     elif name == "About.dc.html":
         graph += [ORG, PHYSICIAN]
+    elif name == "DrHill.dc.html":
+        graph += [ORG, PHYSICIAN, {"@type": "ProfilePage", "url": url, "name": title, "mainEntity": {"@id": PHYSICIAN["@id"]}, "dateModified": "2026-12-16"}]
+    elif name in ("SafetyArticle.dc.html", "EditorialArticle.dc.html"):
+        graph.append({"@type": "MedicalWebPage", "headline": title, "url": url, "description": desc, "dateModified": "2026-12-16",
+                      "author": {"@type": "Organization", "name": "Luxury Medical Group editorial team"}, "publisher": {"@id": ORG["@id"]}})
     elif name.startswith("Pep_"):
         graph.append({"@type": "MedicalWebPage", "headline": title, "url": url, "description": desc, "dateModified": "2026-12-14",
                       "about": {"@type": "Drug", "name": re.sub(r":.*", "", title)},
@@ -296,7 +312,7 @@ def schema_for(name, path, title, desc, markup):
         graph.append({"@type": "Service", "name": "Concierge weight loss and peptide therapy in %s, Colorado" % city, "provider": {"@id": ORG["@id"]},
                       "areaServed": {"@type": "City", "name": city, "containedInPlace": {"@type": "State", "name": "Colorado"}},
                       "availableChannel": {"@type": "ServiceChannel", "name": "Telehealth"}, "url": url})
-    elif name in ("WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html", "RecoveryService.dc.html", "PerformanceService.dc.html"):
+    elif name in ("HormoneService.dc.html", "WeightManagement.dc.html", "Memberships.dc.html", "Partners.dc.html", "FirstResponders.dc.html", "RecoveryService.dc.html", "PerformanceService.dc.html"):
         svc = {"@type": "Service", "name": re.sub(r"\s*\|.*", "", title), "provider": {"@id": ORG["@id"]},
                "areaServed": "US", "url": url}
         if name == "Memberships.dc.html":
@@ -366,7 +382,15 @@ function run(el){var t=el.getAttribute('data-count');if(t===''||reduce)return;va
  function step(ts){if(!st)st=ts;var k=Math.min(1,(ts-st)/1600);var e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(target*e)+suf;if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
 if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io2.unobserve(e.target);}});},{threshold:.6});nums.forEach(function(n){io2.observe(n);});}
 })();
+(function(){var vs=document.querySelectorAll('video[data-lazy-autoplay]');if(!vs.length)return;if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!v.paused&&v.muted){v.pause();}});},{rootMargin:'200px 0px'});vs.forEach(function(v){io.observe(v);});})();
 document.querySelectorAll('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch){p.catch(function(){});}});
+document.querySelectorAll('form[data-endpoint]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');if(!b||b.disabled)return;var t=b.textContent;b.disabled=true;b.textContent='Sending...';
+ var old=f.querySelector('[data-form-msg]');if(old)old.remove();
+ function msg(txt,ok){var m=document.createElement('p');m.setAttribute('data-form-msg','');m.setAttribute('role','status');m.style.cssText='grid-column:1/-1;flex-basis:100%;margin:0;font-size:15px;color:'+(ok?'#C9A45C':'#E8A0A0');m.textContent=txt;f.appendChild(m);}
+ fetch(f.getAttribute('data-endpoint'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status);
+  msg(f.getAttribute('data-success')||'Thank you. We received your message.',true);f.dispatchEvent(new CustomEvent('lmg:form-success',{bubbles:true}));f.reset();b.textContent='Sent';})
+ .catch(function(){b.disabled=false;b.textContent=t;msg('Something went wrong. Please call or text (720) 615-8162 and our team will help right away.',false);});});});
 document.querySelectorAll('form[data-demo-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});
  f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.textContent='Preview only: connect this form to your booking system';});});});
 var btns=document.querySelectorAll('.topic-btn');
@@ -422,7 +446,7 @@ function wire(k){root.querySelectorAll('[data-v]').forEach(function(b){b.addEven
  var nx=root.querySelector('[data-next]');if(nx)nx.addEventListener('click',function(){if(nx.disabled)return;if(step===steps().length-1)result();else{step++;render();}root.scrollIntoView({behavior:'smooth',block:'start'});});}
 function result(){var wantsW=A.goal==='weight'||A.extras.indexOf('weight')>-1,b=bmi(),glp=wantsW&&b&&(b>=30||(b>=27&&A.cond!=='no'));
  var others=[A.goal].concat(A.extras).filter(function(x){return x!=='weight';}).length;var prog,link,plan,price;
- var PROG={weight:['Medical weight management','weight'],recovery:['Injury recovery','recovery'],performance:['Performance optimization','performance'],aging:['Longevity and healthy aging','peptides'],hormone:['Hormone support','memberships']};
+ var PROG={weight:['Medical weight management','weight'],recovery:['Injury recovery','recovery'],performance:['Performance optimization','performance'],aging:['Longevity and healthy aging','peptides'],hormone:['Hormone support','hormone']};
  var PLANS={'Triple Stack':{p:499,s:'3 peptides, no GLP-1',i:['3 specialist-selected peptides','No GLP-1 medicine included']},'Quad Stack':{p:699,s:'4 peptides, no GLP-1',i:['4 specialist-selected peptides','No GLP-1 medicine included']},'Silver':{p:699,s:'GLP-1 + 2 supporting peptides',i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','2 specialist-selected supporting peptides']},'Gold':{p:799,s:'GLP-1 + 3 supporting peptides',i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','3 specialist-selected supporting peptides','Priority concierge support']},'Platinum':{p:999,s:'GLP-1 + 4 supporting peptides',i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','4 specialist-selected supporting peptides','Priority concierge support']}};
  var ALL=['Free consultation and team evaluation','Weekly care team check-ins','Direct access to your care team 7 days a week','Cold-shipped to your door'];
  if(wantsW&&glp){prog=PROG.weight;var ex=[A.goal].concat(A.extras).filter(function(x){return x!=='weight';}).length;
@@ -530,6 +554,15 @@ img{max-width:100%}
 """
 
 
+def speed(content):
+    """Mobile speed: lazy-load images below the header, and only load the long launch video when it scrolls into view."""
+    head_end = content.find("</header>")
+    head, rest = (content[:head_end], content[head_end:]) if head_end > -1 else ("", content)
+    rest = re.sub(r'<img(?![^>]*\bloading=)', '<img loading="lazy" decoding="async"', rest)
+    rest = rest.replace('<video autoplay muted loop playsinline controls preload="auto"', '<video data-lazy-autoplay muted loop playsinline controls preload="none"')
+    return head + rest
+
+
 def page_html(name, path, title, desc, content):
     robots = "noindex, nofollow" if (not PRODUCTION or name in NOINDEX_ALWAYS) else "index, follow"
     schema = schema_for(name, path, title, desc, content)
@@ -600,6 +633,7 @@ def main():
             content = content.replace("<section", "<section data-fx", 1)
         content = fix_links(content, path)
         content = tag_cards(content)
+        content = speed(content)
         out_dir = os.path.join(OUT, path)
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
@@ -627,6 +661,49 @@ def main():
                 continue
             f.write("- [%s](%s/%s): %s\n" % (re.sub(r"\s*\|.*", "", t), SITE, p, d))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    if PRODUCTION:
+        write_redirects()
+
+
+# Old live-site URLs -> new pages (301). Pages that must keep working as-is at launch
+# (booking.html, thank-you.html, privacy.html, hipaa.html and the partner referral pages
+# jesse/karmel/sophia/Authentic/fit-responder) are copied over unchanged, not redirected.
+REDIRECTS = {
+    "/index.html": "/",
+    "/about.html": "/about/",
+    "/calculator.html": "/patient-tools/dosing-calculator/",
+    "/wellness-partner.html": "/partners/",
+    "/sema.html": "/medical-weight-loss/",
+    "/tirze.html": "/medical-weight-loss/",
+    "/reta.html": "/learn/retatrutide-fda-approval-status/",
+    "/triple-stack.html": "/memberships-pricing/",
+    "/quad-stack.html": "/memberships-pricing/",
+    "/silver.html": "/memberships-pricing/",
+    "/gold.html": "/memberships-pricing/",
+    "/platinum.html": "/memberships-pricing/",
+    "/jessebackup.html": "/",
+    "/jesseold.html": "/",
+}
+
+
+def write_redirects():
+    """301s for every host: vercel.json (Vercel), _redirects (Netlify / Cloudflare Pages),
+    and instant-redirect HTML files for GitHub Pages, which cannot send real 301s."""
+    with open(os.path.join(OUT, "vercel.json"), "w") as f:
+        json.dump({"cleanUrls": False, "trailingSlash": True,
+                   "redirects": [{"source": a, "destination": b, "permanent": True} for a, b in REDIRECTS.items()]}, f, indent=2)
+    with open(os.path.join(OUT, "_redirects"), "w") as f:
+        for a, b in REDIRECTS.items():
+            f.write("%s %s 301\n" % (a, b))
+    for a, b in REDIRECTS.items():
+        if a == "/index.html":
+            continue
+        url = SITE + b
+        with open(os.path.join(OUT, a.lstrip("/")), "w", encoding="utf-8") as f:
+            f.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | Luxury Medical Group</title>'
+                    '<link rel="canonical" href="%s"><meta name="robots" content="noindex, follow">'
+                    '<meta http-equiv="refresh" content="0; url=%s"><script>location.replace("%s"+location.search+location.hash)</script>'
+                    '</head><body><p>This page has moved to <a href="%s">%s</a>.</p></body></html>' % (url, b, b, b, url))
 
 
 main()
