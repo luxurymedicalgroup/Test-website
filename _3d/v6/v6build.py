@@ -7,7 +7,9 @@ Adaptations, nothing else: links to the live domain become relative, photos use 
 site's existing copies, noindex/nofollow + preview banner (test site), canonical/OG tags,
 the site's Meta Pixel + GA4 script, and the home page's JSON-LD schema.
 """
-import os, re
+import os, re, sys
+PROD = '--production' in sys.argv  # live site: indexable, no preview banner
+OUT = next((a.split('=',1)[1] for a in sys.argv if a.startswith('--out=')), 'index.html')
 HERE = os.path.dirname(os.path.abspath(__file__))
 s = open(os.path.join(HERE, 'original.html'), encoding='utf-8').read()
 schema = open(os.path.join(HERE, '..', 'v4', 'home-schema.json'), encoding='utf-8').read()
@@ -18,7 +20,7 @@ for img in ('chandler-phillips', 'dr-hill', 'nicole-reinhardt'):
     s = s.replace(f'src="assets/{img}.jpg"', f'src="assets/img/{img}.jpg"')
 s = s.replace('class="brand" href="#"', 'class="brand" href="./"')
 s = s.replace('<meta name="robots" content="noindex">', '\n'.join([
-    '<meta name="robots" content="noindex, nofollow">',
+    ('<meta name="robots" content="index, follow">' if PROD else '<meta name="robots" content="noindex, nofollow">'),
     '<link rel="canonical" href="https://www.luxurymedicalgroup.com/">',
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Luxury Medical Group">',
@@ -28,10 +30,11 @@ s = s.replace('<meta name="robots" content="noindex">', '\n'.join([
     '<meta name="twitter:card" content="summary_large_image">',
     '<meta name="theme-color" content="#050506">',
     '<link rel="icon" href="assets/lmg-mark.png">',
-    '<style>header{inset:42px 0 auto!important}</style>',
     '<script src="assets/js/lmg-meta.js" defer></script>',
     '<script type="application/ld+json">' + schema.strip() + '</script>']), 1)
-s = s.replace('<body>', '<body>\n<div class="preview-bar" data-preview style="position:relative;z-index:60;background:#C9A45C;color:#140F04;font:500 12.5px Jost,system-ui,sans-serif;text-align:center;padding:7px 14px">3D preview site. Not the live Luxury Medical Group website.</div>', 1)
+if not PROD:
+    s = s.replace('</head>', '<style>header{inset:42px 0 auto!important}</style>\n</head>', 1)
+    s = s.replace('<body>', '<body>\n<div class="preview-bar" data-preview style="position:relative;z-index:60;background:#C9A45C;color:#140F04;font:500 12.5px Jost,system-ui,sans-serif;text-align:center;padding:7px 14px">3D preview site. Not the live Luxury Medical Group website.</div>', 1)
 assert 'luxurymedicalgroup.com/' not in re.sub(r'<script type="application/ld\+json">.*?</script>|<link rel="canonical"[^>]*>|<meta property="og:[^>]*>', '', s, flags=re.S)
-open('index.html', 'w', encoding='utf-8').write(s)
-print('index.html built from v6 original')
+open(OUT, 'w', encoding='utf-8').write(s)
+print(OUT, 'built from v6 original', '(production)' if PROD else '(test site)')
