@@ -152,7 +152,7 @@ export function start(stage, opt = {}) {
   chromeMat.extensions = { derivatives: true };
   const drops = [];
   const DROPS = mobile
-    ? [[-3.4, 5.2, -13, 1.1, 0.3], [3.6, -5.6, -15, 1.4, 2.1]]
+    ? [[-4.1, 4.4, -13, 1.3, 0.3], [4.3, -4.6, -15, 1.6, 2.1]]
     : [[-8.4, 1.6, -15, 1.6, 0.3], [9.0, -3.0, -17, 2.2, 2.1], [5.6, 6.0, -28, 1.1, 4.7]];
   DROPS.forEach(([x, y, z, r, seed]) => {
     const mtl = chromeMat.clone(); mtl.uniforms = { uT: U.uT, uHue: U.uHue, uSeed: { value: seed } };
@@ -236,7 +236,7 @@ export function start(stage, opt = {}) {
 
     for (const d of drops) {
       const u = d.userData, k = u.seed;
-      d.position.set(u.x + Math.sin(t * 0.21 + k) * 0.6 + px * (u.z / -15) * 0.8, u.y + Math.sin(t * 0.33 + k * 2) * 0.45 + (sc - 0.5) * 6 * (k > 2 ? -1 : 1), u.z);
+      d.position.set(u.x + Math.sin(t * 0.21 + k) * 0.6 + px * (u.z / -15) * 0.8, u.y + Math.sin(t * 0.33 + k * 2) * 0.45 + (sc - 0.5) * (mobile ? 2 : 6) * (k > 2 ? -1 : 1), u.z);
       d.rotation.set(t * 0.07 + k, t * 0.11, 0);
     }
     U.uScroll.value = sc;
