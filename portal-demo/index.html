@@ -632,12 +632,13 @@ function memModal(clientId){const c=user(clientId);const cur=c.mem?c.mem.plan:''
   <label><span>Status</span><select name="status">${['active','paused'].map(s=>`<option value="${s}" ${(c.mem?.status||'active')===s?'selected':''}>${s==='active'?'Active':'Paused'}</option>`).join('')}</select></label></div>
   <label><span>Reason (saved to chart)</span><input name="reason" placeholder="e.g. Upgraded after consult, adding a third peptide"></label>
   <div class="row"><button class="btn">Save membership</button><a class="btn ghost" onclick="modal('')">Cancel</a></div></form>`)}
+const incl=p=>{const l=p.perks.map((x,i)=>(i?x.charAt(0).toLowerCase()+x.slice(1):x).replace('peptide options','peptides').replace(', if eligible',' (if eligible)'));const last=l[l.length-1];return l.length>1?l.slice(0,-1).join(', ')+(last.includes(' and ')?', plus ':' and ')+last:l[0]};
 function saveMem(e,clientId){e.preventDefault();const f=e.target;const c=user(clientId);const k=f.plan.value;const before=memOf(c);
   const since=f.since.value?new Date(f.since.value+'T12:00:00').toISOString():now();
   c.mem=k?{plan:k,since,status:f.status.value}:null;const after=memOf(c);
   const r=f.reason.value.trim();
   log(clientId,`Membership: ${before?before.name+(before.status==='paused'?' (paused)':''):'None'} → ${after?after.name+(after.status==='paused'?' (paused)':''):'None'}${r?' · Reason: '+r:''}`);
-  if(after)S.msgs.push({id:uid('g'),clientId,from:me,system:true,text:after.status==='paused'?`Your ${after.name} membership is paused. Message us anytime to restart it.`:`Your membership is now ${after.name} (${money(after.price)}/month): ${after.glp1?'1 GLP-1 program and ':''}${after.peps} peptide options. See the Membership tab for details.`,at:now(),readStaff:true,readClient:false});
+  if(after)S.msgs.push({id:uid('g'),clientId,from:me,system:true,text:after.status==='paused'?`Your ${after.name} membership is paused. Message us anytime to restart it.`:`Your membership is now ${after.name} (${money(after.price)}/month). Your plan includes: ${incl(after)}. See the Membership tab for details.`,at:now(),readStaff:true,readClient:false});
   save();modal('');render();toast('Membership saved. The client sees it right away.');return false}
 
 /* client: membership page, visuals from "A day in your membership" */
