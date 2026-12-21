@@ -388,12 +388,15 @@ function chargeInfo(c){const m=memOf(c);if(!m)return{k:-3e15,h:'<span class="dim
   const last=m.single?new Date(lastOrd(m)):lastRenewal(m.since);
   const shipped=last&&c.mem.shipped===dayKey(last);const ago_=last?Math.round((new Date().setHours(12,0,0,0)-new Date(last).setHours(12,0,0,0))/864e5):null;
   const when=last?(ago_===0?'today':ago_===1?'yesterday':new Date(last).toLocaleDateString([], {month:'short',day:'numeric'})):'';
-  const ship=last&&ago_<=14?(shipped?'<span class="pill green">Shipped</span>':`<button class="btn small" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();markShipped('${c.id}')">Mark shipped</button>`):'';
+  const ship=last&&ago_<=14?(shipped?`<button class="pill green" style="background:none;cursor:pointer" title="Undo shipped" onclick="event.stopPropagation();unmarkShipped('${c.id}')">Shipped ✓ · undo</button>`:`<button class="btn small" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();markShipped('${c.id}')">Mark shipped</button>`):'';
   const nx=new Date(renewDate(m.since));if(isToday(nx))nx.setMonth(nx.getMonth()+1);const first=!m.single&&last&&dayKey(last)===dayKey(new Date(new Date(m.since).setHours(12,0,0,0)));
   const next=m.single?'':`<div class="dim" style="font-size:12px">Next ${nx.toLocaleDateString([], {month:'short',day:'numeric'})} · ${money(m.price)}</div>`;
   const dt=last?new Date(last).toLocaleDateString([], {month:'short',day:'numeric'}):'';
   const head=last?`<div>${dt}${ago_===0?' <span class="pill gold">Today</span>':`<span class="dim" style="font-size:12px"> · ${ago_===1?'yesterday':ago_+' days ago'}</span>`}</div>`:'<div class="dim">Not charged yet</div>';
   return{k:last?+last:-1e15,h:`<div class="row" style="gap:8px;flex-wrap:nowrap">${head}${ship}</div><div class="dim" style="font-size:12px">${m.single?'Single purchase order':first?'First charge':'Last charged'}</div>`}}
+function unmarkShipped(id){const c=user(id);delete c.mem.shipped;log(id,'Shipped mark removed (order back to preparing)');
+  S.msgs.push({id:uid('g'),clientId:id,from:me,system:true,text:'Quick update on your order: our team is completing a final quality check before it heads your way. We\'ll let you know the moment it ships. Thank you for your patience!',at:now(),readStaff:true,readClient:false});
+  save();setCF('sort',CF.sort);toast('Shipped mark removed. The client got an order update.')}
 function markShipped(id){const c=user(id);const m=memOf(c);const last=m.single?new Date(lastOrd(m)):lastRenewal(m.since);c.mem.shipped=dayKey(last);
   log(id,`Order shipped (${m.single?'single purchase':m.name+' renewal'} ${new Date(last).toLocaleDateString([], {month:'short',day:'numeric'})})`);
   S.msgs.push({id:uid('g'),clientId:id,from:me,system:true,text:'Your order has shipped. It\'s cold-packed and on its way to you.',at:now(),readStaff:true,readClient:false});save();setCF('sort',CF.sort);toast('Marked as shipped. The client got a message.')}
