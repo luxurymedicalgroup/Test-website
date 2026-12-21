@@ -230,10 +230,11 @@ function seed(){
       {at:d(68),by:'u_admin',clientId:'c1',text:'Membership: None → Gold'}
     ],
     outbox:[],
-    tokens:{}
+    tokens:{},
+    settings:{forwardTo:''}
   };
 }
-let S=load();
+let S=load();S.settings=S.settings||{forwardTo:''};
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){return seed()}}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 function resetDemo(){localStorage.removeItem(KEY);sessionStorage.removeItem('lmg-me');S=seed();save();go('#/login');toast('Demo reset to sample data.')}
@@ -297,7 +298,7 @@ function navBuild(items,cur){
   return{side:items.map(([k,l,href,b])=>`<a class="${k===cur?'on':''}" href="${href}">${l}${b?`<span class="badge">${b}</span>`:''}</a>`).join(''),
          mob:items.map(([k,l,href,b])=>`<a class="${k===cur?'on':''}" href="${href}">${(s=>s[0].toUpperCase()+s.slice(1))(l.replace('My ','').split(' ')[0])}${b?' •':''}</a>`).join('')};
 }
-function staffNav(cur){const u=ME();return navBuild([['clients','Clients','#/staff/clients'],['memberships','Memberships','#/staff/memberships'],['messages','Messages','#/staff/messages',unreadStaff()||''],['log','Activity log','#/staff/log'],...(u.role==='admin'?[['settings','Boulevard','#/staff/settings']]:[])],cur==='client'?'clients':cur)}
+function staffNav(cur){const u=ME();return navBuild([['clients','Clients','#/staff/clients'],['memberships','Memberships','#/staff/memberships'],['messages','Messages','#/staff/messages',unreadStaff()||''],['log','Activity log','#/staff/log'],...(u.role==='admin'?[['settings','Settings','#/staff/settings']]:[])],cur==='client'?'clients':cur)}
 function clientNav(cur){return navBuild([['plan','My plan','#/me/plan'],['membership','Membership','#/me/membership'],['schedule','Schedule','#/me/schedule'],['messages','Messages','#/me/messages',unreadClient(me)||''],['account','Account','#/me/account']],cur)}
 function logout(){setMe(null);go('#/login')}
 
@@ -463,7 +464,7 @@ function viewStaffMessages(id){
   let th=threadsList();if(!id&&th.length&&innerWidth>820)id=th[0].c.id;
   if(id){markRead(id,"staff");th=threadsList()}
   const c=id&&user(id);
-  return `<div class="top"><div><div class="label">Team portal</div><h1>Messages</h1></div><span class="note">Shared inbox for admins and care coordinators</span></div>
+  return `<div class="top"><div><div class="label">Team portal</div><h1>Messages</h1></div><span class="note">Shared inbox for admins and care coordinators${fwdList().length?' · questions also emailed to '+esc(S.settings.forwardTo):''}</span></div>
   <div class="chat ${id?'':'list'}"><div class="threads">${th.map(t=>`<a class="${t.c.id===id?'on':''}" href="#/staff/messages/${t.c.id}"><div class="row between"><span>${esc(t.c.name)}</span>${t.unread?'<span class="badge">'+t.unread+'</span>':`<span class="dim" style="font-size:11px">${ago(t.last.at)}</span>`}</div><p>${esc(t.last.text)}</p></a>`).join('')||'<p class="muted" style="padding:16px">No messages yet.</p>'}</div>
   ${c?convo(id,true):'<div class="convo" style="display:grid;place-items:center"><p class="muted">Pick a conversation.</p></div>'}</div>`;
 }
@@ -475,7 +476,9 @@ function convo(clientId,staff){
   <form class="compose" onsubmit="return sendMsg(event,'${clientId}')"><textarea name="t" placeholder="${staff?'Reply to client…':'Ask your care team a question…'}" required></textarea><button class="btn">Send</button></form></div>`;
 }
 function sendMsg(e,clientId){e.preventDefault();const t=e.target.t.value.trim();if(!t)return false;const st=isStaff(ME());
-  S.msgs.push({id:uid('g'),clientId,from:me,text:t,at:now(),readStaff:st,readClient:!st});save();render();
+  S.msgs.push({id:uid('g'),clientId,from:me,text:t,at:now(),readStaff:st,readClient:!st});
+  if(!st){const to=fwdList();if(to.length){const c=user(clientId);sendEmail(to.join(', '),'New question from '+c.name,`${c.name} (${c.email}) asked: "${t}" Reply in the team portal under Messages.`,null)}}
+  save();render();
   toast(st?'Reply sent. The client gets a notification.':'Sent. Your care team has been notified.');return false}
 function markRead(clientId,who){let ch=false;S.msgs.forEach(m=>{if(m.clientId===clientId){if(who==='staff'&&!m.readStaff){m.readStaff=true;ch=true}if(who==='client'&&!m.readClient){m.readClient=true;ch=true}}});if(ch)save()}
 function viewLog(){
@@ -483,8 +486,22 @@ function viewLog(){
   <div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>When</th><th>Client</th><th>Change</th><th>By</th></tr>
   ${S.audit.map(a=>`<tr><td class="dim" style="white-space:nowrap">${when(a.at)}</td><td>${esc(user(a.clientId)?.name||'')}</td><td>${esc(a.text)}</td><td class="dim">${esc(user(a.by)?.name||'')}</td></tr>`).join('')}</table></div>`;
 }
+const fwdList=()=>(S.settings.forwardTo||'').split(',').map(s=>s.trim()).filter(Boolean);
+function saveFwd(e){let v='';if(e){e.preventDefault();v=e.target.to.value}
+  const list=v.split(',').map(s=>s.trim()).filter(Boolean);const bad=list.filter(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+  if(bad.length){toast('That doesn\'t look like an email: '+esc(bad[0]));return false}
+  const before=S.settings.forwardTo;S.settings.forwardTo=list.join(', ');save();
+  S.audit.unshift({at:now(),by:me,clientId:null,text:list.length?'Question forwarding set to '+S.settings.forwardTo:'Question forwarding turned off'});save();
+  render();toast(list.length?'Saved. New client questions will be emailed to '+esc(S.settings.forwardTo)+'.':'Question forwarding is off.');return false}
 function viewSettings(){
-  return `<div class="top"><div><div class="label">Admin</div><h1>Boulevard connection</h1></div></div>
+  const f=S.settings.forwardTo;
+  return `<div class="top"><div><div class="label">Admin</div><h1>Settings</h1></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="row between"><h3 style="margin:0">Forward client questions by email</h3>${f?'<span class="pill green">On</span>':'<span class="pill gold">No email set yet</span>'}</div>
+  <p class="muted">Every new question a client sends also gets emailed to these addresses, so the care team sees it right away. They still reply in the portal.</p>
+  <form onsubmit="return saveFwd(event)"><label><span>Send questions to (separate several with commas)</span><input name="to" type="text" value="${esc(f)}" placeholder="e.g. care@luxurymedicalgroup.com" autocomplete="off"></label>
+  <div class="row"><button class="btn small">Save</button>${f?'<a class="btn ghost small" onclick="saveFwd(null)">Turn off</a>':''}</div></form>
+  <p class="note">In the demo, these emails land in the <a href="#/outbox">demo email inbox</a>.</p></div>
+  <div class="label" style="margin-bottom:10px">Boulevard connection</div>
   <div class="grid g2"><div class="card"><h3>Client sync</h3><p class="muted">Pulls new Boulevard clients into the portal so you don't keep two lists. Matching is by email. Synced clients get an invite only when you click "Send invite."</p>
   <div class="row"><span class="pill gold">Demo mode · not connected</span></div><p class="note">In the live version, the Boulevard API key is stored on the secure server, never in the browser.</p>
   <button class="btn" onclick="fakeSync()">Run sync now (demo)</button></div>
