@@ -589,6 +589,7 @@ const PLANS={
 };
 const PLAN_ORDER=['silver','gold','platinum','triple','quad'];
 const memOf=c=>c&&c.mem&&PLANS[c.mem.plan]?{key:c.mem.plan,...PLANS[c.mem.plan],...c.mem}:null;
+const ord=n=>n+(n%100>10&&n%100<14?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
 const money=n=>'$'+(+n).toLocaleString();
 const mon=iso=>new Date(iso).toLocaleDateString([], {month:'short',year:'numeric'});
 const day=d=>new Date(d).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
@@ -659,7 +660,8 @@ function viewMembership(){const u=ME();const m=memOf(u);
    [ICON.moon,'Nights and weekends','Someone always picks up','Our front desk takes your message after hours, and your care team follows up the next morning.']];
   return `<div class="top"><div><div class="label">Client portal</div><h1>My <span class="gold">membership</span></h1><div class="muted">What's included in your plan and what you're using.</div></div></div>
   <div class="memhero">${memCard(u)}
-   <div class="card">${m?`<div class="label">Your plan</div><h2 style="margin:4px 0 2px">${esc(m.name)} <span class="dim" style="font-size:16px">${money(m.price)}/month</span></h2><p class="muted" style="margin:0 0 12px">${esc(m.tag)}</p>${slotsHtml(u.id)}
+   <div class="card">${m?`<div class="label">Your plan</div><h2 style="margin:4px 0 2px">${esc(m.name)} <span class="dim" style="font-size:16px">${money(m.price)}/month</span></h2><p class="muted" style="margin:0 0 12px">${esc(m.tag)}</p>
+   <div class="slotc" style="margin-bottom:16px"><b>Billing</b>${m.status==='paused'?'Paused, no charges right now':`Billed ${money(m.price)} on the ${ord(new Date(renewDate(m.since)).getDate())} of each month · next charge ${day(renewDate(m.since))}`}</div>${slotsHtml(u.id)}
    <ul style="margin:16px 0 0;padding-left:18px;color:#9C978E;font-size:14px">${m.perks.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<h3>No membership yet</h3><p class="muted">Once your care team sets your plan, you\'ll see what\'s included here.</p><a class="btn small" href="#/me/messages">Ask your care team</a>'}</div></div>
   <div class="label" style="margin-bottom:10px">All plans</div>
   <div class="plans">${PLAN_ORDER.map(k=>{const p=PLANS[k];const cur=m&&m.key===k;return `<div class="plan ${cur?'cur':''}">${cur?'<span class="flag">Your plan</span>':p.flag?`<span class="flag" style="background:none;border:1px solid #D6B06A;color:#D6B06A">${p.flag}</span>`:''}<span class="tier t-${p.metal}" style="align-self:flex-start">${p.name}</span><div class="price">${money(p.price)}<small> /month</small></div><ul>${p.perks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}).join('')}</div>
