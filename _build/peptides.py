@@ -296,7 +296,7 @@ add("VIP", "vip", "reproductive", "investigational", "Vasoactive intestinal pept
 
 # ---------------- Additional ----------------
 add("GLOW", "glow", "anti-aging", "blend", "Skin and repair peptide blend",
-    "GLOW is a multi-peptide blend aimed at skin and tissue repair. [Confirm the components in your formulation]",
+    "GLOW is a multi-peptide blend aimed at skin and tissue repair. It combines BPC-157, TB-500 and GHK-Cu.",
     "Its components are chosen for collagen, blood vessel and repair signaling described in their individual library pages.",
     "Individual components have animal and laboratory research supporting collagen, blood vessel and repair signaling.",
     "None of the components is an FDA-approved drug for these uses. Your provider confirms what is lawful and appropriate.")
