@@ -377,14 +377,15 @@ function viewOutbox(){
 
 /* ============ STAFF ============ */
 const CF=JSON.parse(sessionStorage.getItem('lmg-cf')||'{"q":"","st":"all","sort":"az"}');
-const cStatus=c=>c.mem&&c.mem.status==='paused'?'paused':c.mem&&c.status==='active'?'active':'inactive';
+const cStatus=c=>c.mem&&c.mem.status==='paused'?'paused':c.mem&&c.mem.status==='inactive'?'inactive':c.mem&&c.status==='active'?'active':'inactive';
+const SLBL=s=>s==='paused'?'Paused':'Not active';
 const ST_LABEL={active:'Active',paused:'Paused',inactive:'Not active'};
 function statusPill(c){const s=cStatus(c);return `<span class="pill ${s==='active'?'green':s==='paused'?'gold':'red'}">${ST_LABEL[s]}</span>${c.status!=='active'?'<div class="dim" style="font-size:11px;margin-top:4px">Invite sent</div>':''}`}
 function lastRenewal(since){const s=new Date(since);s.setHours(12,0,0,0);const today=new Date();today.setHours(23,59,0,0);if(s>today)return null;const d=new Date(s);let k=0;
   while(k<600){const n=new Date(d);n.setMonth(n.getMonth()+1);if(n>today)break;d.setTime(+n);k++}return d}
 const dayKey=d=>new Date(d).toISOString().slice(0,10);
 function chargeInfo(c){const m=memOf(c);if(!m)return{k:-3e15,h:'<span class="dim">—</span>'};
-  if(m.status==='paused')return{k:-2e15,h:'<span class="dim">Paused</span>'};
+  if(m.status!=='active')return{k:-2e15,h:`<span class="dim">${SLBL(m.status)}</span>`};
   const last=m.single?new Date(lastOrd(m)):lastRenewal(m.since);
   const shipped=last&&c.mem.shipped===dayKey(last);const ago_=last?Math.round((new Date().setHours(12,0,0,0)-new Date(last).setHours(12,0,0,0))/864e5):null;
   const when=last?(ago_===0?'today':ago_===1?'yesterday':new Date(last).toLocaleDateString([], {month:'short',day:'numeric'})):'';
@@ -423,7 +424,7 @@ function viewClients(){
   <div class="fchips">${[['all','All',cl.length],['active','Active',n('active')],['paused','Paused',n('paused')],['inactive','Not active',n('inactive')]].map(([k,l,c])=>`<button data-st="${k}" class="${CF.st===k?'on':''}" onclick="setCF('st','${k}')">${l} <span>${c}</span></button>`).join('')}</div>
   <select onchange="setCF('sort',this.value)">${[['az','A to Z'],['za','Z to A'],['charge','Last charged, newest first'],['status','By status'],['recent','Recently updated']].map(([k,l])=>`<option value="${k}" ${CF.sort===k?'selected':''}>Sort: ${l}</option>`).join('')}</select></div>
   <div class="card" style="padding:6px 10px;overflow-x:auto"><table><thead><tr><th>Client</th><th class="hide-m">Boulevard ID</th><th>Membership</th><th class="hide-m">Plan</th><th>Status</th><th>Last charged</th><th class="hide-m">Last update</th></tr></thead><tbody id="crows">${clientRows()}</tbody></table></div>
-  <p class="note">Active: on a membership or single purchase with a set-up account. Paused: membership on hold. Not active: no membership yet, or hasn't accepted the invite.</p>
+  <p class="note">Active: on a membership or single purchase with a set-up account. Paused: membership on hold. Not active: marked not active, no membership yet, or hasn't accepted the invite.</p>
   ${u.role!=='admin'?'<p class="note">Care coordinators can view charts and answer messages. Only admins can add clients or change doses.</p>':''}`;
 }
 function addClientModal(){
@@ -667,8 +668,8 @@ function covPill(st,m){return st==='in'?`<span class="pill green">Included in ${
 function memCard(c){const m=memOf(c);
   if(!m)return `<div class="mcard empty"><div><div class="label" style="margin-bottom:6px">No membership yet</div><div class="muted" style="font-size:14px">${isStaff(ME())?'Pick a plan to put this client on a membership.':'Your care team will set up your membership after your consultation.'}</div></div></div>`;
   return `<div class="mcard t-${m.metal}"><div class="mc-top"><span>LUXURY MEDICAL GROUP</span><img src="../assets/lmg-mark.png" alt=""></div>
-  <div><div class="mc-chip" style="margin-bottom:14px"></div><div class="mc-tier">${esc(m.name.toUpperCase())}<small>${m.status==='paused'?'PAUSED':m.single?'PEPTIDE CLIENT':'CONCIERGE MEMBER'}</small></div></div>
-  <div class="mc-foot"><div><small>${m.single?'Client':'Member'}</small>${esc(c.name)}</div><div><small>Since</small>${mon(m.since)}</div>${m.single?`<div><small>Last order</small>${new Date(lastOrd(m)).toLocaleDateString([], {month:'short',day:'numeric'})}</div>`:`<div><small>Renews</small>${m.status==='paused'?'Paused':new Date(renewDate(m.since)).toLocaleDateString([], {month:'short',day:'numeric'})}</div>`}</div></div>`}
+  <div><div class="mc-chip" style="margin-bottom:14px"></div><div class="mc-tier">${esc(m.name.toUpperCase())}<small>${m.status!=='active'?SLBL(m.status).toUpperCase():m.single?'PEPTIDE CLIENT':'CONCIERGE MEMBER'}</small></div></div>
+  <div class="mc-foot"><div><small>${m.single?'Client':'Member'}</small>${esc(c.name)}</div><div><small>Since</small>${mon(m.since)}</div>${m.single?`<div><small>Last order</small>${new Date(lastOrd(m)).toLocaleDateString([], {month:'short',day:'numeric'})}</div>`:`<div><small>Renews</small>${m.status!=='active'?SLBL(m.status):new Date(renewDate(m.since)).toLocaleDateString([], {month:'short',day:'numeric'})}</div>`}</div></div>`}
 function slotsHtml(clientId){const cv=coverage(clientId);const m=cv.m;if(!m)return '';
   if(m.single){const all=[...cv.glp,...cv.pep];const inn=all.filter(x=>cv.map[x.id]==='in'),ov=all.filter(x=>cv.map[x.id]==='over');
     return `<div class="row between"><div class="label">Purchase</div><div style="font:500 13px var(--mono);color:var(--gold)">${inn.length} of 1</div></div>
@@ -688,7 +689,7 @@ function memPanel(c,admin){const m=memOf(c);
   return `<div class="memhero">${memCard(c)}
   <div class="card"><div class="row between"><div><div class="label">Membership</div><h2 style="margin:4px 0 0">${m?(m.single?esc(m.name):esc(m.name)+' <span class="dim" style="font-size:16px">'+priceTxt(m)+'</span>'):'None'}</h2></div>
   ${admin?`<div class="row" style="gap:6px">${m&&m.single?`<button class="btn ghost small" onclick="recordOrder('${c.id}')">Record new order</button>`:''}<button class="btn small" onclick="memModal('${c.id}')">${m?'Change membership':'Put on a membership'}</button></div>`:''}</div>
-  ${m&&m.single?`<p class="muted" style="margin:6px 0 12px">${esc(m.tag)}. Client since ${new Date(m.since).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})} · last ordered ${day(lastOrd(m))}.</p>${slotsHtml(c.id)}`:m?`<p class="muted" style="margin:6px 0 12px">${esc(m.tag)}. Member since ${new Date(m.since).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})}${m.status==='paused'?' · <span style="color:var(--red)">Paused</span>':' · renews '+day(renewDate(m.since))}.</p>${slotsHtml(c.id)}`:'<p class="muted">This client isn\'t on a membership yet.</p>'}
+  ${m&&m.single?`<p class="muted" style="margin:6px 0 12px">${esc(m.tag)}. Client since ${new Date(m.since).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})} · last ordered ${day(lastOrd(m))}.</p>${slotsHtml(c.id)}`:m?`<p class="muted" style="margin:6px 0 12px">${esc(m.tag)}. Member since ${new Date(m.since).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})}${m.status!=='active'?` · <span style="color:var(--red)">${SLBL(m.status)}</span>`:' · renews '+day(renewDate(m.since))}.</p>${slotsHtml(c.id)}`:'<p class="muted">This client isn\'t on a membership yet.</p>'}
   </div></div>`}
 function memModal(clientId){const c=user(clientId);const cur=c.mem?c.mem.plan:'';
   modal(`<h2>Membership for ${esc(c.name)}</h2><p class="muted" style="margin-top:-6px">Pick the plan this client is on. They'll see it in their portal right away.</p>
@@ -699,7 +700,7 @@ function memModal(clientId){const c=user(clientId);const cur=c.mem?c.mem.plan:''
   <label class="plan ${cur?'':'pick'}"><input type="radio" name="plan" value="" ${cur?'':'checked'}><span class="tier none" style="align-self:flex-start">None</span><div class="note">Not on a membership</div></label></div>
   <div class="grid g2" style="gap:0 12px"><label><span>Start date</span><input type="date" name="since" value="${(c.mem?c.mem.since:now()).slice(0,10)}"></label>
   <label><span>Last order date (single purchase only)</span><input type="date" name="lastOrder" value="${(c.mem&&c.mem.lastOrder?c.mem.lastOrder:now()).slice(0,10)}"></label>
-  <label><span>Status</span><select name="status">${['active','paused'].map(s=>`<option value="${s}" ${(c.mem?.status||'active')===s?'selected':''}>${s==='active'?'Active':'Paused'}</option>`).join('')}</select></label></div>
+  <label><span>Status</span><select name="status">${['active','paused','inactive'].map(s=>`<option value="${s}" ${(c.mem?.status||'active')===s?'selected':''}>${s==='active'?'Active':SLBL(s)}</option>`).join('')}</select></label></div>
   <label><span>Reason (saved to chart)</span><input name="reason" placeholder="e.g. Upgraded after consult, adding a third peptide"></label>
   <div class="row"><button class="btn">Save membership</button><a class="btn ghost" onclick="modal('')">Cancel</a></div></form>`)}
 const incl=p=>{const l=p.perks.map((x,i)=>(i?x.charAt(0).toLowerCase()+x.slice(1):x).replace('peptide options','peptides').replace(', if eligible',' (if eligible)'));const last=l[l.length-1];return l.length>1?l.slice(0,-1).join(', ')+(last.includes(' and ')?', plus ':' and ')+last:l[0]};
@@ -709,8 +710,8 @@ function saveMem(e,clientId){e.preventDefault();const f=e.target;const c=user(cl
   const since=f.since.value?new Date(f.since.value+'T12:00:00').toISOString():now();
   c.mem=k?{plan:k,since,status:f.status.value}:null;if(k==='single')c.mem.lastOrder=f.lastOrder.value?new Date(f.lastOrder.value+'T12:00:00').toISOString():now();const after=memOf(c);
   const r=f.reason.value.trim();
-  log(clientId,`Membership: ${before?before.name+(before.status==='paused'?' (paused)':''):'None'} → ${after?after.name+(after.status==='paused'?' (paused)':''):'None'}${r?' · Reason: '+r:''}`);
-  if(after)S.msgs.push({id:uid('g'),clientId,from:me,system:true,text:after.single?`You're set up as a single purchase client. There's no monthly membership or recurring charge. Last ordered ${day(lastOrd(after))}.`:after.status==='paused'?`Your ${after.name} membership is paused. Message us anytime to restart it.`:`Your membership is now ${after.name} (${money(after.price)}/month). Your plan includes: ${incl(after)}. See the Membership tab for details.`,at:now(),readStaff:true,readClient:false});
+  log(clientId,`Membership: ${before?before.name+(before.status!=='active'?' ('+SLBL(before.status).toLowerCase()+')':''):'None'} → ${after?after.name+(after.status!=='active'?' ('+SLBL(after.status).toLowerCase()+')':''):'None'}${r?' · Reason: '+r:''}`);
+  if(after)S.msgs.push({id:uid('g'),clientId,from:me,system:true,text:after.single?`You're set up as a single purchase client. There's no monthly membership or recurring charge. Last ordered ${day(lastOrd(after))}.`:after.status==='paused'?`Your ${after.name} membership is paused. Message us anytime to restart it.`:after.status==='inactive'?`Your ${after.name} membership is no longer active. We'd love to have you back, so message us anytime to restart it.`:`Your membership is now ${after.name} (${money(after.price)}/month). Your plan includes: ${incl(after)}. See the Membership tab for details.`,at:now(),readStaff:true,readClient:false});
   save();modal('');render();toast('Membership saved. The client sees it right away.');return false}
 
 /* client: membership page, visuals from "A day in your membership" */
@@ -733,7 +734,7 @@ function viewMembership(){const u=ME();const m=memOf(u);
    <div class="card">${m?`<div class="label">Your plan</div><h2 style="margin:4px 0 2px">${esc(m.name)}${m.single?'':` <span class="dim" style="font-size:16px">${priceTxt(m)}</span>`}</h2><p class="muted" style="margin:0 0 12px">${esc(m.tag)}</p>${slotsHtml(u.id)}
    <ul style="margin:16px 0 0;padding-left:18px;color:#9C978E;font-size:14px">${m.perks.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<h3>No membership yet</h3><p class="muted">Once your care team sets your plan, you\'ll see what\'s included here.</p><a class="btn small" href="#/me/messages">Ask your care team</a>'}</div></div>
   ${m?`<div class="grid g2" style="margin-bottom:22px"><div class="desk"><div class="label" style="color:var(--gold)">Front desk line · answers 24/7</div><div class="num" style="margin:8px 0 4px"><a href="tel:+17206158162" style="color:var(--text)">(720) 615-8162</a></div><p class="muted" style="margin:0 0 12px;font-size:14px">Not for emergencies: call 911.</p><div class="row"><a class="btn small" href="tel:+17206158162">Call now</a><a class="btn ghost small" href="#/me/messages">Message us</a></div></div>
-   ${m.single?`<div class="card"><div class="label">Orders</div><div class="kv"><div><span>Type</span>Single purchase</div><div><span>Last ordered</span>${day(lastOrd(m))}</div>${(()=>{const it=S.meds.filter(x=>x.clientId===u.id);const cv=coverage(u.id);const x=it.find(y=>cv.map[y.id]==='in');return x?`<div><span>Item</span>${esc(x.name)}</div><div><span>You paid</span>${x.price!=null?money(x.price):'<span class="dim">Not entered yet</span>'}</div>`:''})()}<div><span>Recurring charges</span>None</div><div><span>Reorder</span><a href="#/me/messages">Message your care team</a></div></div></div>`:`<div class="card"><div class="label">Billing</div><div class="kv"><div><span>Monthly</span>${money(m.price)}</div><div><span>Billed on</span>${m.status==='paused'?'Paused':'The '+ord(new Date(renewDate(m.since)).getDate())+' of each month'}</div><div><span>Next charge</span>${m.status==='paused'?'Paused':day(renewDate(m.since))}</div><div><span>Contract</span>None, cancel anytime</div><div><span>Lab panel</span>$300 one-time add-on</div></div></div>`}</div>`:''}
+   ${m.single?`<div class="card"><div class="label">Orders</div><div class="kv"><div><span>Type</span>Single purchase</div><div><span>Last ordered</span>${day(lastOrd(m))}</div>${(()=>{const it=S.meds.filter(x=>x.clientId===u.id);const cv=coverage(u.id);const x=it.find(y=>cv.map[y.id]==='in');return x?`<div><span>Item</span>${esc(x.name)}</div><div><span>You paid</span>${x.price!=null?money(x.price):'<span class="dim">Not entered yet</span>'}</div>`:''})()}<div><span>Recurring charges</span>None</div><div><span>Reorder</span><a href="#/me/messages">Message your care team</a></div></div></div>`:`<div class="card"><div class="label">Billing</div><div class="kv"><div><span>Monthly</span>${money(m.price)}</div><div><span>Billed on</span>${m.status!=='active'?SLBL(m.status):'The '+ord(new Date(renewDate(m.since)).getDate())+' of each month'}</div><div><span>Next charge</span>${m.status!=='active'?SLBL(m.status):day(renewDate(m.since))}</div><div><span>Contract</span>None, cancel anytime</div><div><span>Lab panel</span>$300 one-time add-on</div></div></div>`}</div>`:''}
   <div class="label" style="margin-bottom:10px">A week in your membership</div>
   <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:26px">${week.map(w=>`<div class="wk">${w[0]}<span class="label">${w[1]}</span><h3 style="margin:0">${w[2]}</h3><p>${w[3]}</p></div>`).join('')}</div>
   <div class="label" style="margin-bottom:10px">All plans</div>
@@ -746,7 +747,7 @@ function memStrip(u){const m=memOf(u);if(!m)return '';const cv=coverage(u.id);co
   <span class="pill gold">View membership →</span></a>`}
 
 /* staff: memberships overview */
-function viewMemberships(){const cl=S.users.filter(u=>u.role==='client');const act=cl.filter(c=>memOf(c)&&!memOf(c).single&&c.mem.status!=='paused');const sing=cl.filter(c=>c.mem&&c.mem.plan==='single');
+function viewMemberships(){const cl=S.users.filter(u=>u.role==='client');const act=cl.filter(c=>memOf(c)&&!memOf(c).single&&c.mem.status==='active');const sing=cl.filter(c=>c.mem&&c.mem.plan==='single');
   const mrr=act.reduce((a,c)=>a+memOf(c).price,0);const none=cl.filter(c=>!memOf(c));
   return `<div class="top"><div><div class="label">Team portal</div><h1>Memberships</h1></div>${ME().role==='admin'?'<span class="note">Open a client to change their plan</span>':''}</div>
   <div class="grid g3" style="margin-bottom:20px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><div class="card"><div class="label">Active members</div><div class="kpi">${act.length}</div></div>
@@ -756,7 +757,7 @@ function viewMemberships(){const cl=S.users.filter(u=>u.role==='client');const a
   <div class="plans" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${PLAN_ORDER.map(k=>{const p=PLANS[k];const mem=cl.filter(c=>c.mem&&c.mem.plan===k);
    return `<div class="plan">${p.flag?`<span class="flag">${p.flag}</span>`:''}<span class="tier t-${p.metal}" style="align-self:flex-start">${p.name}</span><div class="price">${money(p.price)}<small> /month</small></div><div class="note">${esc(p.tag)}</div>
    <ul>${p.perks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-   <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:auto"><div class="label" style="margin-bottom:6px">${mem.length} member${mem.length===1?'':'s'}</div><div class="chips">${mem.map(c=>`<a href="#/staff/client/${c.id}">${esc(c.name)}${c.mem.status==='paused'?' (paused)':''}</a>`).join('')}</div></div></div>`}).join('')}</div>
+   <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:auto"><div class="label" style="margin-bottom:6px">${mem.length} member${mem.length===1?'':'s'}</div><div class="chips">${mem.map(c=>`<a href="#/staff/client/${c.id}">${esc(c.name)}${c.mem.status!=='active'?' ('+SLBL(c.mem.status).toLowerCase()+')':''}</a>`).join('')}</div></div></div>`}).join('')}</div>
   <div class="label" style="margin:26px 0 10px">Single purchase clients</div>
   <div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Client</th><th>Purchase</th><th>Price</th><th>Last ordered</th><th class="hide-m">Client since</th></tr>
   ${sing.map(c=>{const m=memOf(c);const ms=S.meds.filter(x=>x.clientId===c.id);return `<tr class="click" onclick="go('#/staff/client/${c.id}')"><td>${esc(c.name)}<div class="dim" style="font-size:13px">${esc(c.email)}</div></td><td>${ms.map(x=>esc(x.name)).join(', ')||'<span class="dim">None yet</span>'}</td><td>${ms.filter(x=>x.price!=null).map(x=>money(x.price)).join(', ')||'<span class="dim">—</span>'}</td><td>${day(lastOrd(m))} <span class="dim" style="font-size:12px">· ${ago(lastOrd(m))}</span></td><td class="hide-m dim">${mon(m.since)}</td></tr>`}).join('')||'<tr><td colspan="5" class="muted">No single purchase clients yet. Open a client and pick "Single purchase".</td></tr>'}</table></div>
