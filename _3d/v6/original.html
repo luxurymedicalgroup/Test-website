@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#050506;--bg2:#0B0B0C;--panel:rgba(255,255,255,.03);--line:rgba(255,255,255,.08);--line2:rgba(201,164,92,.28);
-  --text:#F5F3EE;--mute:#9A968E;--dim:#6B675F;
+  --text:#F5F3EE;--mute:#BDB8AE;--dim:#8F8A80;
   --gold:#C9A45C;--gold2:#F3DFA6;--gold3:#8B6B2F;
   --grad:linear-gradient(120deg,#8B6B2F,#C9A45C 38%,#F3DFA6 52%,#C9A45C 66%,#8B6B2F);
   --sans:Jost,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--serif:Cinzel,Georgia,serif;
@@ -187,6 +187,32 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
 .rv.in{opacity:1;transform:none;filter:none}
 .progress{position:fixed;top:0;left:0;height:2px;background:var(--grad);z-index:60;width:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+/* combined v6.1: full menu, intro video, reviews, booking form */
+.more{position:relative}
+.more>button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.more>button:hover{color:var(--text)}
+.more-menu{position:absolute;top:calc(100% + 18px);right:-20px;min-width:210px;display:none;flex-direction:column;padding:10px;border-radius:20px;background:rgba(10,10,12,.94);border:1px solid var(--line);backdrop-filter:blur(18px)}
+.more-menu::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.more-menu a{padding:10px 14px;border-radius:12px}
+.more-menu a:hover{background:rgba(201,164,92,.08)}
+.more:hover .more-menu,.more:focus-within .more-menu{display:flex}
+@media(max-width:1100px){.links{gap:16px;font-size:13px}.nav{gap:18px}}
+@media(max-width:980px){.more>button{display:none}.more,.more-menu{display:contents!important}}
+.hero-cta .quizbtn{border-color:var(--line2)}
+.intro{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:80px;align-items:center}
+.intro video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border:1px solid var(--gold);border-radius:999px 999px 26px 26px;box-shadow:0 0 0 8px rgba(201,164,92,.07),0 40px 90px rgba(0,0,0,.7);display:block}
+@media(max-width:900px){.intro{grid-template-columns:1fr;gap:44px;justify-items:center}.intro video{max-width:340px}}
+.reviews{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:30px;padding:56px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.reviews .stars{color:var(--gold2);letter-spacing:.2em;font-size:22px;margin-bottom:14px}
+@media(max-width:700px){.reviews{padding:34px 24px}}
+.bookform{max-width:760px;margin:56px auto 0;text-align:left;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:34px;border-radius:28px;border:1px solid var(--line);background:rgba(10,10,12,.6);backdrop-filter:blur(14px)}
+.bookform label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--mute);letter-spacing:.04em}
+.bookform input{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font:400 16px var(--sans)}
+.bookform input:focus{outline:none;border-color:var(--gold)}
+.bookform .full{grid-column:1/-1}
+.bookform button{justify-content:center;width:100%}
+.bookform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:600px){.bookform{grid-template-columns:1fr;padding:24px}}
 </style>
 </head>
 <body>
@@ -199,9 +225,15 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
       <a href="https://www.luxurymedicalgroup.com/medical-weight-loss/">Weight loss</a>
       <a href="https://www.luxurymedicalgroup.com/injury-recovery/">Recovery</a>
       <a href="https://www.luxurymedicalgroup.com/memberships-pricing/">Memberships</a>
-      <a href="https://www.luxurymedicalgroup.com/peptide-library/">Peptides</a>
+      <a href="https://www.luxurymedicalgroup.com/peptide-library/">Peptide knowledge</a>
       <a href="https://www.luxurymedicalgroup.com/first-responders/">First responders</a>
       <a href="https://www.luxurymedicalgroup.com/about/">About</a>
+      <div class="more"><button type="button" aria-haspopup="true">More ▾</button><div class="more-menu">
+        <a href="https://www.luxurymedicalgroup.com/learn/">Learn</a>
+        <a href="https://www.luxurymedicalgroup.com/locations/">Locations</a>
+        <a href="https://www.luxurymedicalgroup.com/partners/">For clinics</a>
+        <a href="https://www.luxurymedicalgroup.com/patient-tools/dosing-calculator/">Dosing calculator</a>
+      </div></div>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
       <a class="btn btn-gold" href="https://www.luxurymedicalgroup.com/booking.html">Free consultation</a>
@@ -217,12 +249,12 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
   <div class="wrap">
     <span class="mono eyebrow">The luxury of better living</span>
     <h1>Concierge weight management and <b class="goldtext">longevity care</b>, nationwide.</h1>
-    <p class="lead">Physician-led medical weight management, peptide therapy and hormone care, delivered privately by telehealth. One dedicated team, weekly check-ins and direct access when you need it.</p>
+    <p class="lead">Team-guided medical weight management, peptide therapy and hormone care, delivered privately by telehealth. One dedicated team, weekly check-ins and direct access when you need it.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="https://www.luxurymedicalgroup.com/booking.html">Book a free consultation <span class="arrow">→</span></a>
-      <a class="btn btn-ghost" href="https://www.luxurymedicalgroup.com/memberships-pricing/">View memberships</a>
+      <a class="btn btn-ghost quizbtn" href="https://www.luxurymedicalgroup.com/eligibility-quiz/">Take the 2-minute quiz</a>
     </div>
-    <a class="quiz" href="https://www.luxurymedicalgroup.com/eligibility-quiz/">Not sure? Take the 2-minute quiz →</a>
+    <a class="quiz" href="https://www.luxurymedicalgroup.com/memberships-pricing/">View memberships and pricing →</a>
     <div class="chips">
       <span class="chip"><i></i>Telehealth in all 50 states</span>
       <span class="chip">Medical director: Dr. James O. Hill II, DO</span>
@@ -247,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
 <section>
   <div class="wrap">
     <span class="mono eyebrow">What is Luxury Medical Group</span>
-    <p class="statement" id="statement" style="margin-top:28px">A cash-pay concierge wellness clinic based in Denver. A <span class="g">physician-led team</span> provides medical weight management, peptide therapy and hormone support by telehealth across the United States, with <span class="g">weekly check-ins</span> from a dedicated care team.</p>
+    <p class="statement" id="statement" style="margin-top:28px">A cash-pay concierge wellness clinic based in Denver. A <span class="g">team-guided practice</span> provides medical weight management, peptide therapy and hormone support by telehealth across the United States, with <span class="g">weekly check-ins</span> from a dedicated care team.</p>
   </div>
 </section>
 
@@ -302,11 +334,26 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
   </div>
 </section>
 
+<!-- INTRO VIDEO (from live site) -->
+<section aria-label="Our story">
+  <div class="wrap intro">
+    <video class="rv" data-lazy-autoplay muted loop playsinline controls preload="none" poster="assets/img/lmg-launch-poster.jpg" src="assets/video/lmg-launch.mp4"></video>
+    <div class="rv">
+      <span class="mono eyebrow">Watch</span>
+      <h2 style="margin:18px 0 22px">Meet Luxury Medical Group.</h2>
+      <p class="lead">A short introduction to how Luxury Medical Group works and what makes us different: concierge care by telehealth led by certified peptide specialists, a dedicated care team that checks in every week, and every order cold-shipped to your door.</p>
+      <div class="hero-cta" style="margin-top:28px">
+        <a class="btn btn-gold" href="https://www.luxurymedicalgroup.com/booking.html">Book a free consultation <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PROGRAMS -->
 <section id="programs">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="mono eyebrow">Care</span><h2>Personalized programs. One physician-led team.</h2></div>
+      <div><span class="mono eyebrow">Care</span><h2>Personalized programs. One dedicated team.</h2></div>
       <a class="btn btn-ghost" href="https://www.luxurymedicalgroup.com/eligibility-quiz/">Find your program <span class="arrow">→</span></a>
     </div>
     <div class="bento">
@@ -384,16 +431,34 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
   </div>
 </div>
 
+<!-- GOOGLE REVIEWS (from live site) -->
+<section aria-label="Google reviews">
+  <div class="wrap">
+    <div class="reviews rv">
+      <div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <span class="mono eyebrow">Google reviews</span>
+        <h2 style="margin:18px 0 16px">Hear it from our members.</h2>
+        <p class="lead">Read what members say about their experience with Luxury Medical Group on Google, or share your own.</p>
+      </div>
+      <div class="hero-cta" style="margin:0">
+        <a class="btn btn-gold" href="https://g.page/r/CUpdCh8K7G3tEAE" target="_blank" rel="noopener">Read our Google reviews</a>
+        <a class="btn btn-ghost" href="https://g.page/r/CUpdCh8K7G3tEAE/review" target="_blank" rel="noopener">Leave a review</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section>
   <div class="wrap split" style="align-items:start">
     <div class="rv">
       <span class="mono eyebrow">Questions</span>
       <h2 style="margin:18px 0 22px">Frequently asked.</h2>
-      <p class="lead">Read what members say on Google, or share your own experience.</p>
+      <p class="lead">Straight answers about cost, eligibility and delivery.</p>
       <div class="hero-cta" style="margin-top:28px">
-        <a class="btn btn-ghost" href="https://g.page/r/CUpdCh8K7G3tEAE">Google reviews</a>
         <a class="btn btn-ghost" href="https://www.luxurymedicalgroup.com/faq/">All 47 FAQs</a>
+        <a class="btn btn-ghost" href="https://www.luxurymedicalgroup.com/safety-and-eligibility/">Safety and eligibility</a>
       </div>
     </div>
     <div class="faq rv">
@@ -418,6 +483,17 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
       <a class="btn btn-gold" href="https://www.luxurymedicalgroup.com/booking.html">Book online now <span class="arrow">→</span></a>
       <a class="btn btn-ghost" href="tel:+17206158162">(720) 615-8162</a>
     </div>
+    <form id="book" class="bookform" data-meta-lead data-endpoint="https://formspree.io/f/mzddpykw" data-success="Thank you. Our team will reach out within 1 hour, 8 AM to 11 PM Mountain time.">
+      <input type="hidden" name="form" value="Consultation request">
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>First name<input type="text" name="first_name" required autocomplete="given-name"></label>
+      <label>Last name<input type="text" name="last_name" required autocomplete="family-name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Phone<input type="tel" name="phone" required autocomplete="tel"></label>
+      <label>State<input name="state" type="text" autocomplete="address-level1"></label>
+      <label>How did you hear about us?<input name="referral" type="text"></label>
+      <button class="btn btn-gold full" type="submit">Request my consultation</button>
+    </form>
   </div>
 </section>
 
@@ -498,6 +574,16 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;color:var(--mute);fo
   }
   frame();
 })();
+</script>
+<script>
+(function(){var vs=document.querySelectorAll('video[data-lazy-autoplay]');if(!vs.length)return;if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!v.paused&&v.muted){v.pause();}});},{rootMargin:'200px 0px'});vs.forEach(function(v){io.observe(v);});})();
+document.querySelectorAll('form[data-endpoint]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');if(!b||b.disabled)return;var t=b.textContent;b.disabled=true;b.textContent='Sending...';
+ var old=f.querySelector('[data-form-msg]');if(old)old.remove();
+ function msg(txt,ok){var m=document.createElement('p');m.setAttribute('data-form-msg','');m.setAttribute('role','status');m.style.cssText='grid-column:1/-1;margin:0;font-size:15px;color:'+(ok?'#C9A45C':'#E8A0A0');m.textContent=txt;f.appendChild(m);}
+ fetch(f.getAttribute('data-endpoint'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status);
+  msg(f.getAttribute('data-success')||'Thank you. We received your message.',true);f.dispatchEvent(new CustomEvent('lmg:form-success',{bubbles:true}));f.reset();b.textContent='Sent';})
+ .catch(function(){b.disabled=false;b.textContent=t;msg('Something went wrong. Please call or text (720) 615-8162 and our team will help right away.',false);});});});
 </script>
 </body>
 </html>
