@@ -217,7 +217,7 @@ function seed(){
       {id:'u_admin',email:'admin@demo.lmg',name:'Chandler (Admin)',role:'admin',status:'active',password:'demo'},
       {id:'u_coord',email:'coordinator@demo.lmg',name:'Riley (Care Coordinator)',role:'coordinator',status:'active',password:'demo'},
       {id:'c1',email:'jordan@example.com',name:'Jordan Avery',role:'client',status:'active',password:'demo',bvd:'BLVD-10482',phone:'(555) 010-2234',mem:{plan:'gold',since:d(68),status:'active'}},
-      {id:'c2',email:'sam@example.com',name:'Sam Ortiz',role:'client',status:'active',password:'demo',bvd:'BLVD-10517',phone:'(555) 010-8841',mem:{plan:'silver',since:d(40),status:'active'}},
+      {id:'c2',email:'sam@example.com',name:'Sam Ortiz',role:'client',status:'active',password:'demo',bvd:'BLVD-10517',phone:'(555) 010-8841',mem:{plan:'silver',since:(()=>{const x=new Date();x.setMonth(x.getMonth()-1);return x.toISOString()})(),status:'active'}},
       {id:'c4',email:'casey@example.com',name:'Casey Nguyen',role:'client',status:'active',password:'demo',bvd:'BLVD-10548',phone:'(555) 010-4471',mem:{plan:'single',since:d(50),status:'active',lastOrder:d(9)}},
       {id:'c5',email:'avery@example.com',name:'Avery Kim',role:'client',status:'active',password:'demo',bvd:'BLVD-10502',phone:'(555) 010-6618',mem:{plan:'quad',since:d(95),status:'paused'}},
       {id:'c3',email:'taylor@example.com',name:'Taylor Brooks',role:'client',status:'invited',password:null,bvd:'BLVD-10533',phone:'',mem:{plan:'platinum',since:d(1),status:'active'}}
@@ -380,10 +380,15 @@ const CF=JSON.parse(sessionStorage.getItem('lmg-cf')||'{"q":"","st":"all","sort"
 const cStatus=c=>c.mem&&c.mem.status==='paused'?'paused':c.mem&&c.status==='active'?'active':'inactive';
 const ST_LABEL={active:'Active',paused:'Paused',inactive:'Not active'};
 function statusPill(c){const s=cStatus(c);return `<span class="pill ${s==='active'?'green':s==='paused'?'gold':'red'}">${ST_LABEL[s]}</span>${c.status!=='active'?'<div class="dim" style="font-size:11px;margin-top:4px">Invite sent</div>':''}`}
+function chargeInfo(c){const m=memOf(c);if(!m)return{k:3e15,h:'<span class="dim">—</span>'};
+  if(m.single)return{k:2e15,h:`<span class="dim" style="font-size:13px">Single purchase</span><div style="font-size:13px">Last order ${new Date(lastOrd(m)).toLocaleDateString([], {month:'short',day:'numeric'})}</div>`};
+  if(m.status==='paused')return{k:2.5e15,h:'<span class="dim">Paused</span>'};
+  const d=renewDate(m.since);const td=isToday(d);const days=Math.round((d-new Date().setHours(12,0,0,0))/864e5);
+  return{k:+d,h:`${td?'<span class="pill gold">Today</span>':`<div>${new Date(d).toLocaleDateString([], {month:'short',day:'numeric'})}</div><div class="dim" style="font-size:12px">${days<=1?'tomorrow':'in '+days+' days'} · ${money(m.price)}</div>`}`}}
 function clientRows(){const cl=S.users.filter(x=>x.role==='client');const q=CF.q.trim().toLowerCase();
   const lastOf=c=>S.meds.filter(m=>m.clientId===c.id).map(m=>m.updated).sort().pop()||'';
   let list=cl.filter(c=>(CF.st==='all'||cStatus(c)===CF.st)&&(!q||(c.name+' '+c.email+' '+(c.bvd||'')+' '+(memOf(c)?.name||'')).toLowerCase().includes(q)));
-  const cmp={az:(a,b)=>a.name.localeCompare(b.name),za:(a,b)=>b.name.localeCompare(a.name),recent:(a,b)=>lastOf(b).localeCompare(lastOf(a)),status:(a,b)=>['active','paused','inactive'].indexOf(cStatus(a))-['active','paused','inactive'].indexOf(cStatus(b))||a.name.localeCompare(b.name)}[CF.sort];
+  const cmp={az:(a,b)=>a.name.localeCompare(b.name),za:(a,b)=>b.name.localeCompare(a.name),recent:(a,b)=>lastOf(b).localeCompare(lastOf(a)),charge:(a,b)=>chargeInfo(a).k-chargeInfo(b).k||a.name.localeCompare(b.name),status:(a,b)=>['active','paused','inactive'].indexOf(cStatus(a))-['active','paused','inactive'].indexOf(cStatus(b))||a.name.localeCompare(b.name)}[CF.sort];
   list.sort(cmp);
   return list.map(c=>{const ms=S.meds.filter(m=>m.clientId===c.id);const last=lastOf(c);
     return `<tr class="click" onclick="go('#/staff/client/${c.id}')"><td><div>${esc(c.name)}</div><div class="dim" style="font-size:13px">${esc(c.email)}</div></td>
@@ -391,7 +396,8 @@ function clientRows(){const cl=S.users.filter(x=>x.role==='client');const q=CF.q
     <td>${tierPill(c)}</td>
     <td class="hide-m">${ms.length?ms.map(m=>`<div style="font-size:14px">${esc(m.name)} <span class="dim">· ${m.units}u · ${m.perWeek}x/wk</span></div>`).join(''):'<span class="dim">No plan yet</span>'}</td>
     <td>${statusPill(c)}</td>
-    <td class="hide-m dim">${last?ago(last):'—'}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">No clients match.</td></tr>'}
+    <td style="white-space:nowrap">${chargeInfo(c).h}</td>
+    <td class="hide-m dim">${last?ago(last):'—'}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">No clients match.</td></tr>'}
 function setCF(k,v){CF[k]=v;sessionStorage.setItem('lmg-cf',JSON.stringify(CF));const tb=document.getElementById('crows');if(tb)tb.innerHTML=clientRows();
   document.querySelectorAll('.fchips button').forEach(b=>b.classList.toggle('on',b.dataset.st===CF.st))}
 function viewClients(){
@@ -400,8 +406,8 @@ function viewClients(){
   ${u.role==='admin'?'<button class="btn" onclick="addClientModal()">+ Add client</button>':''}</div>
   <div class="ftools"><input type="search" placeholder="Search by name, email or plan" value="${esc(CF.q)}" oninput="setCF('q',this.value)">
   <div class="fchips">${[['all','All',cl.length],['active','Active',n('active')],['paused','Paused',n('paused')],['inactive','Not active',n('inactive')]].map(([k,l,c])=>`<button data-st="${k}" class="${CF.st===k?'on':''}" onclick="setCF('st','${k}')">${l} <span>${c}</span></button>`).join('')}</div>
-  <select onchange="setCF('sort',this.value)">${[['az','A to Z'],['za','Z to A'],['status','By status'],['recent','Recently updated']].map(([k,l])=>`<option value="${k}" ${CF.sort===k?'selected':''}>Sort: ${l}</option>`).join('')}</select></div>
-  <div class="card" style="padding:6px 10px;overflow-x:auto"><table><thead><tr><th>Client</th><th class="hide-m">Boulevard ID</th><th>Membership</th><th class="hide-m">Plan</th><th>Status</th><th class="hide-m">Last update</th></tr></thead><tbody id="crows">${clientRows()}</tbody></table></div>
+  <select onchange="setCF('sort',this.value)">${[['az','A to Z'],['za','Z to A'],['charge','Recharge date, soonest first'],['status','By status'],['recent','Recently updated']].map(([k,l])=>`<option value="${k}" ${CF.sort===k?'selected':''}>Sort: ${l}</option>`).join('')}</select></div>
+  <div class="card" style="padding:6px 10px;overflow-x:auto"><table><thead><tr><th>Client</th><th class="hide-m">Boulevard ID</th><th>Membership</th><th class="hide-m">Plan</th><th>Status</th><th>Recharge date</th><th class="hide-m">Last update</th></tr></thead><tbody id="crows">${clientRows()}</tbody></table></div>
   <p class="note">Active: on a membership or single purchase with a set-up account. Paused: membership on hold. Not active: no membership yet, or hasn't accepted the invite.</p>
   ${u.role!=='admin'?'<p class="note">Care coordinators can view charts and answer messages. Only admins can add clients or change doses.</p>':''}`;
 }
@@ -632,7 +638,8 @@ const ord=n=>n+(n%100>10&&n%100<14?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
 const money=n=>'$'+(+n).toLocaleString(undefined,{minimumFractionDigits:(+n)%1?2:0,maximumFractionDigits:2});
 const mon=iso=>new Date(iso).toLocaleDateString([], {month:'short',year:'numeric'});
 const day=d=>new Date(d).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
-function renewDate(since){const s=new Date(since),n=new Date();const d=new Date(s);let k=0;while(d<=n&&k<600){d.setMonth(d.getMonth()+1);k++}return d}
+function renewDate(since){const s=new Date(since),n=new Date();n.setHours(0,0,0,0);const d=new Date(s);d.setHours(12,0,0,0);let k=0;while(d<n&&k<600){d.setMonth(d.getMonth()+1);k++}return d}
+const isToday=d=>new Date(d).toDateString()===new Date().toDateString();
 function nextCheckin(since){const s=new Date(since),n=new Date();const d=new Date(s);d.setHours(10,0,0,0);while(d<=n)d.setDate(d.getDate()+7);return d}
 function tierPill(c){const m=memOf(c);return m?`<span class="tier t-${m.metal}">${esc(m.name)}</span>`:'<span class="tier none">No membership</span>'}
 /* Which meds are covered by the plan: first GLP-1 if the plan has one, and peptides up to the plan's count */
