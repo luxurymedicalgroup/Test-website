@@ -36,7 +36,7 @@
   html.classList.add(full ? 'lmg3d' : 'lmg3d-static');
   if (reduce) html.classList.add('lmg3d-calm');
 
-  function ready(fn) { if (d.readyState !== 'loading') fn(); else d.addEventListener('DOMContentLoaded', fn); }
+  function ready(fn) { if (d.readyState !== 'loading') Promise.resolve().then(fn); else d.addEventListener('DOMContentLoaded', fn); }
 
   ready(function () {
     // Let the world show through: page wrapper becomes transparent, panels turn to glass
@@ -49,13 +49,14 @@
     stage.style.setProperty('--still', 'url("' + new URL('still.webp', me.src).href + '")');
     d.body.insertBefore(stage, d.body.firstChild);
 
+    var show = full ? showroom() : null;
     hud();
     if (!reduce) { decode(); if (fine) { tilt(); reticle(); } }
 
     if (!full) return;
     var go = function () {
       import(new URL('scene.min.js', me.src).href).then(function (m) {
-        m.start(stage, { mobile: !fine || w.innerWidth < 900, page: pageKind() });
+        m.start(stage, { mobile: !fine || w.innerWidth < 900, page: pageKind(), route: route(), show: show });
       }).catch(function (e) {
         html.classList.remove('lmg3d'); html.classList.add('lmg3d-static');
         if (w.console) console.warn('LMG 3D off:', e);
@@ -65,6 +66,67 @@
     if (d.readyState === 'complete') idle(); else w.addEventListener('load', idle);
   });
 
+  /* ---- Showroom: a pinned full-screen stage, one piece on display at a time (home cycles the programs) ---- */
+  var HOME_ITEMS = [
+    ['metabolic', 'Weight', 'Medical weight management', 'GLP-1 medicine when clinically appropriate, nutrition guidance and weekly check-ins with your care coordinator team.', 'medical-weight-loss/'],
+    ['fracture', 'Recovery', 'Injury recovery', 'An evaluation, a return-to-activity plan, nutrition, sleep and peptide options reviewed by your peptide specialist.', 'injury-recovery/'],
+    ['reactor', 'Performance', 'Performance optimization', 'For athletes, executives and first responders: optional labs, strength, nutrition, sleep and peptides.', 'performance/'],
+    ['peptide', 'Peptides', 'Peptide therapy', 'Specialist-reviewed peptide options, considered only where legally available and clinically appropriate.', 'peptide-library/'],
+    ['steroid', 'Hormones', 'Hormone support', 'Peptide-based hormone support with an optional $300 lab panel and weekly care team check-ins.', 'hormone-support/'],
+    ['tiers', 'Membership', 'Memberships from $499 to $999 a month', 'Provider evaluation, weekly care coordinator check-ins and concierge support. Cash-pay, no long-term contract.', 'memberships-pricing/']
+  ];
+  var NAMES = { metabolic: 'Weight', fracture: 'Recovery', broken: 'Lost?', reactor: 'Performance', tiers: 'Membership', badge: 'Responders',
+    peptide: 'Peptides', lattice: 'Knowledge', globe: 'Nationwide', team: 'The Team', links: 'Partners', steroid: 'Hormones',
+    dial: 'Precision', choices: 'Your Match', bell: 'Concierge', shield: 'Safety', dumbbell: 'Strength' };
+  var THEMES = { 'medical-weight-loss': 'metabolic', 'injury-recovery': 'fracture', performance: 'reactor', 'memberships-pricing': 'tiers',
+    'first-responders': 'badge', 'peptide-library': 'peptide', learn: 'lattice', locations: 'globe', about: 'team', partners: 'links',
+    'hormone-support': 'steroid', 'patient-tools': 'dial', 'eligibility-quiz': 'choices', 'membership-experience': 'bell',
+    'safety-and-eligibility': 'shield', 'editorial-policy': 'shield', 'privacy-policy': 'shield', 'data-deletion': 'shield',
+    'glp-1-strength-guide': 'dumbbell', '404': 'broken' };
+  function showroom() {
+    var wrap = d.querySelector('.lmg3d-wrap'); if (!wrap) return null;
+    var first = wrap.querySelector(':scope > section'); if (!first) return null;
+    var seg = (route().split('/')[0] || '').replace(/\.html$/, '');
+    var home = pageKind() === 'home', items;
+    var book = (d.querySelector('header a[style*="linear-gradient(120deg"]') || {}).getAttribute ? d.querySelector('header a[style*="linear-gradient(120deg"]').getAttribute('href') : base + 'booking.html';
+    if (home) items = HOME_ITEMS.map(function (x) { return { k: x[0], t: x[1], s: x[2], d: x[3], h: base + x[4], c: 'Explore' }; });
+    else {
+      var k = THEMES[seg] || 'lattice', h1 = d.querySelector('h1');
+      var md = (d.querySelector('meta[name=description]') || {}).content || '';
+      items = [{ k: k, t: NAMES[k], s: h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : '', d: md, h: book, c: 'Book a free consultation' }];
+    }
+    var n = items.length;
+    var sec = d.createElement('section');
+    sec.className = 'lmg3d-show' + (home ? ' multi' : '');
+    sec.setAttribute('aria-label', home ? 'The collection' : 'Showroom');
+    sec.style.height = (home ? n * 85 + 70 : 150) + 'vh';
+    sec.innerHTML = '<div class="pin"><div class="txt"><span class="eb"></span><div class="ttl" role="heading" aria-level="2"></div><div class="spec"></div><p class="desc"></p><a class="cta"></a>' +
+      (n > 1 ? '<div class="dots">' + items.map(function (x, i) { return '<i data-i="' + i + '"></i>'; }).join('') + '</div>' : '') + '</div><div class="scrollcue" aria-hidden="true">Scroll</div></div>';
+    first.parentNode.insertBefore(sec, first.nextSibling);
+    var eb = sec.querySelector('.eb'), ttl = sec.querySelector('.ttl'), spec = sec.querySelector('.spec'), desc = sec.querySelector('.desc'), cta = sec.querySelector('.cta'), txt = sec.querySelector('.txt'), dots = sec.querySelectorAll('.dots i');
+    var cur = -1;
+    function set(i) {
+      if (i === cur) return; cur = i; var x = items[i];
+      txt.classList.remove('in'); void txt.offsetWidth;
+      eb.textContent = (i < 9 ? '0' : '') + (i + 1) + ') ' + (home ? 'The collection' : 'The showroom');
+      ttl.textContent = x.t; spec.textContent = x.s; desc.textContent = x.d; cta.textContent = x.c; cta.setAttribute('href', x.h);
+      [].forEach.call(dots, function (dd, j) { dd.classList.toggle('on', j === i); });
+      txt.classList.add('in');
+    }
+    function on() {
+      var r = sec.getBoundingClientRect(), total = Math.max(1, r.height - w.innerHeight);
+      var p = Math.min(1, Math.max(0, -r.top / total));
+      set(Math.min(n - 1, Math.floor(p * n * 0.9999)));
+    }
+    set(0); w.addEventListener('scroll', on, { passive: true }); on();
+    return items.map(function (x) { return x.k; });
+  }
+
+  function route() {
+    var root = new URL(base, location.href).pathname;
+    var p = location.pathname;
+    return p.indexOf(root) === 0 ? p.slice(root.length) : p.replace(/^\//, '');
+  }
   function pageKind() { return d.querySelector('video[src*="lmg-hero"]') ? 'home' : 'inner'; }
 
   /* ---- Futuristic interface: corner brackets, depth rail with section ticks ---- */

@@ -11,6 +11,7 @@ import {
   LineSegments, Mesh, Points, PointLight, DirectionalLight, AmbientLight, PMREMGenerator,
   AdditiveBlending, ACESFilmicToneMapping, SRGBColorSpace, MathUtils, Quaternion, Raycaster, Plane
 } from 'three';
+import { buildShowroom } from './showroom.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const GOLD = new Color('#C9A45C'), GOLD_L = new Color('#F3DFA6');
@@ -110,7 +111,7 @@ export function start(stage, opt = {}) {
     };
   })();
   helix.g.rotation.set(0.18, 0, -0.42);
-  world.add(helix.g);
+  const helixMount = new Group(); helixMount.add(helix.g); world.add(helixMount);
 
   // ---------- 2. Holographic icosahedron with orbit rings ----------
   const holo = (() => {
@@ -136,7 +137,20 @@ export function start(stage, opt = {}) {
       sats.instanceMatrix.needsUpdate = true;
     } };
   })();
-  world.add(holo.g);
+  const holoMount = new Group(); holoMount.add(holo.g); world.add(holoMount);
+
+  // corridor: helix leads, the holo floats by next
+  const hero = { mount: helixMount, obj: helix }, second = { mount: holoMount, obj: holo };
+  const M = { gold, goldBright, obsidian, lineGold };
+  const themed = null;
+
+  // ---------- showroom: the page's themed piece (home: every program) on display in a neon studio ----------
+  const SZ = -400;
+  const show = opt.show && opt.show.length ? buildShowroom(M, mobile, opt.show) : null;
+  const showEl = document.querySelector('.lmg3d-show');
+  if (show) { show.g.position.set(0, 0, SZ); scene.add(show.g); }
+  const camA = new Vector3(), camB = new Vector3(), lookA = new Vector3(), lookB = new Vector3();
+  let sw = 0;
 
   // ---------- 3. Gold knot ----------
   const knot = new Mesh(new TorusKnotGeometry(1.15, 0.3, mobile ? 120 : 220, mobile ? 14 : 22, 2, 3), gold);
@@ -227,14 +241,17 @@ export function start(stage, opt = {}) {
     const S = side();
     const at = (f) => -f * L - (home ? 7 : 8);
     // desktop keeps every structure in the right half, clear of the text column
-    helix.g.position.set(mobile ? 1.55 : (home ? S * 0.7 : S * 1.05), mobile ? 1.1 : 0.3, at(0));
-    helix.g.scale.setScalar(mobile ? 0.62 : (home ? 1.3 : 0.85));
-    holo.g.position.set(mobile ? -1.3 : S * 0.95, 0.2, at(0.24));
+    // desktop keeps every structure in the right half, clear of the text column
+    const big = home && hero.obj === helix;
+    hero.mount.position.set(mobile ? 1.55 : (big ? S * 0.7 : S * 1.05), mobile ? 1.1 : 0.3, at(0));
+    hero.mount.scale.setScalar(mobile ? 0.62 : (big ? 1.3 : 0.85));
+    second.mount.position.set(mobile ? -1.3 : S * 0.95, 0.2, at(0.24));
+    second.mount.scale.setScalar(mobile ? 0.6 : 0.8);
     knot.position.set(mobile ? 1.3 : S * 1.05, -0.2, at(0.47));
     cloud.g.position.set(mobile ? 0 : S * 0.8, 0, at(0.68));
     ring.position.set(mobile ? -1.2 : S * 0.95, 0.1, at(0.9));
     stations.length = 0;
-    stations.push([helix.g, 0], [holo.g, 0.24], [knot, 0.47], [cloud.g, 0.68], [ring, 0.9]);
+    stations.push([hero.mount, 0], [second.mount, 0.24], [knot, 0.47], [cloud.g, 0.68], [ring, 0.9]);
     stations.forEach(([o]) => { o.userData.base = o.position.clone(); });
     shards.place();
   }
@@ -250,7 +267,7 @@ export function start(stage, opt = {}) {
   let flare = 0;
   window.addEventListener('pointerdown', (e) => {
     if (e.target.closest && e.target.closest('a,button,input,select,textarea,label,summary,video')) return;
-    helix.burst(1.2); flare = 1;
+    helix.burst(1.2); flare = 1; if (show && sw > 0.5) show.burst();
   }, { passive: true });
 
   function resize() {
@@ -279,19 +296,42 @@ export function start(stage, opt = {}) {
     // fluid camera: dolly down the corridor, bank into the scroll, drift toward the pointer
     const ease = 1 - Math.pow(1 - intro, 3);
     const cz = 6 + (1 - ease) * 7 - scroll * L;
-    camera.position.set(mouse.x * 0.7 + Math.sin(t * 0.21) * 0.25, mouse.y * 0.45 + Math.cos(t * 0.17) * 0.18, cz);
-    camera.lookAt(mouse.x * 1.4, mouse.y * 0.8, cz - 10);
-    camera.rotateZ(-vel * 0.07 + Math.sin(t * 0.13) * 0.012 + mouse.x * -0.03);
+    camA.set(mouse.x * 0.7 + Math.sin(t * 0.21) * 0.25, mouse.y * 0.45 + Math.cos(t * 0.17) * 0.18, cz);
+    lookA.set(mouse.x * 1.4, mouse.y * 0.8, cz - 10);
+    // showroom: when its section is pinned the camera swoops out of the corridor into the studio
+    let swT = 0, idx = 0, local = 0;
+    if (show && showEl) {
+      const r = showEl.getBoundingClientRect(), vh = window.innerHeight, total = Math.max(1, r.height - vh);
+      if (r.top > 0) swT = clamp(1 - r.top / (vh * 0.85), 0, 1); else if (r.bottom < vh) swT = clamp((r.bottom - vh * 0.15) / (vh * 0.85), 0, 1); else swT = 1;
+      const p = clamp(-r.top / total, 0, 1), n = show.count;
+      idx = Math.min(n - 1, Math.floor(p * n * 0.9999)); local = p * n - idx;
+    }
+    sw = damp(sw, swT, 4, dt);
+    const sE = sw * sw * (3 - 2 * sw);
+    if (sE > 0.001) {
+      const off = mobile ? 0 : -2.3, orbit = Math.sin(t * 0.18) * 0.6 + mouse.x * 0.9;
+      camB.set(off + orbit, (mobile ? 0.4 : 0.75) + mouse.y * 0.35, SZ + (mobile ? 11 : 7.4) - local * 0.6);
+      lookB.set(off * 0.92 + mouse.x * 0.3, mobile ? -2.35 : 0.05, SZ);
+      camA.lerp(camB, sE); lookA.lerp(lookB, sE);
+      camA.y += Math.sin(sE * Math.PI) * 2.2; // swoop
+    }
+    scene.fog.density = lerp(0.068, 0.035, sE);
+    camera.position.copy(camA);
+    camera.lookAt(lookA);
+    camera.rotateZ((-vel * 0.07 + Math.sin(t * 0.13) * 0.012 + mouse.x * -0.03) * (1 - sE) + Math.sin(sE * Math.PI) * 0.12);
+    if (show) show.update(t, dt, sE, idx, local, vel);
 
     // pointer light sits where the cursor meets the nearest station's plane
     ray.setFromCamera(mouse, camera); plane.constant = -(cz - 7); ray.ray.intersectPlane(plane, hit) && cursorLight.position.copy(hit);
 
     // each station reacts as the camera passes it
     const near = (obj) => { const dz = camera.position.z - obj.position.z; return clamp(1 - Math.abs(dz - 7) / 9, 0, 1); };
-    helix.update(t, dt, clamp((scroll * L) / 9, 0, 1) * (home ? 1 : 0.6));
-    helix.g.rotation.y = t * 0.12 + mouse.x * 0.3;
-    holo.update(t, dt, near(holo.g));
-    holo.g.rotation.y = mouse.x * 0.4;
+    const heroFocus = clamp((scroll * L) / 9, 0, 1);
+    helix.update(t, dt, hero.obj === helix ? heroFocus * (home ? 1 : 0.6) : near(helixMount) * 0.5);
+    helix.g.rotation.y = t * 0.12;
+    holo.update(t, dt, near(holoMount));
+    // structures lean toward the pointer
+    hero.mount.rotation.set(-mouse.y * 0.2, mouse.x * 0.4, 0); second.mount.rotation.y = mouse.x * 0.3;
     knot.rotation.set(t * 0.21 + scroll * 4, t * 0.33, 0);
     knot.scale.setScalar(1 + near(knot) * 0.18 + 0.05 * Math.sin(t * 2));
     const cz2 = camera.position.z - cloud.g.position.z;
@@ -333,5 +373,5 @@ export function start(stage, opt = {}) {
   requestAnimationFrame(frame);
 
   // test hook: render a single frame at a given time/scroll (used for screenshots)
-  window.__lmg3d = { renderAt(sec, s = 0) { running = true; t = sec; scroll = scrollT = s; intro = 1; last = performance.now(); frame(last); running = false; }, resume() { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+  window.__lmg3d = { show, scene, renderAt(sec, s = 0) { running = true; t = sec; scroll = scrollT = s; intro = 1; last = performance.now(); frame(last); running = false; }, resume() { running = true; last = performance.now(); requestAnimationFrame(frame); } };
 }
