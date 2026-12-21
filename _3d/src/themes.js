@@ -75,7 +75,7 @@ function fracture(M, mobile, broken = false) {
   let kick = 0;
   return { g, burst() { kick = 1; }, update(t, dt, f) {
     kick *= Math.exp(-dt * 0.9);
-    const target = broken ? 0.9 : clamp(1 - f * 1.3, 0, 1) * 0.85 + 0.04;
+    const target = broken ? 0.7 : clamp(1 - f * 1.3, 0, 1) * 0.5 + 0.03;
     u.uS.value = lerp(u.uS.value, Math.max(target, kick), 0.05); u.uT.value = t;
     shell.rotation.set(t * 0.17, t * 0.23, 0);
     core.rotation.y = -t * 0.5; core.scale.setScalar(1 + Math.sin(t * 2.2) * 0.06);
