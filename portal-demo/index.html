@@ -219,7 +219,7 @@ function seed(){
       {id:'m1',clientId:'c1',name:'Tirzepatide',kind:'GLP-1',vialMg:10,waterMl:2,units:50,perWeek:1,notes:'Inject subcutaneously, rotate sites.',updated:d(6),by:'u_admin'},
       {id:'m2',clientId:'c1',name:'BPC-157',kind:'Peptide',vialMg:5,waterMl:2,units:10,perWeek:5,notes:'',updated:d(6),by:'u_admin'},
       {id:'m3',clientId:'c2',name:'Semaglutide',kind:'GLP-1',vialMg:5,waterMl:2,units:10,perWeek:1,notes:'',updated:d(12),by:'u_admin'},
-      {id:'m5',clientId:'c4',name:'GHK-Cu',kind:'Peptide',vialMg:50,waterMl:5,units:20,perWeek:5,notes:'',updated:d(9),by:'u_admin'},
+      {id:'m5',clientId:'c4',name:'GHK-Cu',kind:'Peptide',price:249,vialMg:50,waterMl:5,units:20,perWeek:5,notes:'',updated:d(9),by:'u_admin'},
       {id:'m4',clientId:'c2',name:'CJC-1295 / Ipamorelin',kind:'Peptide',vialMg:10,waterMl:2,units:10,perWeek:5,notes:'Take at night on an empty stomach.',updated:d(12),by:'u_admin'}
     ],
     sched:[
@@ -417,7 +417,7 @@ function medCard(m,admin,cv){
   </div>
   <div class="dose">${m.units}<small>UNITS</small></div><div class="muted">${freq(m.perWeek)}</div>
   <div class="kv"><div><span>Per dose</span>${fmt(mgOf(m))} mg</div><div><span>Vial</span>${fmt(m.vialMg)} mg + ${fmt(m.waterMl)} mL water</div>
-  <div><span>Strength</span>${fmt(conc(m))} mg/mL</div><div><span>Client schedule</span>${n?n+' of '+m.perWeek+' set':'<span style="color:var(--red)">Not set</span>'}</div></div>
+  <div><span>Strength</span>${fmt(conc(m))} mg/mL</div>${m.price!=null?`<div><span>Price paid</span>${money(m.price)}</div>`:''}<div><span>Client schedule</span>${n?n+' of '+m.perWeek+' set':'<span style="color:var(--red)">Not set</span>'}</div></div>
   ${m.notes?`<p class="note" style="margin:12px 0 0">${esc(m.notes)}</p>`:''}
   <p class="note" style="margin:10px 0 0">Updated ${ago(m.updated)} by ${esc(user(m.by)?.name||'')}</p>
   ${admin?`<div class="medact"><button class="btn small" onclick="medModal('${m.clientId}','${m.id}')">Change dose</button><button class="btn ghost small" onclick="medModal('${m.clientId}','${m.id}','swap')">⇄ Swap</button><button class="btn danger small" onclick="removeModal('${m.id}')">✕ Remove</button></div>`:''}</div>`;
@@ -430,6 +430,7 @@ function medModal(clientId,medId,mode){
   <form oninput="calcPreview(this)" onsubmit="return saveMed(event,'${clientId}','${medId||''}','${swap?'swap':''}')">
   <div class="grid g2" style="gap:0 12px"><label><span>${swap?'Replace with':'Name'}</span><input name="name" value="${esc(m.name)}" required list="medlist" placeholder="${swap?'e.g. TB-500':''}"></label>
   <label><span>Type</span><select name="kind">${['GLP-1','Peptide'].map(k=>`<option ${k===m.kind?'selected':''}>${k}</option>`).join('')}</select></label>
+  <label><span>Price paid ($)${user(clientId)?.mem?.plan==='single'?'':' · optional'}</span><input name="price" type="number" step="0.01" min="0" value="${m.price??''}" placeholder="e.g. 249"></label>
   <label><span>Vial size (mg)</span><input name="vialMg" type="number" step="any" min="0.01" value="${m.vialMg}" required></label>
   <label><span>Water added (mL)</span><input name="waterMl" type="number" step="any" min="0.01" value="${m.waterMl}" required></label>
   <label><span>Dose (units, U-100 syringe)</span><input name="units" type="number" step="0.5" min="0.5" max="100" value="${m.units}" required></label>
@@ -448,7 +449,7 @@ function calcPreview(f){const v=+f.vialMg.value,w=+f.waterMl.value,u=+f.units.va
   const c=v/w,mg=u/100*c,dpv=Math.floor(v/mg+1e-9);const wk=+f.perWeek.value;
   el.innerHTML=`${fmt(c)} mg/mL → <b>${u} units = ${fmt(mg)} mg</b> (${fmt(mg*1000)} mcg) per dose<br>${fmt(mg*wk)} mg per week · about ${dpv} doses per vial (${fmt(dpv/wk)} weeks)`+(u>100?'<br><span style="color:var(--red)">More than one full U-100 syringe.</span>':'')}
 function saveMed(e,clientId,medId,mode){e.preventDefault();const f=e.target;
-  const d={name:f.name.value.trim(),kind:f.kind.value,vialMg:+f.vialMg.value,waterMl:+f.waterMl.value,units:+f.units.value,perWeek:+f.perWeek.value,notes:f.notes.value.trim()};
+  const d={name:f.name.value.trim(),kind:f.kind.value,price:f.price.value===''?null:+f.price.value,vialMg:+f.vialMg.value,waterMl:+f.waterMl.value,units:+f.units.value,perWeek:+f.perWeek.value,notes:f.notes.value.trim()};
   const why=f.reason&&f.reason.value.trim()?' · Reason: '+f.reason.value.trim():'';
   if(mode==='swap'){const old=S.meds.find(x=>x.id===medId);const m={id:uid('m'),clientId,...d,updated:now(),by:me};
     S.meds.splice(S.meds.indexOf(old),1,m);
@@ -605,7 +606,7 @@ const priceTxt=m=>m.single?'Single purchase':money(m.price)+'/month';
 const lastOrd=m=>m.lastOrder||m.since;
 const memOf=c=>c&&c.mem&&PLANS[c.mem.plan]?{key:c.mem.plan,...PLANS[c.mem.plan],...c.mem}:null;
 const ord=n=>n+(n%100>10&&n%100<14?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
-const money=n=>'$'+(+n).toLocaleString();
+const money=n=>'$'+(+n).toLocaleString(undefined,{minimumFractionDigits:(+n)%1?2:0,maximumFractionDigits:2});
 const mon=iso=>new Date(iso).toLocaleDateString([], {month:'short',year:'numeric'});
 const day=d=>new Date(d).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
 function renewDate(since){const s=new Date(since),n=new Date();const d=new Date(s);let k=0;while(d<=n&&k<600){d.setMonth(d.getMonth()+1);k++}return d}
@@ -687,7 +688,7 @@ function viewMembership(){const u=ME();const m=memOf(u);
    <div class="card">${m?`<div class="label">Your plan</div><h2 style="margin:4px 0 2px">${esc(m.name)}${m.single?'':` <span class="dim" style="font-size:16px">${priceTxt(m)}</span>`}</h2><p class="muted" style="margin:0 0 12px">${esc(m.tag)}</p>${slotsHtml(u.id)}
    <ul style="margin:16px 0 0;padding-left:18px;color:#9C978E;font-size:14px">${m.perks.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<h3>No membership yet</h3><p class="muted">Once your care team sets your plan, you\'ll see what\'s included here.</p><a class="btn small" href="#/me/messages">Ask your care team</a>'}</div></div>
   ${m?`<div class="grid g2" style="margin-bottom:22px"><div class="desk"><div class="label" style="color:var(--gold)">Front desk line · answers 24/7</div><div class="num" style="margin:8px 0 4px"><a href="tel:+17206158162" style="color:var(--text)">(720) 615-8162</a></div><p class="muted" style="margin:0 0 12px;font-size:14px">Not for emergencies: call 911.</p><div class="row"><a class="btn small" href="tel:+17206158162">Call now</a><a class="btn ghost small" href="#/me/messages">Message us</a></div></div>
-   ${m.single?`<div class="card"><div class="label">Orders</div><div class="kv"><div><span>Type</span>Single purchase</div><div><span>Last ordered</span>${day(lastOrd(m))}</div><div><span>Recurring charges</span>None</div><div><span>Reorder</span><a href="#/me/messages">Message your care team</a></div></div></div>`:`<div class="card"><div class="label">Billing</div><div class="kv"><div><span>Monthly</span>${money(m.price)}</div><div><span>Billed on</span>${m.status==='paused'?'Paused':'The '+ord(new Date(renewDate(m.since)).getDate())+' of each month'}</div><div><span>Next charge</span>${m.status==='paused'?'Paused':day(renewDate(m.since))}</div><div><span>Contract</span>None, cancel anytime</div><div><span>Lab panel</span>$300 one-time add-on</div></div></div>`}</div>`:''}
+   ${m.single?`<div class="card"><div class="label">Orders</div><div class="kv"><div><span>Type</span>Single purchase</div><div><span>Last ordered</span>${day(lastOrd(m))}</div>${(()=>{const it=S.meds.filter(x=>x.clientId===u.id);const cv=coverage(u.id);const x=it.find(y=>cv.map[y.id]==='in');return x?`<div><span>Item</span>${esc(x.name)}</div><div><span>You paid</span>${x.price!=null?money(x.price):'<span class="dim">Not entered yet</span>'}</div>`:''})()}<div><span>Recurring charges</span>None</div><div><span>Reorder</span><a href="#/me/messages">Message your care team</a></div></div></div>`:`<div class="card"><div class="label">Billing</div><div class="kv"><div><span>Monthly</span>${money(m.price)}</div><div><span>Billed on</span>${m.status==='paused'?'Paused':'The '+ord(new Date(renewDate(m.since)).getDate())+' of each month'}</div><div><span>Next charge</span>${m.status==='paused'?'Paused':day(renewDate(m.since))}</div><div><span>Contract</span>None, cancel anytime</div><div><span>Lab panel</span>$300 one-time add-on</div></div></div>`}</div>`:''}
   <div class="label" style="margin-bottom:10px">A week in your membership</div>
   <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:26px">${week.map(w=>`<div class="wk">${w[0]}<span class="label">${w[1]}</span><h3 style="margin:0">${w[2]}</h3><p>${w[3]}</p></div>`).join('')}</div>
   <div class="label" style="margin-bottom:10px">All plans</div>
@@ -712,8 +713,8 @@ function viewMemberships(){const cl=S.users.filter(u=>u.role==='client');const a
    <ul>${p.perks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:auto"><div class="label" style="margin-bottom:6px">${mem.length} member${mem.length===1?'':'s'}</div><div class="chips">${mem.map(c=>`<a href="#/staff/client/${c.id}">${esc(c.name)}${c.mem.status==='paused'?' (paused)':''}</a>`).join('')}</div></div></div>`}).join('')}</div>
   <div class="label" style="margin:26px 0 10px">Single purchase clients</div>
-  <div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Client</th><th>Purchase</th><th>Last ordered</th><th class="hide-m">Client since</th></tr>
-  ${sing.map(c=>{const m=memOf(c);const ms=S.meds.filter(x=>x.clientId===c.id);return `<tr class="click" onclick="go('#/staff/client/${c.id}')"><td>${esc(c.name)}<div class="dim" style="font-size:13px">${esc(c.email)}</div></td><td>${ms.map(x=>esc(x.name)).join(', ')||'<span class="dim">None yet</span>'}</td><td>${day(lastOrd(m))} <span class="dim" style="font-size:12px">· ${ago(lastOrd(m))}</span></td><td class="hide-m dim">${mon(m.since)}</td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No single purchase clients yet. Open a client and pick "Single purchase".</td></tr>'}</table></div>
+  <div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Client</th><th>Purchase</th><th>Price</th><th>Last ordered</th><th class="hide-m">Client since</th></tr>
+  ${sing.map(c=>{const m=memOf(c);const ms=S.meds.filter(x=>x.clientId===c.id);return `<tr class="click" onclick="go('#/staff/client/${c.id}')"><td>${esc(c.name)}<div class="dim" style="font-size:13px">${esc(c.email)}</div></td><td>${ms.map(x=>esc(x.name)).join(', ')||'<span class="dim">None yet</span>'}</td><td>${ms.filter(x=>x.price!=null).map(x=>money(x.price)).join(', ')||'<span class="dim">—</span>'}</td><td>${day(lastOrd(m))} <span class="dim" style="font-size:12px">· ${ago(lastOrd(m))}</span></td><td class="hide-m dim">${mon(m.since)}</td></tr>`}).join('')||'<tr><td colspan="5" class="muted">No single purchase clients yet. Open a client and pick "Single purchase".</td></tr>'}</table></div>
   <p class="note">Single purchase clients buy one peptide or GLP-1 at a time. They aren't billed monthly, so they're left out of monthly recurring.</p>`}
 
 /* ============ MEDICATION INFO (from the LMG peptide catalog, lmg-product-sheet.pdf) ============ */
