@@ -79,7 +79,8 @@ body.v6{background:#050506;color:var(--txt);font-family:var(--sans);font-weight:
 /* neutralise the old site.css header rules on the new menu bar */
 .v6 header.v6-hd{position:sticky!important;top:14px;background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .v6 header.v6-hd img{height:34px!important}
-.v6 .v4-inner span[style*="background"],.v6.v4-inner span[style*="background"]{color:#140F04!important}
+.v6.v4-inner span[style*="background: #D6B06A"],.v6.v4-inner span[style*="background: #C9A45C"]{color:#140F04!important}
+.v6.v4-inner span[style*="background: rgba(201,164,92"]{color:var(--gold-l)!important;border-radius:999px!important;border-color:var(--line-2)!important;font-family:var(--mono)!important;font-size:11px!important;font-weight:400!important;letter-spacing:.14em!important;line-height:1.5!important}
 @media (max-width:1060px){
  .v6-nav{position:relative}
  .v6-hd.open .v6-links{position:absolute!important;top:calc(100% + 10px)!important;left:0!important;right:0!important;background:#0A0A0C!important;box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:calc(100vh - 200px)}
