@@ -119,6 +119,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.02)}
  .hide-m{display:none}
 }
 .mtop{display:none;justify-content:space-between;align-items:center;margin-bottom:18px}
+.medact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.medact .btn{flex:1;min-width:84px;white-space:nowrap}
 /* memberships */
 .tier{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;display:inline-block;color:#151006;white-space:nowrap}
 .tier.none{background:none;border:1px dashed var(--line);color:var(--dim)}
@@ -399,18 +401,21 @@ function viewClientChart(id){
 function medCard(m,admin,cv){
   const sc=S.sched.filter(s=>s.medId===m.id);const n=sc.reduce((a,s)=>a+s.days.length,0);
   return `<div class="card med"><div class="row between"><div><div class="row" style="gap:6px"><span class="pill gold">${esc(m.kind)}</span>${cv?covPill(cv.map[m.id],cv.m):''}</div><h3 style="margin-top:8px">${esc(m.name)}</h3></div>
-  ${admin?`<div class="row" style="gap:6px"><button class="btn ghost small" onclick="medModal('${m.clientId}','${m.id}')">Change dose</button></div>`:''}</div>
+  </div>
   <div class="dose">${m.units}<small>UNITS</small></div><div class="muted">${freq(m.perWeek)}</div>
   <div class="kv"><div><span>Per dose</span>${fmt(mgOf(m))} mg</div><div><span>Vial</span>${fmt(m.vialMg)} mg + ${fmt(m.waterMl)} mL water</div>
   <div><span>Strength</span>${fmt(conc(m))} mg/mL</div><div><span>Client schedule</span>${n?n+' of '+m.perWeek+' set':'<span style="color:var(--red)">Not set</span>'}</div></div>
   ${m.notes?`<p class="note" style="margin:12px 0 0">${esc(m.notes)}</p>`:''}
-  <p class="note" style="margin:10px 0 0">Updated ${ago(m.updated)} by ${esc(user(m.by)?.name||'')}</p></div>`;
+  <p class="note" style="margin:10px 0 0">Updated ${ago(m.updated)} by ${esc(user(m.by)?.name||'')}</p>
+  ${admin?`<div class="medact"><button class="btn ghost small" onclick="medModal('${m.clientId}','${m.id}')">✎ Edit</button><button class="btn ghost small" onclick="medModal('${m.clientId}','${m.id}','swap')">⇄ Swap</button><button class="btn danger small" onclick="removeModal('${m.id}')">✕ Remove</button></div>`:''}</div>`;
 }
-function medModal(clientId,medId){
-  const m=medId?S.meds.find(x=>x.id===medId):{name:'',kind:'Peptide',vialMg:'',waterMl:'',units:'',perWeek:1,notes:''};
-  modal(`<h2>${medId?'Change dose: '+esc(m.name):'Add peptide / GLP-1'}</h2>
-  <form oninput="calcPreview(this)" onsubmit="return saveMed(event,'${clientId}','${medId||''}')">
-  <div class="grid g2" style="gap:0 12px"><label><span>Name</span><input name="name" value="${esc(m.name)}" required list="medlist"></label>
+function medModal(clientId,medId,mode){
+  const swap=mode==='swap';const old=medId?S.meds.find(x=>x.id===medId):null;
+  const m=medId&&!swap?old:{name:'',kind:old?old.kind:'Peptide',vialMg:'',waterMl:'',units:'',perWeek:old?old.perWeek:1,notes:''};
+  modal(`<h2>${swap?'Swap out '+esc(old.name):medId?'Edit '+esc(m.name):'Add peptide / GLP-1'}</h2>
+  ${swap?`<p class="muted" style="margin-top:-6px">Pick what replaces ${esc(old.name)}. It comes off the plan and the new one goes on in its place.</p>`:medId?'<p class="muted" style="margin-top:-6px">Change the dose, vial, how often or the instructions.</p>':''}
+  <form oninput="calcPreview(this)" onsubmit="return saveMed(event,'${clientId}','${medId||''}','${swap?'swap':''}')">
+  <div class="grid g2" style="gap:0 12px"><label><span>${swap?'Replace with':'Name'}</span><input name="name" value="${esc(m.name)}" required list="medlist" placeholder="${swap?'e.g. TB-500':''}"></label>
   <label><span>Type</span><select name="kind">${['GLP-1','Peptide'].map(k=>`<option ${k===m.kind?'selected':''}>${k}</option>`).join('')}</select></label>
   <label><span>Vial size (mg)</span><input name="vialMg" type="number" step="any" min="0.01" value="${m.vialMg}" required></label>
   <label><span>Water added (mL)</span><input name="waterMl" type="number" step="any" min="0.01" value="${m.waterMl}" required></label>
@@ -418,9 +423,10 @@ function medModal(clientId,medId){
   <label><span>Times per week</span><select name="perWeek">${[1,2,3,4,5,6,7,14].map(n=>`<option value="${n}" ${n==m.perWeek?'selected':''}>${freq(n)}</option>`).join('')}</select></label></div>
   <div class="calc" id="calc"></div>
   <label><span>Instructions for client (optional)</span><textarea name="notes" rows="2">${esc(m.notes)}</textarea></label>
-  ${medId?'<label><span>Reason for change (saved to chart)</span><input name="reason" placeholder="e.g. Titrating up after 4 weeks"></label>':''}
-  <div class="row between"><div class="row"><button class="btn">${medId?'Save new dose':'Add to chart'}</button><a class="btn ghost" onclick="modal('')">Cancel</a></div>
-  ${medId?`<a class="btn danger small" onclick="removeMed('${medId}')">Stop this med</a>`:''}</div></form>
+  ${swap?`<label class="row" style="gap:8px;font-size:14px;text-transform:none"><input type="checkbox" name="keep" checked style="width:auto"> Keep the client's schedule days from ${esc(old.name)}</label>`:''}
+  ${medId?`<label><span>Reason for change (saved to chart)</span><input name="reason" placeholder="${swap?'e.g. Switching for better recovery results':'e.g. Titrating up after 4 weeks'}"></label>`:''}
+  <div class="row between"><div class="row"><button class="btn">${swap?'Swap it out':medId?'Save changes':'Add to chart'}</button><a class="btn ghost" onclick="modal('')">Cancel</a></div>
+  ${medId&&!swap?`<a class="btn danger small" onclick="removeModal('${medId}')">✕ Remove</a>`:''}</div></form>
   <datalist id="medlist">${['Tirzepatide','Semaglutide','Retatrutide','BPC-157','TB-500','CJC-1295 / Ipamorelin','Ipamorelin','Sermorelin','Tesamorelin','NAD+','GHK-Cu','MOTS-c','Semax','Selank','PT-141','AOD-9604'].map(x=>`<option>${x}</option>`).join('')}</datalist>`);
   calcPreview(document.querySelector('.modal form'));
 }
@@ -428,16 +434,29 @@ function calcPreview(f){const v=+f.vialMg.value,w=+f.waterMl.value,u=+f.units.va
   if(!(v>0&&w>0&&u>0)){el.innerHTML='Enter vial size, water and units to see the dose in mg.';return}
   const c=v/w,mg=u/100*c,dpv=Math.floor(v/mg+1e-9);const wk=+f.perWeek.value;
   el.innerHTML=`${fmt(c)} mg/mL → <b>${u} units = ${fmt(mg)} mg</b> (${fmt(mg*1000)} mcg) per dose<br>${fmt(mg*wk)} mg per week · about ${dpv} doses per vial (${fmt(dpv/wk)} weeks)`+(u>100?'<br><span style="color:var(--red)">More than one full U-100 syringe.</span>':'')}
-function saveMed(e,clientId,medId){e.preventDefault();const f=e.target;
+function saveMed(e,clientId,medId,mode){e.preventDefault();const f=e.target;
   const d={name:f.name.value.trim(),kind:f.kind.value,vialMg:+f.vialMg.value,waterMl:+f.waterMl.value,units:+f.units.value,perWeek:+f.perWeek.value,notes:f.notes.value.trim()};
-  if(medId){const m=S.meds.find(x=>x.id===medId);const before=`${m.units} units (${fmt(mgOf(m))} mg), ${m.perWeek}x/week`;Object.assign(m,d,{updated:now(),by:me});
+  const why=f.reason&&f.reason.value.trim()?' · Reason: '+f.reason.value.trim():'';
+  if(mode==='swap'){const old=S.meds.find(x=>x.id===medId);const m={id:uid('m'),clientId,...d,updated:now(),by:me};
+    S.meds.splice(S.meds.indexOf(old),1,m);
+    if(f.keep.checked)S.sched.forEach(s=>{if(s.medId===old.id)s.medId=m.id});else S.sched=S.sched.filter(s=>s.medId!==old.id);
+    log(clientId,`Swapped ${old.name} → ${m.name}: ${m.units} units (${fmt(mgOf(m))} mg), ${m.perWeek}x/week${why}`);
+    S.msgs.push({id:uid('g'),clientId,from:me,system:true,text:`Your care team switched your ${old.name} to ${m.name}: ${m.units} units, ${freq(m.perWeek).toLowerCase()}. ${f.keep.checked?'Your schedule days carried over, so check they still work.':'Please set your schedule for it.'}`,at:now(),readStaff:true,readClient:false});
+    save();modal('');render();toast(`Swapped ${esc(old.name)} for ${esc(m.name)}. The client sees it right away.`);return false}
+  if(medId){const m=S.meds.find(x=>x.id===medId);const bn=m.name;const before=`${m.units} units (${fmt(mgOf(m))} mg), ${m.perWeek}x/week`;Object.assign(m,d,{updated:now(),by:me});
     const after=`${m.units} units (${fmt(mgOf(m))} mg), ${m.perWeek}x/week`;
-    log(clientId,`Changed ${m.name}: ${before} → ${after}${f.reason.value.trim()?' · Reason: '+f.reason.value.trim():''}`);
+    log(clientId,`Edited ${bn}${bn!==m.name?' → '+m.name:''}: ${before} → ${after}${why}`);
     S.msgs.push({id:uid('g'),clientId,from:me,system:true,text:`Your care team updated your ${m.name} plan: ${m.units} units, ${freq(m.perWeek).toLowerCase()}. Check your schedule matches.`,at:now(),readStaff:true,readClient:false});
   }else{const m={id:uid('m'),clientId,...d,updated:now(),by:me};S.meds.push(m);log(clientId,`Added ${m.name}: ${m.units} units (${fmt(mgOf(m))} mg), ${m.perWeek}x/week`)}
   save();modal('');render();toast('Chart updated. The client sees the new dose right away.');return false}
-function removeMed(id){if(!confirm('Stop this med and remove it from the client\'s plan?'))return;const m=S.meds.find(x=>x.id===id);
-  S.meds=S.meds.filter(x=>x.id!==id);S.sched=S.sched.filter(s=>s.medId!==id);log(m.clientId,`Stopped ${m.name}`);save();modal('');render()}
+function removeModal(id){const m=S.meds.find(x=>x.id===id);const c=user(m.clientId);
+  modal(`<h2>Remove ${esc(m.name)}?</h2><p class="muted" style="margin-top:-6px">This takes ${esc(m.name)} (${m.units} units, ${freq(m.perWeek).toLowerCase()}) off ${esc(c.name.split(' ')[0])}'s plan and clears it from their schedule. The chart history keeps a record.</p>
+  <form onsubmit="return removeMed(event,'${id}')"><label><span>Reason (saved to chart)</span><input name="reason" placeholder="e.g. Finished the cycle"></label>
+  <div class="row"><button class="btn danger">✕ Remove from plan</button><a class="btn ghost" onclick="modal('')">Cancel</a><a class="btn ghost" onclick="medModal('${m.clientId}','${id}','swap')">⇄ Swap instead</a></div></form>`)}
+function removeMed(e,id){e.preventDefault();const m=S.meds.find(x=>x.id===id);const r=e.target.reason.value.trim();
+  S.meds=S.meds.filter(x=>x.id!==id);S.sched=S.sched.filter(s=>s.medId!==id);log(m.clientId,`Removed ${m.name}${r?' · Reason: '+r:''}`);
+  S.msgs.push({id:uid('g'),clientId:m.clientId,from:me,system:true,text:`Your care team took ${m.name} off your plan. Message us if you have questions.`,at:now(),readStaff:true,readClient:false});
+  save();modal('');render();toast(`${esc(m.name)} removed from the plan.`);return false}
 function threadsList(){const cl=S.users.filter(u=>u.role==='client');
   return cl.map(c=>{const ms=S.msgs.filter(m=>m.clientId===c.id);return{c,ms,last:ms[ms.length-1],unread:ms.filter(m=>!m.readStaff).length}}).filter(t=>t.ms.length).sort((a,b)=>b.last.at.localeCompare(a.last.at))}
 function viewStaffMessages(id){
