@@ -17,7 +17,7 @@ from partials import header, footer
 V4_FONTS = partials.FONTS
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">')
 ASSETS = ('<link rel="stylesheet" href="{P}assets/v5/v5.css">\n'
           '<script src="{P}assets/v5/v5.js" data-base="{P}" defer></script>')
 
@@ -34,7 +34,7 @@ home = (tpl.replace('{{FONTS}}', FONTS).replace('{{ASSETS}}', ASSETS.format(P='.
            .replace('{{HEADER}}', header('./')).replace('{{FOOTER}}', footer('./')).replace('{{SCHEMA}}', schema))
 open('index.html', 'w', encoding='utf-8').write(home)
 
-SWAPS = [('Cormorant Garamond, Georgia, serif', 'Syne, system-ui, sans-serif'), ('Cormorant Garamond,Georgia,serif', 'Syne,system-ui,sans-serif'),
+SWAPS = [('Cormorant Garamond, Georgia, serif', 'Inter Tight, system-ui, sans-serif'), ('Cormorant Garamond,Georgia,serif', 'Inter Tight,system-ui,sans-serif'),
          ('Manrope, system-ui, sans-serif', 'Inter, system-ui, sans-serif'), ('Manrope,system-ui,sans-serif', 'Inter,system-ui,sans-serif'),
          ('<meta name="theme-color" content="#07070A">', '<meta name="theme-color" content="#050507">')]
 V4_ASSETS = re.compile(r'<link rel="stylesheet" href="[./]*assets/v4/v4\.css">\s*<script src="[./]*assets/v4/v4\.js"[^>]*></script>')
