@@ -1,5 +1,5 @@
 #!/bin/sh
-# Bundle the three.js scene. Needs: npm i three esbuild (anywhere on NODE_PATH or in _3d/node_modules)
+# Bundle the three.js particle field (design v4). Needs: npm i three esbuild (in _3d/node_modules or on NODE_PATH)
 set -e
 cd "$(dirname "$0")"
-npx esbuild src/scene.js --bundle --format=esm --minify --target=es2019 --legal-comments=none --outfile=../assets/3d/scene.min.js
+npx esbuild src/aurum.js --bundle --format=esm --minify --target=es2019 --legal-comments=none --outfile=../assets/v4/aurum.min.js
