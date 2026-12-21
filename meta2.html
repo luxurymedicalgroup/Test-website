@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find Your Program in 2 Minutes | Luxury Medical Group</title>
+<meta name="description" content="Take the free 2-minute quiz. Get matched with a doctor-overseen wellness program and membership, then book a free consultation.">
+<!-- Test landing page for Meta ads. Kept out of search until it is approved. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="./assets/lmg-mark.png">
+<!-- GA4 + Meta Pixel (same script as /meta-wellness and booking.html) -->
+<script src="./assets/js/lmg-meta.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A45C;--gold-l:#F3DFA6;--gold-d:#8B6B2F;--ink:#0B0B0C;--ink2:#121211;--line:#2A2722;--line2:#3A362F;--txt:#D9D5CC;--mut:#A8A49C;--cream:#F5F3EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font:400 17px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;color:var(--cream);font-weight:500;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.gold{background:linear-gradient(120deg,var(--gold-l),var(--gold) 45%,var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:600 16px Jost,sans-serif;letter-spacing:.04em;color:#140F04;padding:16px 30px;border-radius:999px;background:linear-gradient(120deg,#8B6B2F,#C9A45C 38%,#F3DFA6 52%,#C9A45C 66%,#8B6B2F);background-size:200% 100%;box-shadow:0 8px 30px rgba(201,164,92,.25);text-decoration:none;transition:transform .2s,box-shadow .2s,background-position .6s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,164,92,.4);background-position:100% 0}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{display:inline-flex;align-items:center;background:transparent;color:var(--cream);border:1px solid var(--line2);border-radius:999px;font:400 15px Jost,sans-serif;padding:13px 24px;cursor:pointer;text-decoration:none}
+.ghost:hover{border-color:var(--gold)}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+section{padding:84px 0;border-top:1px solid var(--line)}
+.center{text-align:center}
+.sub{color:var(--mut);max-width:640px;margin:14px auto 0}
+h2.t{font-size:clamp(28px,3.4vw,40px);margin-top:10px}
+
+/* top bar: logo + phone only, no menu (one goal per page) */
+.top{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{height:40px;width:auto}
+.logo span{font-family:Cinzel,serif;color:var(--cream);letter-spacing:.14em;font-size:14px}
+.top .tel{color:var(--txt);font-size:15px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.top .tel small{color:var(--mut);font-size:12px}
+
+/* hero with quiz */
+.hero{position:relative;overflow:hidden;padding:54px 0 70px;border-top:0;
+ background:radial-gradient(900px 520px at 12% 8%,rgba(201,164,92,.14),transparent 60%),radial-gradient(700px 520px at 92% 85%,rgba(139,107,47,.13),transparent 60%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:start}
+.hero h1{font-size:clamp(32px,4.4vw,52px);margin:14px 0 16px;letter-spacing:.01em}
+.hero .lead{font-size:19px;max-width:520px}
+.checks{list-style:none;margin:22px 0 0;display:grid;gap:10px}
+.checks li{padding-left:30px;position:relative}
+.checks li:before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,var(--gold-l),var(--gold-d));box-shadow:0 0 12px rgba(201,164,92,.5)}
+.checks li:after{content:"";position:absolute;left:6px;top:10px;width:5px;height:8px;border:solid #140F04;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.proof{display:flex;align-items:center;gap:12px;margin-top:26px;color:var(--mut);font-size:14.5px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid var(--line2);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--txt);background:rgba(18,18,17,.6)}
+
+/* quiz card */
+.quiz{position:relative;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(22,21,19,.96),rgba(14,14,13,.96));border-radius:22px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 6px rgba(201,164,92,.06);min-height:520px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:80px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.bar{height:5px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));border-radius:999px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.quiz h2{font-size:25px}
+.quiz .hint{color:var(--mut);font-size:14.5px;margin-top:-6px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:#0B0B0C;color:var(--cream);border:1px solid var(--line2);border-radius:14px;padding:15px 16px;font:400 16px Jost,sans-serif;cursor:pointer;width:100%;transition:border-color .2s,background .2s,transform .15s}
+.opt:hover{border-color:var(--gold);transform:translateX(3px)}
+.opt[aria-pressed=true]{background:rgba(201,164,92,.14);border-color:var(--gold)}
+.opt .ic{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(201,164,92,.1);border:1px solid rgba(201,164,92,.35);font-size:17px}
+.opt .bx{flex:0 0 22px;height:22px;border-radius:6px;border:1px solid var(--line2);display:grid;place-items:center;font-size:13px;color:#140F04}
+.opt[aria-pressed=true] .bx{background:var(--gold);border-color:var(--gold)}
+.qnav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.back{background:none;border:0;color:var(--mut);font:400 15px Jost,sans-serif;cursor:pointer;padding:8px 4px}
+.back:hover{color:var(--cream)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+.inp{background:#0B0B0C;border:1px solid var(--line2);border-radius:12px;color:var(--cream);padding:14px;font:400 16px Jost,sans-serif;width:100%}
+.inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.bmi{font-size:15px;min-height:22px}
+.bmi b{color:var(--gold)}
+.cheer{font-size:13.5px;color:var(--gold);min-height:20px}
+.lock{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mut)}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.analyzing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;flex:1;text-align:center}
+.ring{width:64px;height:64px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alist{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--mut);text-align:left}
+.alist li.done{color:var(--cream)}
+.alist li.done:before{content:"✓ ";color:var(--gold)}
+
+/* result */
+.match{border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at top left,rgba(201,164,92,.16),#0B0B0C 70%);padding:20px;display:grid;gap:6px}
+.match .plan{font-family:Cinzel,serif;font-size:24px;color:var(--cream)}
+.match .price{font-family:Cinzel,serif;font-size:30px;color:var(--gold)}
+.match .price s{color:#8E8A82;font-size:19px;margin-right:8px}
+.match .price small{font:400 14px Jost,sans-serif;color:var(--mut)}
+.match ul{padding-left:18px;font-size:14.5px;display:grid;gap:3px;margin-top:6px}
+.notes p{font-size:14.5px;color:var(--txt);border-left:2px solid var(--gold);padding-left:12px;margin-top:8px}
+.next{display:grid;gap:8px;font-size:14.5px}
+.next div{display:flex;gap:10px;align-items:flex-start}
+.next b{flex:0 0 24px;height:24px;border-radius:50%;background:var(--gold);color:#140F04;display:grid;place-items:center;font-size:12px}
+
+/* sections */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.card{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--ink2);position:relative;transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(201,164,92,.5);transform:translateY(-3px)}
+.num{font-family:Cinzel,serif;font-size:40px;line-height:1}
+.card h3{font-size:19px;margin:12px 0 8px}
+.card p{color:var(--mut);font-size:15.5px}
+.progs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.prog{border:1px solid var(--line);border-radius:16px;padding:20px 16px;text-align:center;background:var(--ink2);cursor:pointer;transition:border-color .25s,transform .25s;color:inherit;font:inherit}
+.prog:hover{border-color:var(--gold);transform:translateY(-3px)}
+.prog .ic{font-size:26px}
+.prog h3{font-size:15.5px;margin:10px 0 4px}
+.prog p{font-size:13.5px;color:var(--mut)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.why div{border-top:1px solid var(--gold);padding-top:16px}
+.why h3{font-size:17px;margin-bottom:6px}
+.why p{font-size:15px;color:var(--mut)}
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo figure{border-radius:18px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:4/5;background:#16150f}
+.duo img{width:100%;height:100%;object-fit:cover;display:block}
+.duo figure:nth-child(2){margin-top:36px}
+.founder blockquote{font-family:Cinzel,serif;font-size:clamp(20px,2.3vw,26px);color:var(--cream);line-height:1.45;margin:14px 0 18px}
+.founder .who{color:var(--mut);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges span{border:1px solid var(--line2);border-radius:999px;padding:6px 13px;font-size:13px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.rev{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--ink2);text-align:left;align-self:start}
+.rev details summary{cursor:pointer;color:var(--gold);font-size:14px;margin-bottom:6px}
+.rev p{color:var(--txt);font-size:15px;margin:10px 0}
+.rev .n{font-size:14px;color:var(--txt)}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
+.tier{border:1px solid var(--line);border-radius:16px;padding:20px 16px;background:var(--ink2);display:flex;flex-direction:column;gap:4px}
+.tier.pop{border-color:var(--gold);background:linear-gradient(180deg,rgba(201,164,92,.12),var(--ink2))}
+.tier .tg{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);min-height:16px}
+.tier h3{font-size:18px}
+.tier .p{font-family:Cinzel,serif;font-size:26px;color:var(--gold)}
+.tier .p small{font:400 13px Jost,sans-serif;color:var(--mut)}
+.tier .d{font-size:13.5px;color:var(--mut)}
+.incl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:26px;font-size:14.5px;color:var(--txt)}
+.incl span:before{content:"✓ ";color:var(--gold)}
+.fine{font-size:13px;color:#8E8A82;max-width:760px;margin:18px auto 0}
+.faq{max-width:780px;margin:36px auto 0;text-align:left}
+.faq details{border-bottom:1px solid var(--line);padding:18px 4px}
+.faq summary{cursor:pointer;list-style:none;font-size:17.5px;color:var(--cream);display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--gold);font-size:22px;line-height:1;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:var(--mut);margin-top:10px;font-size:15.5px}
+.final{background:radial-gradient(700px 360px at 50% 100%,rgba(201,164,92,.16),transparent 70%)}
+.final .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+footer{border-top:1px solid var(--line);padding:40px 0 110px;font-size:13px;color:#8E8A82}
+footer p{margin-top:10px;max-width:900px}
+footer a{color:var(--txt)}
+footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}
+.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;transition:transform .3s,opacity .3s}
+.mcta .btn{width:100%;padding:16px}
+.mcta.hide{transform:translateY(130%);opacity:0;pointer-events:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:960px){
+ .hero .wrap,.founder{grid-template-columns:1fr;gap:30px}
+ .hero{padding:26px 0 50px}
+ .hero .pitch .lead,.hero .pitch .checks,.hero .pitch .chips{display:none}
+ .hero .pitch .proof{margin-top:12px}
+ .hero h1{margin:8px 0 4px;font-size:30px}
+ .steps,.why,.revs{grid-template-columns:1fr}
+ .progs{grid-template-columns:repeat(2,1fr)}
+ .tiers{grid-template-columns:repeat(2,1fr)}
+ .mcta{display:block}
+ section{padding:64px 0}
+ .quiz{padding:22px 18px;min-height:0}
+ .top .tel small{display:none}
+ .logo span{display:none}
+}
+@media (max-width:420px){.grid3{grid-template-columns:1fr 1fr}.grid3 label:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="preview-bar" data-preview>3D preview site. Not the live Luxury Medical Group website.</div>
+
+<header class="top"><div class="wrap">
+ <a class="logo" href="./" aria-label="Luxury Medical Group home"><img src="./assets/lmg-mark.png" alt=""><span>LUXURY MEDICAL GROUP</span></a>
+ <a class="tel" href="tel:+17206158162"><small>Questions? Call or text</small> (720) 615-8162</a>
+</div></header>
+
+<section class="hero" id="top">
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="pitch">
+   <div class="eyebrow">Free 2-minute quiz</div>
+   <h1>Find the program <span class="gold">built for your goals</span></h1>
+   <p class="lead">Answer a few quick questions. We'll match you with a doctor-overseen program and membership, show you the price upfront, and help you book a free consultation.</p>
+   <ul class="checks">
+    <li>Your personal match and monthly price in about 2 minutes</li>
+    <li>Reviewed by a licensed provider before anything is prescribed</li>
+    <li>Telehealth from home, with your care team on call 7 days a week</li>
+   </ul>
+   <div class="proof"><span class="stars">★★★★★</span><span>See what members say on <a href="https://g.page/r/CUpdCh8K7G3tEAE" target="_blank" rel="noopener">Google</a></span></div>
+   <div class="chips"><span>Doctor-overseen</span><span>No startup fees</span><span>Cancel anytime</span><span>20% off first responders &amp; veterans</span></div>
+  </div>
+
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="reveal"><div class="wrap center">
+ <div class="eyebrow">How it works</div>
+ <h2 class="t">From quiz to your plan in 3 steps</h2>
+ <div class="steps">
+  <div class="card"><div class="num gold">01</div><h3>Take the 2-minute quiz</h3><p>Tell us your goals and a little about your health. You'll see your matched program and price right away.</p></div>
+  <div class="card"><div class="num gold">02</div><h3>Free consultation</h3><p>Talk one-on-one with a Certified Peptide Specialist by phone or video. No pressure and no obligation.</p></div>
+  <div class="card"><div class="num gold">03</div><h3>Provider review &amp; your plan</h3><p>A licensed provider reviews your history and labs. If it's right for you, your plan ships to your door and your team checks in every week.</p></div>
+ </div>
+ <a class="btn" href="#quiz" style="margin-top:40px">Start my free quiz</a>
+</div></section>
+
+<section class="reveal"><div class="wrap center">
+ <div class="eyebrow">Programs</div>
+ <h2 class="t">What are you working toward?</h2>
+ <p class="sub">Tap one to start the quiz with that goal already selected.</p>
+ <div class="progs">
+  <button class="prog" data-goal="weight"><div class="ic">⚖️</div><h3>Weight management</h3><p>Medically guided, with weekly support</p></button>
+  <button class="prog" data-goal="recovery"><div class="ic">🦵</div><h3>Injury recovery</h3><p>Get back to training and daily life</p></button>
+  <button class="prog" data-goal="performance"><div class="ic">⚡</div><h3>Performance &amp; energy</h3><p>Strength, stamina and focus</p></button>
+  <button class="prog" data-goal="aging"><div class="ic">⏳</div><h3>Healthy aging</h3><p>Longevity-focused care</p></button>
+  <button class="prog" data-goal="hormone"><div class="ic">🧬</div><h3>Hormone support</h3><p>Feel more like yourself</p></button>
+ </div>
+</div></section>
+
+<section class="reveal"><div class="wrap center">
+ <div class="eyebrow">Why Luxury Medical Group</div>
+ <h2 class="t">Concierge care, not a one-click pharmacy</h2>
+ <div class="why" style="text-align:left">
+  <div><h3>A real care team</h3><p>A Certified Peptide Specialist guides you from day one, with weekly check-ins, not a chatbot.</p></div>
+  <div><h3>Physician oversight</h3><p>A licensed provider reviews every plan. Nothing is prescribed without a medical evaluation.</p></div>
+  <div><h3>Fast answers, 7 days a week</h3><p>Text your team and hear back in under an hour, 8 AM to 11 PM Mountain time.</p></div>
+  <div><h3>Clear, flat pricing</h3><p>One monthly membership. No startup fees, no insurance hassle, and you can cancel anytime.</p></div>
+  <div><h3>Delivered to your door</h3><p>Cold-shipped and tracked, anywhere we're licensed to care for you.</p></div>
+  <div><h3>Based in Denver</h3><p>Local roots in Colorado, with telehealth care across the U.S.</p></div>
+ </div>
+</div></section>
+
+<section class="reveal"><div class="wrap founder">
+ <div class="duo">
+  <figure><img src="./images/chandler-phillips.jpg" alt="Chandler Phillips, co-founder" loading="lazy"></figure>
+  <figure><img src="./images/nicole-reinhardt.jpg" alt="Nicole Reinhardt, co-founder" loading="lazy"></figure>
+ </div>
+ <div>
+  <div class="eyebrow">Who you'll work with</div>
+  <blockquote>&ldquo;We built the kind of care we wanted for our own families: personal, private, and run by people who actually pick up the phone.&rdquo;</blockquote>
+  <p class="who">Chandler Phillips &amp; Nicole Reinhardt, co-founders and Certified Peptide Specialists. Medical oversight by Dr. James O. Hill II, DO.</p>
+  <div class="badges"><span>Based in Denver, CO</span><span>Founded by a former SWAT officer</span><span>20% off for first responders &amp; veterans</span></div>
+ </div>
+</div></section>
+
+<section class="reveal"><div class="wrap center">
+ <div class="eyebrow">Members</div>
+ <h2 class="t">What our members say</h2>
+ <div class="revs">
+  <div class="rev"><div class="stars">★★★★★</div><p>&ldquo;Amazing service and high quality products! All the questions I had their team explained to me and set my mind at ease! Reach out to them for ALL your peptide needs!&rdquo;</p><div class="n">Damon F. · Google review</div></div>
+  <div class="rev"><div class="stars">★★★★★</div><p>&ldquo;I was skeptical about starting peptide treatment until the people at Luxury Medical Group educated me on how they work! I&rsquo;ve been with them for about 8 months now and I can&rsquo;t believe I ever went through life without them! I am almost down 50 pounds and I couldn&rsquo;t have done it without them&rdquo;</p><div class="n">Alexis V. · Google review</div></div>
+  <div class="rev"><div class="stars">★★★★★</div><p>&ldquo;I truly cannot say enough about Chandler, Nicole, and the level of care they provide. From the very beginning, the experience felt completely different from the typical wellness or peptide program. There is nothing cookie-cutter about their approach. It is highly personalized, thoughtful, and genuinely centered around understanding you as an individual.</p><details><summary>Read the full review</summary><p>What stands out most to me is how extraordinarily accessible Chandler and Nicole are. A scheduled 15-minute conversation can easily turn into an hour because they are never watching the clock or trying to rush you off the phone. They listen. They ask questions. They want to understand what is happening with your body, how you are responding, what may not be working, and what could potentially work better.</p><p>I never once felt as though I was intruding, asking too many questions, or taking up too much of their time. Quite the opposite. They make you feel as though they genuinely want to be on the journey with you. They are constantly thinking, researching, reassessing, and looking for better solutions rather than simply handing you a protocol and sending you on your way.</p><p>Their knowledge is exceptional, but equally impressive is their ability to take complex information — including blood work — and actually walk through it with you so that you understand what they are seeing and why it matters. There is a true collaborative element to the experience. You feel heard, educated, supported, and cared for.</p><p>Having experienced other wellness and peptide programs, I can confidently say the level of personal attention here is in a class of its own. Chandler and Nicole have created an experience that combines intelligence, accessibility, responsiveness, and an incredibly high standard of individualized care.</p><p>It is rare to find people who are this knowledgeable and this genuinely invested in helping you get the best possible outcome. I recommend them wholeheartedly and without hesitation. Five stars does not feel like enough.&rdquo;</p></details><div class="n">Jill K. · Google review</div></div>
+ </div>
+ <a class="ghost" href="https://g.page/r/CUpdCh8K7G3tEAE" target="_blank" rel="noopener" style="margin-top:28px">Read all our Google reviews</a>
+</div></section>
+
+<section class="reveal"><div class="wrap center">
+ <div class="eyebrow">Memberships</div>
+ <h2 class="t">Simple monthly pricing</h2>
+ <p class="sub">Your quiz shows which one fits you. Your free consultation confirms it.</p>
+ <div class="tiers">
+  <div class="tier"><div class="tg"></div><h3>Triple Stack</h3><div class="p">$499<small>/mo</small></div><div class="d">3 specialist-selected peptides</div></div>
+  <div class="tier"><div class="tg"></div><h3>Quad Stack</h3><div class="p">$699<small>/mo</small></div><div class="d">4 specialist-selected peptides</div></div>
+  <div class="tier"><div class="tg"></div><h3>Silver</h3><div class="p">$699<small>/mo</small></div><div class="d">GLP-1 program + 2 supporting peptides</div></div>
+  <div class="tier"><div class="tg"></div><h3>Gold</h3><div class="p">$799<small>/mo</small></div><div class="d">GLP-1 program + 3 supporting peptides</div></div>
+  <div class="tier pop"><div class="tg">Most chosen</div><h3>Platinum</h3><div class="p">$999<small>/mo</small></div><div class="d">GLP-1 program + 4 supporting peptides</div></div>
+ </div>
+ <div class="incl"><span>Free consultation</span><span>Provider evaluation</span><span>Weekly care team check-ins</span><span>Text your team 7 days a week</span><span>Cold-shipped to your door</span></div>
+ <p class="fine">GLP-1 programs (semaglutide or tirzepatide) only if your provider finds you eligible. Optional lab panel: $300 one-time, not included in memberships. All plans require medical evaluation and provider approval. Taxes and shipping may apply. No startup fees, cancel anytime before your next billing date.</p>
+</div></section>
+
+<section class="reveal"><div class="wrap center">
+ <div class="eyebrow">Questions</div>
+ <h2 class="t">Before you book</h2>
+ <div class="faq">
+  <details><summary>Is the consultation really free?</summary><p>Yes. Your first consultation with a Certified Peptide Specialist is free, by phone or video, and there is no obligation to join.</p></details>
+  <details><summary>Will I definitely get a GLP-1 medicine?</summary><p>Not necessarily. Your quiz result is a starting point. A licensed provider reviews your health history and labs, and only prescribes if a GLP-1 program is safe and appropriate for you.</p></details>
+  <details><summary>Do I need insurance?</summary><p>No. Memberships are a flat monthly price, cash-pay, with no insurance paperwork and no startup fees.</p></details>
+  <details><summary>Are labs included?</summary><p>Labs are a separate one-time $300 panel that can be added to any plan. Your team will tell you if your provider needs them.</p></details>
+  <details><summary>Can I cancel?</summary><p>Yes. Memberships renew monthly and you can cancel anytime before your next billing date, with no cancellation fees.</p></details>
+  <details><summary>Is my quiz private?</summary><p>Your quiz answers stay in your browser. They are not saved or sent anywhere, and you share your health details only with your care team during your consultation.</p></details>
+ </div>
+</div></section>
+
+<section class="final reveal"><div class="wrap center">
+ <div class="eyebrow">Ready when you are</div>
+ <h2 class="t">Find your program in <span class="gold">2 minutes</span></h2>
+ <p class="sub">Take the quiz, see your match and price, then book a free consultation with our team.</p>
+ <div class="row"><a class="btn" href="#quiz">Start my free quiz</a><a class="ghost" data-book href="./booking.html">Skip to booking</a></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div>© <span id="year"></span> Luxury Medical Group · Denver, Colorado · <a href="tel:+17206158162">(720) 615-8162</a></div>
+ <p>Individual results vary. Quiz results are not medical advice or a diagnosis. Treatment recommendations are based on medical evaluation and provider approval, and not every person is a candidate for every program.</p>
+ <div class="links"><a href="./">Home</a><a href="./privacy.html">Privacy Policy</a><a href="./hipaa.html">HIPAA Notice</a></div>
+</div></footer>
+
+<div class="mcta" id="mcta"><a class="btn" href="#quiz">Start my free quiz</a></div>
+
+<script>
+/* ---------- Booking link: same flow as /meta-wellness ----------
+   Goes to /booking.html with the same source + UTM tags, plus utm_content so meta2 traffic can be
+   told apart. No quiz answers go in the URL (the Pixel sees page URLs, and health details stay private).
+   fbclid is passed along so booking.html can attribute the click to the ad. */
+var BOOK=(function(){
+ var q=new URLSearchParams(location.search),p=new URLSearchParams();
+ p.set('source','meta-marketing');
+ p.set('utm_source',q.get('utm_source')||'meta');
+ p.set('utm_medium',q.get('utm_medium')||'paid_social');
+ p.set('utm_campaign',q.get('utm_campaign')||'wellness_consult');
+ p.set('utm_content',q.get('utm_content')||'meta2_quiz');
+ if(q.get('fbclid'))p.set('fbclid',q.get('fbclid'));
+ return './booking.html?'+p.toString();
+})();
+document.querySelectorAll('a[data-book]').forEach(function(a){a.href=BOOK;});
+
+/* ViewContent for this landing page (the shared script only auto-fires it on its own list of pages) */
+document.addEventListener('DOMContentLoaded',function(){if(window.LMGMeta)LMGMeta.track('ViewContent');});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ---------- Gold particle background ---------- */
+(function(){
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var c=document.getElementById('fx'),sec=c.parentNode,ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,parts=[],vis=true;
+ function size(){var r=sec.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+ function seed(){parts=[];var n=Math.round(Math.min(80,W*H/15000));for(var i=0;i<n;i++)parts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,vy:-(Math.random()*.25+.05),vx:(Math.random()-.5)*.12,a:Math.random()*6.28,s:Math.random()*.02+.005});}
+ function draw(){ctx.clearRect(0,0,W,H);for(var i=0;i<parts.length;i++){var p=parts[i];p.x+=p.vx;p.y+=p.vy;p.a+=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}
+  var al=.2+.5*(.5+.5*Math.sin(p.a)),g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,'rgba(243,223,166,'+al+')');g.addColorStop(1,'rgba(201,164,92,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r*4,0,6.29);ctx.fill();}
+  if(vis&&!reduce)requestAnimationFrame(draw);}
+ size();seed();draw();
+ var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){size();seed();if(reduce)draw();},150);});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){var was=vis;vis=e[0].isIntersecting;if(vis&&!was&&!reduce)requestAnimationFrame(draw);}).observe(sec);
+})();
+
+/* ---------- Reveal on scroll + mobile sticky CTA ---------- */
+(function(){
+ var els=document.querySelectorAll('.reveal');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+ els.forEach(function(e){io.observe(e);});
+ var m=document.getElementById('mcta'),quiz=document.getElementById('quiz'),inQuiz=true;
+ new IntersectionObserver(function(e){inQuiz=e[0].isIntersecting;m.classList.toggle('hide',inQuiz);}).observe(quiz);
+})();
+
+/* ---------- Quiz ---------- */
+(function(){
+var root=document.getElementById('quiz');
+var GOALS=[['weight','Lose weight','⚖️'],['recovery','Recover from an injury','🦵'],['performance','Performance, energy and strength','⚡'],['aging','Healthy aging and longevity','⏳'],['hormone','Hormone support','🧬']];
+var CHEER={weight:'Great choice. Most members feel the difference within the first weeks.',recovery:'Good call. Our team works with a lot of active people getting back in the game.',performance:'Love it. We help a lot of first responders and athletes here.',aging:'Smart. Longevity care is about feeling great for decades.',hormone:'You are in good hands. This is one of our most requested programs.'};
+var PLANS={'Triple Stack':{p:499,i:['3 specialist-selected peptides','No GLP-1 medicine included']},'Quad Stack':{p:699,i:['4 specialist-selected peptides','No GLP-1 medicine included']},'Silver':{p:699,i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','2 specialist-selected supporting peptides']},'Gold':{p:799,i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','3 specialist-selected supporting peptides','Priority concierge support']},'Platinum':{p:999,i:['1 GLP-1 program (semaglutide or tirzepatide), if eligible','4 specialist-selected supporting peptides','Priority concierge support']}};
+var PROG={weight:'Medical weight management',recovery:'Injury recovery',performance:'Performance optimization',aging:'Longevity and healthy aging',hormone:'Hormone support'};
+var ALL=['Free consultation and provider evaluation','Weekly care team check-ins','Text your team 7 days a week','Cold-shipped to your door'];
+var A,step;
+function reset(){A={goal:null,extras:[],ft:'',inch:'',lbs:'',cond:null,safety:[],who:null,where:null};step=0;}
+reset();
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function wantsW(){return A.goal==='weight'||A.extras.indexOf('weight')>-1;}
+function steps(){var s=['goal','extras'];if(wantsW())s.push('body');s.push('safety','who','where');return s;}
+function bmi(){var h=(parseFloat(A.ft)||0)*12+(parseFloat(A.inch)||0),w=parseFloat(A.lbs);return h>0&&w>0?703*w/(h*h):null;}
+function head(n,t,q,hint){return '<div class="qmeta"><span>Question '+n+' of '+t+'</span><span>About 2 minutes</span></div><div class="bar"><i style="width:'+Math.round((n-1)/t*100)+'%"></i></div><h2>'+q+'</h2>'+(hint?'<p class="hint">'+hint+'</p>':'');}
+function opts(list,sel,multi){return '<div class="opts">'+list.map(function(o){var on=multi?sel.indexOf(o[0])>-1:sel===o[0];
+ return '<button type="button" class="opt" data-v="'+o[0]+'" aria-pressed="'+on+'">'+(multi?'<span class="bx">'+(on?'✓':'')+'</span>':(o[2]?'<span class="ic">'+o[2]+'</span>':''))+'<span>'+esc(o[1])+'</span></button>';}).join('')+'</div>';}
+function nav(ok,last,label){return '<div class="qnav">'+(step>0?'<button type="button" class="back" data-back>← Back</button>':'<span class="lock">🔒 Private. Nothing is saved or shared.</span>')+'<button type="button" class="btn" data-next'+(ok?'':' disabled')+'>'+(label||(last?'See my match':'Continue'))+'</button></div>';}
+function render(){
+ var S=steps(),k=S[step],n=step+1,t=S.length,last=step===t-1,h='';
+ if(k==='goal')h=head(n,t,'What is your main goal?','Pick the one that matters most right now.')+opts(GOALS,A.goal,false)+'<div class="cheer">'+(A.goal?CHEER[A.goal]:'')+'</div>'+nav(!!A.goal,last);
+ else if(k==='extras')h=head(n,t,'Anything else you would like help with?','Choose any that apply, or skip.')+opts(GOALS.filter(function(g){return g[0]!==A.goal;}),A.extras,true)+nav(true,last,A.extras.length?null:'Skip');
+ else if(k==='body'){var b=bmi();h=head(n,t,'Your height and weight','Used to estimate your BMI, one factor providers consider for GLP-1 programs.')+
+  '<div class="grid3"><label class="f">Feet<input class="inp" data-f="ft" type="number" inputmode="numeric" min="3" max="8" value="'+esc(A.ft)+'"></label><label class="f">Inches<input class="inp" data-f="inch" type="number" inputmode="numeric" min="0" max="11" value="'+esc(A.inch)+'"></label><label class="f">Weight (lbs)<input class="inp" data-f="lbs" type="number" inputmode="numeric" min="60" max="700" value="'+esc(A.lbs)+'"></label></div>'+
+  '<div class="bmi" data-bmi>'+(b?'Estimated BMI: <b>'+b.toFixed(1)+'</b>':'')+'</div>'+
+  '<p style="color:var(--cream);font-size:15.5px">Do you have high blood pressure, prediabetes or type 2 diabetes, high cholesterol or sleep apnea?</p>'+opts([['yes','Yes'],['no','No'],['unsure','Not sure']],A.cond,false)+nav(!!b&&!!A.cond,last);}
+ else if(k==='safety')h=head(n,t,'Do any of these apply to you?','Choose any that apply. This helps your provider prepare, and it does not rule you out.')+opts([['preg','Pregnant, breastfeeding or planning a pregnancy'],['mtc','Personal or family history of medullary thyroid cancer or MEN2'],['panc','History of pancreatitis'],['t1d','Type 1 diabetes'],['none','None of these']],A.safety,true)+nav(A.safety.length>0,last);
+ else if(k==='who')h=head(n,t,'Do you serve or have you served?','Eligible first responders and veterans get 20% off memberships.')+opts([['fr','Police, fire, EMS, dispatch or corrections','🛡️'],['vet','Military veteran','🎖️'],['no','Neither','🙂']],A.who,false)+nav(!!A.who,last);
+ else if(k==='where')h=head(n,t,'Where do you live?')+opts([['co','Colorado','🏔️'],['us','Another U.S. state','🇺🇸'],['intl','Outside the United States','🌍']],A.where,false)+nav(!!A.where,last);
+ root.innerHTML='<div class="fade" style="display:flex;flex-direction:column;gap:16px;flex:1">'+h+'</div>';wire(k);}
+function wire(k){
+ root.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-v');
+  if(k==='goal'){A.goal=v;A.extras=A.extras.filter(function(x){return x!==v;});}
+  else if(k==='extras'){var i=A.extras.indexOf(v);i>-1?A.extras.splice(i,1):A.extras.push(v);}
+  else if(k==='body')A.cond=v;
+  else if(k==='safety'){if(v==='none')A.safety=A.safety.indexOf('none')>-1?[]:['none'];else{A.safety=A.safety.filter(function(x){return x!=='none';});var j=A.safety.indexOf(v);j>-1?A.safety.splice(j,1):A.safety.push(v);}}
+  else if(k==='who')A.who=v;else if(k==='where')A.where=v;
+  render();
+  /* single-choice questions move on by themselves */
+  clearTimeout(adv);if(k==='goal'||k==='who'||k==='where')adv=setTimeout(go,k==='goal'?650:300);});});
+ root.querySelectorAll('[data-f]').forEach(function(i){i.addEventListener('input',function(){A[i.getAttribute('data-f')]=i.value;var b=bmi();root.querySelector('[data-bmi]').innerHTML=b?'Estimated BMI: <b>'+b.toFixed(1)+'</b>':'';root.querySelector('[data-next]').disabled=!(b&&A.cond);});});
+ var bk=root.querySelector('[data-back]');if(bk)bk.addEventListener('click',function(){clearTimeout(adv);step--;render();});
+ var nx=root.querySelector('[data-next]');if(nx)nx.addEventListener('click',go);}
+var adv;
+function go(){clearTimeout(adv);var nx=root.querySelector('[data-next]');if(!nx||nx.disabled)return;
+ var S=steps();
+ if(step===S.length-1){analyze();return;}
+ step++;render();if(root.getBoundingClientRect().top<0)root.scrollIntoView({behavior:'smooth',block:'start'});}
+function analyze(){
+ var items=['Reviewing your goals','Checking program fit','Matching your membership'];
+ root.innerHTML='<div class="analyzing fade"><div class="ring"></div><h2>Finding your match…</h2><ul class="alist">'+items.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+ var lis=root.querySelectorAll('.alist li'),i=0;
+ var iv=setInterval(function(){if(i<lis.length){lis[i].classList.add('done');i++;}else{clearInterval(iv);result();}},550);
+ root.scrollIntoView({behavior:'smooth',block:'start'});}
+function result(){
+ var b=bmi(),w=wantsW(),glp=w&&b&&(b>=30||(b>=27&&A.cond!=='no'));
+ var others=[A.goal].concat(A.extras).filter(function(x){return x!=='weight';});
+ var prog,plan;
+ if(w&&glp){prog=PROG.weight;plan=others.length>=2?'Platinum':others.length===1?'Gold':'Silver';}
+ else{prog=PROG[A.goal==='weight'?(others[0]||'weight'):A.goal];plan=others.length>=2?'Quad Stack':'Triple Stack';}
+ var price=PLANS[plan].p,disc=A.who==='fr'||A.who==='vet';
+ var notes=[];
+ if(w&&!glp)notes.push('Based on your BMI, a GLP-1 program may not be the first step. Your provider can review other options for your goals during your consultation.');
+ if(w&&glp)notes.push('Your BMI ('+b.toFixed(1)+') is in a range where providers commonly consider GLP-1 programs. Final eligibility is confirmed after your evaluation.');
+ if(A.safety.length&&A.safety.indexOf('none')<0)notes.push('You noted a health history item your provider will review. Some medicines may not be right for you, and your plan will be tailored to keep you safe.');
+ if(A.where==='intl')notes.push('For clients outside the U.S., our team confirms what we can offer in your country before you begin.');
+ if(A.where==='co')notes.push('We are based in Denver and care for patients across Colorado by telehealth.');
+ if(disc)notes.push('Your 20% '+(A.who==='fr'?'first responder':'veteran')+' discount is applied. We verify eligibility at your consultation.');
+ var pr=disc?'<s>$'+price+'</s>$'+Math.round(price*.8):'$'+price;
+ root.innerHTML='<div class="fade" style="display:flex;flex-direction:column;gap:16px">'+
+  '<div class="bar"><i style="width:100%"></i></div>'+
+  '<div class="eyebrow">Your match</div><h2 style="margin-top:-8px">'+prog+'</h2>'+
+  '<div class="match"><span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)">Suggested membership</span><span class="plan">'+plan+'</span><span class="price">'+pr+'<small> /month</small></span>'+
+  '<ul>'+PLANS[plan].i.concat(ALL).map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
+  '<span style="font-size:13px;color:var(--mut);margin-top:6px">Optional lab panel: $300 one-time. No startup fees, cancel anytime.</span></div>'+
+  (notes.length?'<div class="notes">'+notes.map(function(x){return '<p>'+x+'</p>';}).join('')+'</div>':'')+
+  '<div class="next"><div><b>1</b><span>Book your free consultation below (takes about a minute).</span></div><div><b>2</b><span>Talk with a Certified Peptide Specialist by phone or video.</span></div><div><b>3</b><span>A licensed provider reviews and confirms your plan.</span></div></div>'+
+  '<a class="btn" data-book href="'+BOOK+'">Book my free consultation</a>'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><button type="button" class="back" data-restart>↺ Start over</button><a class="back" style="text-decoration:none" href="tel:+17206158162">Or call / text (720) 615-8162</a></div>'+
+  '<p style="font-size:12px;color:#8E8A82">This is not medical advice. All plans require medical evaluation and provider approval.</p></div>';
+ root.querySelector('[data-restart]').addEventListener('click',function(){reset();render();});}
+/* program cards start the quiz with that goal selected */
+document.querySelectorAll('.prog[data-goal]').forEach(function(p){p.addEventListener('click',function(){reset();A.goal=p.getAttribute('data-goal');step=1;render();root.scrollIntoView({behavior:'smooth',block:'start'});});});
+render();
+})();
+</script>
+</body>
+</html>

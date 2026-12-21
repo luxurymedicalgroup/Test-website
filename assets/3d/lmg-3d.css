@@ -1,0 +1,65 @@
+/* Luxury Medical Group 3D layer (preview) */
+.preview-bar{position:relative;z-index:60}
+
+/* Stage: WebGL canvas when 3D runs, a pre-rendered still otherwise */
+.lmg3d-stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.lmg3d-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity 1.6s ease}
+.lmg3d-stage.live canvas{opacity:1}
+@media (max-width:900px){.lmg3d-stage.live canvas{opacity:.62}}
+.lmg3d-static .lmg3d-stage::before{content:"";position:absolute;right:-6vw;top:4vh;width:min(70vw,980px);aspect-ratio:1;background:var(--still) center/contain no-repeat;opacity:.55;
+ -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+@media (max-width:900px){.lmg3d-static .lmg3d-stage::before{right:-30vw;top:10vh;width:110vw;opacity:.32}}
+.lmg3d-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 40%,transparent 40%,rgba(5,5,6,.55) 100%)}
+
+.lmg3d-wrap{position:relative;z-index:1;background:transparent!important}
+body>footer,body>main{position:relative;z-index:1}
+
+/* Solid bands become frosted glass panels floating over the world */
+.lmg3d-wrap section[style*="background: #0E0E0D"],.lmg3d-wrap section[style*="background: #121211"],.lmg3d-wrap div[style*="background: #121211"]{background:rgba(16,15,14,.74)!important;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
+.lmg3d-wrap footer,.lmg3d-wrap footer[style]{background:rgba(8,8,9,.86)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lmg3d-wrap [style*="background: #0B0B0C"]:not(.lmg3d-wrap):not(input):not(select):not(textarea){background-color:rgba(11,11,12,.72)!important}
+@media (max-width:900px){.lmg3d-wrap section[style*="background: #0E0E0D"],.lmg3d-wrap section[style*="background: #121211"],.lmg3d-wrap div[style*="background: #121211"]{background:rgba(16,15,14,.88)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* the 2D particle canvas from the live site is replaced by the 3D world */
+.lmg3d [data-fx]>canvas.fx{display:none}
+.lmg3d [data-fx]{overflow:visible}
+.lmg3d [data-fx] .fx-veins{opacity:.35}
+
+/* Hero video becomes a floating holo panel */
+.lmg3d-wrap video[src*="lmg-hero"]{box-shadow:0 0 0 1px rgba(243,223,166,.5),0 0 60px rgba(201,164,92,.18),0 50px 120px rgba(0,0,0,.75)!important}
+
+/* Sections fold in from depth */
+.lmg3d .reveal{transform:perspective(1400px) translate3d(0,46px,-60px) rotateX(9deg);transform-origin:50% 0;transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.3s cubic-bezier(.16,.84,.24,1)}
+.lmg3d .reveal.in{transform:none}
+
+/* 3D tilt + glare */
+.lmg3d-tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease!important;transform-style:preserve-3d;will-change:transform}
+.lmg3d-tilt:hover{transition:transform .12s linear,box-shadow .4s ease!important}
+a.lmg3d-tilt,div.lmg3d-tilt,article.lmg3d-tilt{background-image:radial-gradient(380px circle at var(--gx,50%) var(--gy,0%),rgba(243,223,166,.10),transparent 55%)}
+
+/* HUD: viewport brackets + depth rail */
+.lmg3d-hud{position:fixed;inset:0;z-index:40;pointer-events:none;font:500 10px/1 Jost,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,223,166,.7)}
+.lmg3d-hud .c{position:absolute;width:22px;height:22px;border:1px solid rgba(201,164,92,.55)}
+.lmg3d-hud .tl{left:14px;top:96px;border-right:0;border-bottom:0}.lmg3d-hud .tr{right:14px;top:96px;border-left:0;border-bottom:0}
+.lmg3d-hud .bl{left:14px;bottom:14px;border-right:0;border-top:0}.lmg3d-hud .br{right:14px;bottom:14px;border-left:0;border-top:0}
+.lmg3d-hud .rail{position:absolute;right:28px;top:30vh;height:40vh;width:1px;background:rgba(201,164,92,.18)}
+.lmg3d-hud .rail .fill{position:absolute;left:0;top:0;width:1px;background:linear-gradient(#F3DFA6,#C9A45C);box-shadow:0 0 8px rgba(243,223,166,.7)}
+.lmg3d-hud .rail i{position:absolute;left:-3px;width:7px;height:1px;background:rgba(201,164,92,.6)}
+.lmg3d-hud .rail .dot{position:absolute;left:-4px;width:9px;height:9px;margin-top:-4px;border:1px solid #F3DFA6;transform:rotate(45deg);box-shadow:0 0 10px rgba(243,223,166,.8)}
+.lmg3d-hud .read{position:absolute;right:46px;top:calc(70vh + 14px);display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.lmg3d-hud .n{font:500 22px/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:#F3DFA6}
+.lmg3d-hud .lbl{max-width:220px;text-align:right;color:rgba(217,213,204,.7);line-height:1.5;letter-spacing:.18em;opacity:0;transform:translateY(6px)}
+.lmg3d-hud .lbl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+@media (max-width:1600px){.lmg3d-hud .read{display:none}}
+@media (max-width:900px){.lmg3d-hud{display:none}}
+
+/* Reticle cursor companion (pointer devices only, native cursor stays) */
+.lmg3d-reticle{position:fixed;left:-18px;top:-18px;width:36px;height:36px;z-index:400;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.lmg3d-reticle.on{opacity:1}
+.lmg3d-reticle::before,.lmg3d-reticle::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(243,223,166,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s ease}
+.lmg3d-reticle::after{inset:15px;background:#F3DFA6;border:0;box-shadow:0 0 10px #F3DFA6}
+.lmg3d-reticle.lock::before{transform:scale(1.6) rotate(45deg);border-radius:6px;border-color:#F3DFA6}
+.lmg3d-reticle.ping::before{animation:lmgping .6s ease-out}
+@keyframes lmgping{0%{transform:scale(1)}40%{transform:scale(.6)}100%{transform:scale(1)}}
+
+@media (prefers-reduced-motion:reduce){.lmg3d-stage canvas{transition:none}.lmg3d .reveal{transform:none}.lmg3d-tilt{transform:none!important}}
+@media print{.lmg3d-stage,.lmg3d-hud,.lmg3d-reticle{display:none}}

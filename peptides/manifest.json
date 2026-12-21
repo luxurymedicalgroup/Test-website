@@ -1,0 +1,338 @@
+[
+ {
+  "slug": "semaglutide",
+  "file": "Pep_semaglutide.dc.html",
+  "name": "Semaglutide",
+  "desc": "Semaglutide is a GLP-1 receptor agonist, a peptide that mimics a natural gut hormone involved in appetite and blood sugar control.",
+  "cat": "Fat loss and metabolic"
+ },
+ {
+  "slug": "tirzepatide",
+  "file": "Pep_tirzepatide.dc.html",
+  "name": "Tirzepatide",
+  "desc": "Tirzepatide is a dual GIP and GLP-1 receptor agonist, a peptide that acts on two hormones involved in appetite and metabolism.",
+  "cat": "Fat loss and metabolic"
+ },
+ {
+  "slug": "retatrutide",
+  "file": "Pep_retatrutide.dc.html",
+  "name": "Retatrutide",
+  "desc": "Retatrutide is an investigational triple agonist that acts on GIP, GLP-1 and glucagon receptors.",
+  "cat": "Fat loss and metabolic"
+ },
+ {
+  "slug": "cagrilintide",
+  "file": "Pep_cagrilintide.dc.html",
+  "name": "Cagrilintide",
+  "desc": "Cagrilintide is a long-acting amylin analogue, a peptide that mimics amylin, a hormone released with insulin that signals fullness.",
+  "cat": "Fat loss and metabolic"
+ },
+ {
+  "slug": "mazdutide",
+  "file": "Pep_mazdutide.dc.html",
+  "name": "Mazdutide",
+  "desc": "Mazdutide is a dual GLP-1 and glucagon receptor agonist developed by Eli Lilly and Innovent Biologics.",
+  "cat": "Fat loss and metabolic"
+ },
+ {
+  "slug": "survodutide",
+  "file": "Pep_survodutide.dc.html",
+  "name": "Survodutide",
+  "desc": "Survodutide is an investigational dual glucagon and GLP-1 receptor agonist from Boehringer Ingelheim.",
+  "cat": "Fat loss and metabolic"
+ },
+ {
+  "slug": "5-amino-1mq",
+  "file": "Pep_5_amino_1mq.dc.html",
+  "name": "5-Amino-1MQ",
+  "desc": "5-Amino-1MQ is a small molecule, not a peptide, that blocks an enzyme called NNMT involved in fat-cell metabolism.",
+  "cat": "Fat loss and metabolic"
+ },
+ {
+  "slug": "aod-9604",
+  "file": "Pep_aod_9604.dc.html",
+  "name": "AOD-9604",
+  "desc": "AOD-9604 is a modified fragment of human growth hormone that was developed as an anti-obesity drug.",
+  "cat": "Fat loss and metabolic"
+ },
+ {
+  "slug": "ipamorelin",
+  "file": "Pep_ipamorelin.dc.html",
+  "name": "Ipamorelin",
+  "desc": "Ipamorelin is a growth hormone secretagogue, a peptide that signals the pituitary gland to release growth hormone.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "cjc-1295",
+  "file": "Pep_cjc_1295.dc.html",
+  "name": "CJC-1295",
+  "desc": "CJC-1295 is a modified form of growth hormone-releasing hormone (GHRH), the signal that tells the pituitary to make growth hormone.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "cjc-1295-dac",
+  "file": "Pep_cjc_1295_dac.dc.html",
+  "name": "CJC-1295 DAC",
+  "desc": "CJC-1295 DAC is CJC-1295 attached to a drug affinity complex that binds to blood proteins so it lasts much longer in the body.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "cjc-1295-ipamorelin",
+  "file": "Pep_cjc_1295_ipamorelin.dc.html",
+  "name": "CJC-1295 + Ipamorelin",
+  "desc": "This blend pairs CJC-1295, a GHRH analog, with ipamorelin, a growth hormone secretagogue.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "ghrp-2",
+  "file": "Pep_ghrp_2.dc.html",
+  "name": "GHRP-2",
+  "desc": "GHRP-2 is a synthetic growth hormone-releasing peptide.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "ghrp-6",
+  "file": "Pep_ghrp_6.dc.html",
+  "name": "GHRP-6",
+  "desc": "GHRP-6 is one of the earliest synthetic growth hormone-releasing peptides.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "tesamorelin",
+  "file": "Pep_tesamorelin.dc.html",
+  "name": "Tesamorelin",
+  "desc": "Tesamorelin is a stabilized analog of growth hormone-releasing hormone.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "sermorelin",
+  "file": "Pep_sermorelin.dc.html",
+  "name": "Sermorelin",
+  "desc": "Sermorelin is a short version of growth hormone-releasing hormone made of its first 29 amino acids.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "igf-1-lr3",
+  "file": "Pep_igf_1_lr3.dc.html",
+  "name": "IGF-1 LR3",
+  "desc": "IGF-1 LR3 is a modified, longer-acting form of insulin-like growth factor 1, the hormone growth hormone works through.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "igf-1-des",
+  "file": "Pep_igf_1_des.dc.html",
+  "name": "IGF-1 DES",
+  "desc": "IGF-1 DES is a shortened form of IGF-1 missing its first three amino acids.",
+  "cat": "Growth hormone related"
+ },
+ {
+  "slug": "bpc-157",
+  "file": "Pep_bpc_157.dc.html",
+  "name": "BPC-157",
+  "desc": "BPC-157 is a 15-amino-acid peptide derived from a protein found in human gastric juice.",
+  "cat": "Healing, regeneration and anti-inflammatory"
+ },
+ {
+  "slug": "tb-500",
+  "file": "Pep_tb_500.dc.html",
+  "name": "TB-500",
+  "desc": "TB-500 is a synthetic peptide based on thymosin beta-4, a natural repair protein found in almost every cell.",
+  "cat": "Healing, regeneration and anti-inflammatory"
+ },
+ {
+  "slug": "bpc-157-tb-500",
+  "file": "Pep_bpc_157_tb_500.dc.html",
+  "name": "BPC-157 + TB-500",
+  "desc": "This blend combines BPC-157 and TB-500, two of the most studied recovery peptides.",
+  "cat": "Healing, regeneration and anti-inflammatory"
+ },
+ {
+  "slug": "kpv",
+  "file": "Pep_kpv.dc.html",
+  "name": "KPV",
+  "desc": "KPV is a three-amino-acid fragment of alpha-melanocyte-stimulating hormone (alpha-MSH).",
+  "cat": "Healing, regeneration and anti-inflammatory"
+ },
+ {
+  "slug": "ss-31",
+  "file": "Pep_ss_31.dc.html",
+  "name": "SS-31",
+  "desc": "SS-31, known as elamipretide, is a peptide that targets the inner membrane of mitochondria, the cell's energy producers.",
+  "cat": "Healing, regeneration and anti-inflammatory"
+ },
+ {
+  "slug": "ll-37",
+  "file": "Pep_ll_37.dc.html",
+  "name": "LL-37",
+  "desc": "LL-37 is the only human cathelicidin, an antimicrobial peptide made by the immune system.",
+  "cat": "Healing, regeneration and anti-inflammatory"
+ },
+ {
+  "slug": "ara-290",
+  "file": "Pep_ara_290.dc.html",
+  "name": "ARA-290",
+  "desc": "ARA-290 is a peptide derived from erythropoietin (EPO) that does not stimulate red blood cell production.",
+  "cat": "Healing, regeneration and anti-inflammatory"
+ },
+ {
+  "slug": "follistatin",
+  "file": "Pep_follistatin.dc.html",
+  "name": "Follistatin",
+  "desc": "Follistatin is a natural protein that binds and blocks myostatin, a signal that limits muscle growth.",
+  "cat": "Anti-aging and tissue repair"
+ },
+ {
+  "slug": "ghk-cu",
+  "file": "Pep_ghk_cu.dc.html",
+  "name": "GHK-Cu",
+  "desc": "GHK-Cu is a naturally occurring copper-binding peptide found in human plasma, saliva and urine that declines with age.",
+  "cat": "Anti-aging and tissue repair"
+ },
+ {
+  "slug": "epitalon",
+  "file": "Pep_epitalon.dc.html",
+  "name": "Epitalon",
+  "desc": "Epitalon is a synthetic four-amino-acid peptide modeled on a pineal gland extract.",
+  "cat": "Anti-aging and tissue repair"
+ },
+ {
+  "slug": "pinealon",
+  "file": "Pep_pinealon.dc.html",
+  "name": "Pinealon",
+  "desc": "Pinealon is a three-amino-acid peptide studied as a short regulatory peptide for brain tissue.",
+  "cat": "Anti-aging and tissue repair"
+ },
+ {
+  "slug": "melanotan-1",
+  "file": "Pep_melanotan_1.dc.html",
+  "name": "Melanotan 1",
+  "desc": "Melanotan 1 is a synthetic analog of alpha-MSH, the hormone that stimulates skin pigmentation.",
+  "cat": "Anti-aging and tissue repair"
+ },
+ {
+  "slug": "melanotan-2",
+  "file": "Pep_melanotan_2.dc.html",
+  "name": "Melanotan 2",
+  "desc": "Melanotan 2 is a synthetic melanocortin peptide that affects skin pigmentation, appetite and sexual function.",
+  "cat": "Anti-aging and tissue repair"
+ },
+ {
+  "slug": "selank",
+  "file": "Pep_selank.dc.html",
+  "name": "Selank",
+  "desc": "Selank is a synthetic peptide based on tuftsin, a natural immune peptide, developed in Russia.",
+  "cat": "Brain, mood and cognitive"
+ },
+ {
+  "slug": "semax",
+  "file": "Pep_semax.dc.html",
+  "name": "Semax",
+  "desc": "Semax is a synthetic peptide derived from a fragment of adrenocorticotropic hormone (ACTH), developed in Russia.",
+  "cat": "Brain, mood and cognitive"
+ },
+ {
+  "slug": "klow",
+  "file": "Pep_klow.dc.html",
+  "name": "KLOW",
+  "desc": "KLOW is a multi-peptide blend that combines BPC-157, TB-500, KPV and GHK-Cu.",
+  "cat": "Brain, mood and cognitive"
+ },
+ {
+  "slug": "thymalin",
+  "file": "Pep_thymalin.dc.html",
+  "name": "Thymalin",
+  "desc": "Thymalin is a peptide complex originally extracted from the thymus, the gland that trains immune T-cells.",
+  "cat": "Immunity and longevity"
+ },
+ {
+  "slug": "thymosin-alpha-1",
+  "file": "Pep_thymosin_alpha_1.dc.html",
+  "name": "Thymosin Alpha-1",
+  "desc": "Thymosin alpha-1 is a 28-amino-acid peptide originally isolated from the thymus.",
+  "cat": "Immunity and longevity"
+ },
+ {
+  "slug": "thymosin-alpha-1-thymulin",
+  "file": "Pep_thymosin_alpha_1_thymulin.dc.html",
+  "name": "Thymosin Alpha-1 + Thymulin",
+  "desc": "This blend combines thymosin alpha-1 with thymulin, a zinc-dependent thymic hormone.",
+  "cat": "Immunity and longevity"
+ },
+ {
+  "slug": "oxytocin",
+  "file": "Pep_oxytocin.dc.html",
+  "name": "Oxytocin",
+  "desc": "Oxytocin is a natural hormone made in the brain that plays roles in childbirth, breastfeeding and social bonding.",
+  "cat": "Sexual health and hormone related"
+ },
+ {
+  "slug": "pt-141",
+  "file": "Pep_pt_141.dc.html",
+  "name": "PT-141",
+  "desc": "PT-141, known as bremelanotide, is a melanocortin receptor agonist that acts in the brain.",
+  "cat": "Sexual health and hormone related"
+ },
+ {
+  "slug": "kisspeptin",
+  "file": "Pep_kisspeptin.dc.html",
+  "name": "Kisspeptin",
+  "desc": "Kisspeptin is a natural peptide that sits at the top of the reproductive hormone chain.",
+  "cat": "Sexual health and hormone related"
+ },
+ {
+  "slug": "nad",
+  "file": "Pep_nad.dc.html",
+  "name": "NAD+",
+  "desc": "NAD+ is a coenzyme, not a peptide, that every cell uses to turn food into energy and to repair DNA.",
+  "cat": "Energy, metabolism and mitochondria"
+ },
+ {
+  "slug": "mots-c",
+  "file": "Pep_mots_c.dc.html",
+  "name": "MOTS-c",
+  "desc": "MOTS-c is a peptide encoded in mitochondrial DNA that acts as a metabolic signal.",
+  "cat": "Energy, metabolism and mitochondria"
+ },
+ {
+  "slug": "mgf",
+  "file": "Pep_mgf.dc.html",
+  "name": "MGF",
+  "desc": "MGF is a splice variant of IGF-1 that muscle produces after mechanical stress or injury.",
+  "cat": "Energy, metabolism and mitochondria"
+ },
+ {
+  "slug": "slu-pp-332",
+  "file": "Pep_slu_pp_332.dc.html",
+  "name": "SLU-PP-332",
+  "desc": "SLU-PP-332 is a small molecule, not a peptide, that activates estrogen-related receptors (ERRs) involved in muscle energy metabolism.",
+  "cat": "Energy, metabolism and mitochondria"
+ },
+ {
+  "slug": "dsip",
+  "file": "Pep_dsip.dc.html",
+  "name": "DSIP",
+  "desc": "DSIP is a nine-amino-acid peptide first isolated in the 1970s and named for its link to deep sleep.",
+  "cat": "Sleep"
+ },
+ {
+  "slug": "gonadorelin",
+  "file": "Pep_gonadorelin.dc.html",
+  "name": "Gonadorelin",
+  "desc": "Gonadorelin is a synthetic version of gonadotropin-releasing hormone (GnRH), the brain signal that controls reproductive hormones.",
+  "cat": "Reproductive, fertility and endocrine"
+ },
+ {
+  "slug": "vip",
+  "file": "Pep_vip.dc.html",
+  "name": "VIP",
+  "desc": "VIP is a natural neuropeptide found in the gut, lungs and brain.",
+  "cat": "Reproductive, fertility and endocrine"
+ },
+ {
+  "slug": "glow",
+  "file": "Pep_glow.dc.html",
+  "name": "GLOW",
+  "desc": "GLOW is a multi-peptide blend aimed at skin and tissue repair. [Confirm the components in your formulation]",
+  "cat": "Anti-aging and tissue repair"
+ }
+]

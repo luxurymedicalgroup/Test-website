@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Learning center</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<div class="preview-bar" data-preview>3D preview site. Not the live Luxury Medical Group website.</div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#C9A45C}a:hover{color:#E2C68A}
+</style>
+</helmet>
+<div style="background: #0B0B0C; color: #F5F3EE; font-family: Jost, system-ui, sans-serif; line-height: 1.6">
+<dc-import name="Header" hint-size="100%,88px"></dc-import>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 40px; display: flex; flex-direction: column; gap: 18px">
+<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Learning center</span>
+<h1 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 49px; line-height: 1.12; max-width: 860px; text-transform: uppercase; letter-spacing: 0.04em">Clear, research-backed answers on metabolic health and <span style="background: linear-gradient(100deg, #8B6B2F, #F3DFA6 28%, #C9A45C 50%, #F3DFA6 72%, #8B6B2F); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent">healthy aging</span></h1>
+<div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.name}}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 88px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px">
+<sc-for list="{{shown}}" as="a" hint-placeholder-count="6">
+<a href="{{a.href}}" style="text-decoration: none; color: #F5F3EE; display: flex; flex-direction: column; gap: 12px; border: 1px solid #2A2722; padding: 28px; background: #121211">
+<span style="color: #C9A45C; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">{{a.topic}}</span>
+<h2 data-polished style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2">{{a.title}}</h2>
+<span style="color: #A8A49C; font-size: 14px">LMG editorial team · {{a.read}} min read</span>
+</a>
+</sc-for>
+</section>
+
+<section style="background: #121211; border-top: 1px solid #2A2722; border-bottom: 1px solid #2A2722">
+<div style="max-width: 900px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<h2 data-polished style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 500; font-size: 31px">The LMG Letter</h2>
+<p style="margin: 0; color: #A8A49C">One thoughtful email a month on metabolic health and longevity. No spam. Unsubscribe anytime.</p>
+<form data-endpoint="https://formspree.io/f/mzddpykw" data-success="Thank you. You are subscribed to The LMG Letter." style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%">
+<input type="hidden" name="form" value="LMG Letter signup">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<label style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A8A49C">Email address<input name="email" required type="email" style="background: #0B0B0C; border: 1px solid #3A362F; color: #F5F3EE; padding: 14px; font-size: 15px"></label>
+<button type="submit" style="align-self: flex-end; background: linear-gradient(120deg, #8B6B2F, #C9A45C 38%, #F3DFA6 52%, #C9A45C 66%, #8B6B2F); color: #140F04; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; border: 0; font-weight: 600; font-size: 15px; padding: 16px 26px; cursor: pointer">Subscribe</button>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { topic: 'All' }; }
+renderVals() {
+const articles = [
+{ topic: 'Guides', title: 'Semaglutide vs tirzepatide: which works better for weight loss?', read: 7, href: 'SemaVsTirzArticle.dc.html' },
+{ topic: 'Guides', title: 'How much does concierge medical weight loss cost in 2026?', read: 6, href: 'WeightLossCostArticle.dc.html' },
+{ topic: 'Guides', title: 'How much does peptide therapy cost?', read: 5, href: 'PeptideCostArticle.dc.html' },
+{ topic: 'Guides', title: 'Concierge weight loss vs GLP-1 telehealth apps: what is the difference?', read: 5, href: 'ConciergeVsAppsArticle.dc.html' },
+{ topic: 'Recovery', title: 'BPC-157 vs TB-500: differences, research and how they are used', read: 6, href: 'BPCvsTBArticle.dc.html' },
+{ topic: 'First responders', title: 'Shift work, sleep and metabolism: a health plan for first responders', read: 6, href: 'FRShiftWorkArticle.dc.html' },
+{ topic: 'First responders', title: 'Recovering from duty injuries: a guide for police, fire and EMS', read: 5, href: 'FRInjuryArticle.dc.html' },
+{ topic: 'First responders', title: 'Building a department wellness program for first responders', read: 5, href: 'FRDeptArticle.dc.html' },
+{ topic: 'Healthy aging', title: 'Mitochondria and longevity: why healthy aging starts inside the cell', read: 7, href: 'MitochondriaArticle.dc.html' },
+{ topic: 'Healthy aging', title: 'Skin health from the inside out: the role of healthy cells and the gut', read: 7, href: 'SkinHealthArticle.dc.html' },
+{ topic: 'Weight management', title: 'Why exercise and diet are key to getting the most from your GLP-1', read: 7, href: 'ExerciseArticle.dc.html' },
+{ topic: 'Weight management', title: 'Retatrutide: FDA approval status, results and when it may be available', read: 9, href: 'RetatrutideArticle.dc.html' },
+{ topic: 'Recovery', title: 'Peptides and injury recovery: how they may support healing and what the research shows', read: 11, href: 'PeptidesRecoveryArticle.dc.html' },
+{ topic: 'Peptides', title: 'GLP-1s and peptides: what the research says about using them together', read: 8, href: 'PeptidesArticle.dc.html' },
+];
+const names = ['All', 'Guides', 'Weight management', 'Peptides', 'Healthy aging', 'Recovery', 'First responders'];
+const cur = this.state.topic;
+const topics = names.map((n) => {
+const on = n === cur;
+return { name: n, on: on ? 'true' : 'false', pick: () => this.setState({ topic: n }),
+style: 'min-height: 44px; padding: 10px 18px; font: 500 14px Jost, sans-serif; cursor: pointer; border: 1px solid ' + (on ? '#C9A45C' : '#3A362F') + '; background: ' + (on ? '#C9A45C' : 'transparent') + '; color: ' + (on ? '#0B0B0C' : '#D9D5CC') };
+});
+const all = articles.map((a) => ({ ...a, href: a.href || '#article' }));
+const shown = cur === 'All' ? all : all.filter((a) => a.topic === cur);
+return { topics: topics, shown: shown };
+}
+}
+</script>
+</body>
+</html>
