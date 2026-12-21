@@ -119,6 +119,66 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.02)}
  .hide-m{display:none}
 }
 .mtop{display:none;justify-content:space-between;align-items:center;margin-bottom:18px}
+/* memberships */
+.tier{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;display:inline-block;color:#151006;white-space:nowrap}
+.tier.none{background:none;border:1px dashed var(--line);color:var(--dim)}
+.t-silver{background:linear-gradient(135deg,#7d828a,#e3e6ea 45%,#a3a9b1 62%,#eef0f2)}
+.t-gold{background:linear-gradient(120deg,#8E6A2C,#D6B06A 38%,#F6E3B4 52%,#D6B06A 66%,#8E6A2C)}
+.t-platinum{background:linear-gradient(135deg,#26262c,#5d5d68 38%,#d9dbe2 54%,#6c6c78 70%,#1c1c21);color:#f5f3ee}
+.t-bronze{background:linear-gradient(135deg,#5a3a1e,#b07a45 42%,#e8c095 54%,#8a5a30)}
+.mcard{position:relative;overflow:hidden;border-radius:20px;padding:22px 24px;aspect-ratio:1.586;width:100%;max-width:440px;color:#151006;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.45);display:flex;flex-direction:column;justify-content:space-between}
+.mcard.t-platinum{color:#f5f3ee}
+.mcard:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);pointer-events:none}
+.mcard:after{content:"";position:absolute;top:-60%;bottom:-60%;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-12deg);animation:sheen 7s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
+.mcard .mc-top{display:flex;justify-content:space-between;align-items:center;font:500 10px var(--mono);letter-spacing:.24em}
+.mcard .mc-top img{width:30px;height:30px;filter:brightness(0) opacity(.75)}
+.mcard.t-platinum .mc-top img{filter:brightness(0) invert(1) opacity(.85)}
+.mcard .mc-chip{width:42px;height:32px;border-radius:7px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(0,0,0,.12));border:1px solid rgba(0,0,0,.18)}
+.mcard .mc-tier{font-family:var(--serif);font-size:clamp(26px,6vw,36px);letter-spacing:.2em;line-height:1}
+.mcard .mc-tier small{display:block;font:500 10px var(--mono);letter-spacing:.3em;margin-top:6px;opacity:.75}
+.mcard .mc-foot{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500}
+.mcard .mc-foot small{display:block;font:400 9px var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.mcard.empty{background:var(--panel);border:1px dashed rgba(201,164,92,.4);color:var(--mute);box-shadow:none;place-content:center;text-align:center}
+.mcard.empty:after,.mcard.empty:before{display:none}
+.memhero{display:grid;grid-template-columns:minmax(260px,440px) 1fr;gap:22px;align-items:stretch;margin-bottom:22px}
+@media(max-width:820px){.memhero{grid-template-columns:1fr}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.slotc{border:1px solid rgba(201,164,92,.45);background:rgba(201,164,92,.08);border-radius:14px;padding:12px;font-size:14px}
+.slotc b{display:block;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.slotc.empty{border-style:dashed;background:none;color:var(--dim)}
+.slotc.over{border-color:rgba(224,121,107,.5);background:rgba(224,121,107,.06)}
+.slotc.over b{color:var(--red)}
+.meter{height:6px;border-radius:9px;background:var(--panel2);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#8B6B2F,#C9A45C,#F3DFA6)}
+.journey{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.journey:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#C9A45C,rgba(201,164,92,.15))}
+.journey li{position:relative;padding:0 0 22px}
+.journey li:before{content:"";position:absolute;left:-26px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid rgba(201,164,92,.5)}
+.journey li.done:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.15)}
+.journey li.now:before{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 0 6px rgba(243,223,166,.18),0 0 18px rgba(243,223,166,.6);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(243,223,166,.05),0 0 24px rgba(243,223,166,.7)}}
+.journey .when{font:400 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.journey h3{margin:2px 0 2px}
+.journey p{margin:0;color:var(--dim);font-size:14px}
+.wk{display:flex;flex-direction:column;gap:8px;border:1px solid rgba(232,214,170,.14);background:#0E0E12;padding:22px;border-radius:16px}
+.wk svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.wk span.label{color:var(--gold)}
+.wk p{margin:0;color:#9C978E;font-size:14px}
+.desk{border:1px solid var(--gold);background:radial-gradient(500px 220px at 0% 0%,rgba(201,164,92,.16),transparent 70%),#0E0E12;border-radius:18px;padding:24px}
+.desk .num{font:500 28px var(--sans);letter-spacing:.02em;color:var(--text)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.plan{border:1px solid rgba(232,214,170,.14);background:#0E0E12;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;cursor:default;position:relative}
+.plan.cur,.plan.pick{border-color:var(--gold);box-shadow:0 0 0 1px rgba(201,164,92,.35),0 10px 40px rgba(201,164,92,.08)}
+.plan .price{font:300 36px var(--sans);line-height:1}.plan .price small{font-size:13px;color:var(--dim)}
+.plan ul{margin:0;padding-left:18px;color:#9C978E;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.plan .flag{position:absolute;top:-10px;right:14px;background:#D6B06A;color:#07070A;font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:3px 9px}
+label.plan{margin:0;cursor:pointer}label.plan input{display:none}
+.kpi{font:200 38px var(--sans);line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.memstrip{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid rgba(201,164,92,.35);background:linear-gradient(90deg,rgba(201,164,92,.10),transparent 70%);border-radius:18px;padding:16px 20px;margin-bottom:18px}
+.memstrip .mini{width:74px;aspect-ratio:1.586;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.5);display:grid;place-items:center;font:600 9px var(--serif);letter-spacing:.14em}
 </style>
 </head>
 <body>
@@ -130,7 +190,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.02)}
 /* ============ DATA ============ */
 const DAYS=['mon','tue','wed','thu','fri','sat','sun'];
 const DAYN={mon:'Mon',tue:'Tue',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat',sun:'Sun'};
-const KEY='lmg-portal-demo-v1';
+const KEY='lmg-portal-demo-v2';
 const uid=p=>p+Math.random().toString(36).slice(2,9);
 const now=()=>new Date().toISOString();
 function seed(){
@@ -139,9 +199,9 @@ function seed(){
     users:[
       {id:'u_admin',email:'admin@demo.lmg',name:'Chandler (Admin)',role:'admin',status:'active',password:'demo'},
       {id:'u_coord',email:'coordinator@demo.lmg',name:'Riley (Care Coordinator)',role:'coordinator',status:'active',password:'demo'},
-      {id:'c1',email:'jordan@example.com',name:'Jordan Avery',role:'client',status:'active',password:'demo',bvd:'BLVD-10482',phone:'(555) 010-2234'},
-      {id:'c2',email:'sam@example.com',name:'Sam Ortiz',role:'client',status:'active',password:'demo',bvd:'BLVD-10517',phone:'(555) 010-8841'},
-      {id:'c3',email:'taylor@example.com',name:'Taylor Brooks',role:'client',status:'invited',password:null,bvd:'BLVD-10533',phone:''}
+      {id:'c1',email:'jordan@example.com',name:'Jordan Avery',role:'client',status:'active',password:'demo',bvd:'BLVD-10482',phone:'(555) 010-2234',mem:{plan:'gold',since:d(68),status:'active'}},
+      {id:'c2',email:'sam@example.com',name:'Sam Ortiz',role:'client',status:'active',password:'demo',bvd:'BLVD-10517',phone:'(555) 010-8841',mem:{plan:'silver',since:d(40),status:'active'}},
+      {id:'c3',email:'taylor@example.com',name:'Taylor Brooks',role:'client',status:'invited',password:null,bvd:'BLVD-10533',phone:'',mem:{plan:'platinum',since:d(1),status:'active'}}
     ],
     meds:[
       {id:'m1',clientId:'c1',name:'Tirzepatide',kind:'GLP-1',vialMg:10,waterMl:2,units:50,perWeek:1,notes:'Inject subcutaneously, rotate sites.',updated:d(6),by:'u_admin'},
@@ -163,7 +223,9 @@ function seed(){
       {at:d(6),by:'u_admin',clientId:'c1',text:'Added Tirzepatide: 50 units (2.5 mg), 1x/week'},
       {at:d(6),by:'u_admin',clientId:'c1',text:'Added BPC-157: 10 units (0.25 mg), 5x/week'},
       {at:d(12),by:'u_admin',clientId:'c2',text:'Added Semaglutide: 10 units (0.25 mg), 1x/week'},
-      {at:d(12),by:'u_admin',clientId:'c2',text:'Added CJC-1295 / Ipamorelin: 10 units (0.5 mg), 5x/week'}
+      {at:d(12),by:'u_admin',clientId:'c2',text:'Added CJC-1295 / Ipamorelin: 10 units (0.5 mg), 5x/week'},
+      {at:d(40),by:'u_admin',clientId:'c2',text:'Membership: None → Silver'},
+      {at:d(68),by:'u_admin',clientId:'c1',text:'Membership: None → Gold'}
     ],
     outbox:[],
     tokens:{}
@@ -211,13 +273,13 @@ function render(){
   if(isStaff(u)){
     if(p[0]!=='staff')return go('#/staff/clients');
     const v=p[1]||'clients';
-    const body=v==='client'?viewClientChart(p[2]):v==='messages'?viewStaffMessages(p[2]):v==='log'?viewLog():v==='settings'?viewSettings():viewClients();
+    const body=v==='client'?viewClientChart(p[2]):v==='messages'?viewStaffMessages(p[2]):v==='log'?viewLog():v==='memberships'?viewMemberships():v==='settings'?viewSettings():viewClients();
     app.innerHTML=shell(staffNav(v),body);
   }else{
     if(p[0]!=='me')return go('#/me/plan');
     const v=p[1]||'plan';
     if(v==='messages')markRead(u.id,'client');
-    const body=v==='schedule'?viewSchedule():v==='messages'?viewClientMessages():v==='account'?viewAccount():viewPlan();
+    const body=v==='schedule'?viewSchedule():v==='messages'?viewClientMessages():v==='account'?viewAccount():v==='membership'?viewMembership():viewPlan();
     app.innerHTML=shell(clientNav(v),body);
   }
   const ms=document.querySelector('.msgs');if(ms)ms.scrollTop=ms.scrollHeight;
@@ -233,8 +295,8 @@ function navBuild(items,cur){
   return{side:items.map(([k,l,href,b])=>`<a class="${k===cur?'on':''}" href="${href}">${l}${b?`<span class="badge">${b}</span>`:''}</a>`).join(''),
          mob:items.map(([k,l,href,b])=>`<a class="${k===cur?'on':''}" href="${href}">${(s=>s[0].toUpperCase()+s.slice(1))(l.replace('My ','').split(' ')[0])}${b?' •':''}</a>`).join('')};
 }
-function staffNav(cur){const u=ME();return navBuild([['clients','Clients','#/staff/clients'],['messages','Messages','#/staff/messages',unreadStaff()||''],['log','Activity log','#/staff/log'],...(u.role==='admin'?[['settings','Boulevard','#/staff/settings']]:[])],cur==='client'?'clients':cur)}
-function clientNav(cur){return navBuild([['plan','My plan','#/me/plan'],['schedule','Schedule','#/me/schedule'],['messages','Messages','#/me/messages',unreadClient(me)||''],['account','Account','#/me/account']],cur)}
+function staffNav(cur){const u=ME();return navBuild([['clients','Clients','#/staff/clients'],['memberships','Memberships','#/staff/memberships'],['messages','Messages','#/staff/messages',unreadStaff()||''],['log','Activity log','#/staff/log'],...(u.role==='admin'?[['settings','Boulevard','#/staff/settings']]:[])],cur==='client'?'clients':cur)}
+function clientNav(cur){return navBuild([['plan','My plan','#/me/plan'],['membership','Membership','#/me/membership'],['schedule','Schedule','#/me/schedule'],['messages','Messages','#/me/messages',unreadClient(me)||''],['account','Account','#/me/account']],cur)}
 function logout(){setMe(null);go('#/login')}
 
 /* ============ AUTH ============ */
@@ -295,10 +357,11 @@ function viewClients(){
   const u=ME();const cl=S.users.filter(x=>x.role==='client');
   return `<div class="top"><div><div class="label">Team portal</div><h1>Clients</h1></div>
   ${u.role==='admin'?'<button class="btn" onclick="addClientModal()">+ Add client</button>':''}</div>
-  <div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Client</th><th class="hide-m">Boulevard ID</th><th>Plan</th><th>Status</th><th class="hide-m">Last update</th></tr>
+  <div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Client</th><th class="hide-m">Boulevard ID</th><th>Membership</th><th>Plan</th><th>Status</th><th class="hide-m">Last update</th></tr>
   ${cl.map(c=>{const ms=S.meds.filter(m=>m.clientId===c.id);const last=ms.map(m=>m.updated).sort().pop();
     return `<tr class="click" onclick="go('#/staff/client/${c.id}')"><td><div>${esc(c.name)}</div><div class="dim" style="font-size:13px">${esc(c.email)}</div></td>
     <td class="hide-m"><span class="pill">${esc(c.bvd||'—')}</span></td>
+    <td>${tierPill(c)}</td>
     <td>${ms.length?ms.map(m=>`<div style="font-size:14px">${esc(m.name)} <span class="dim">· ${m.units}u · ${m.perWeek}x/wk</span></div>`).join(''):'<span class="dim">No plan yet</span>'}</td>
     <td>${c.status==='active'?'<span class="pill green">Active</span>':'<span class="pill gold">Invite sent</span>'}</td>
     <td class="hide-m dim">${last?ago(last):'—'}</td></tr>`}).join('')}</table></div>
@@ -309,11 +372,12 @@ function addClientModal(){
   <form onsubmit="return addClient(event)">
   <label><span>Full name</span><input name="name" required></label>
   <label><span>Email</span><input name="email" type="email" required></label>
+  <label><span>Membership</span><select name="plan"><option value="">No membership yet</option>${PLAN_ORDER.map(k=>`<option value="${k}">${PLANS[k].name} · ${money(PLANS[k].price)}/month</option>`).join('')}</select></label>
   <label><span>Boulevard client ID (optional)</span><input name="bvd" placeholder="Auto-filled when synced from Boulevard"></label>
   <div class="row"><button class="btn">Send invite</button><a class="btn ghost" onclick="modal('')">Cancel</a></div></form>`)}
 function addClient(e){e.preventDefault();const f=e.target;const em=f.email.value.trim().toLowerCase();
   if(S.users.some(u=>u.email.toLowerCase()===em)){toast('A user with that email already exists.');return false}
-  const c={id:uid('c'),email:em,name:f.name.value.trim(),role:'client',status:'invited',password:null,bvd:f.bvd.value.trim()};S.users.push(c);
+  const c={id:uid('c'),email:em,name:f.name.value.trim(),role:'client',status:'invited',password:null,bvd:f.bvd.value.trim(),mem:f.plan.value?{plan:f.plan.value,since:now(),status:'active'}:null};S.users.push(c);if(c.mem)log(c.id,'Membership: None → '+PLANS[c.mem.plan].name);
   sendInvite(c);log(c.id,'Invited client '+c.email);modal('');toast(`Invite sent to ${esc(em)}. <a href="#/outbox">View in demo inbox</a>`);go('#/staff/client/'+c.id);return false}
 function sendInvite(c){const t=uid('i');S.tokens[t]={userId:c.id,type:'invite',exp:Date.now()+7*864e5};
   sendEmail(c.email,'Your Luxury Medical Group client portal',`Hi ${c.name.split(' ')[0]}, your care team has set up your client portal. Tap below to create your password. This link expires in 7 days.`,'#/invite/'+t);save()}
@@ -321,19 +385,20 @@ function resendInvite(id){sendInvite(user(id));toast('Invite re-sent. <a href="#
 function staffReset(id){const u=user(id);const t=uid('r');S.tokens[t]={userId:u.id,type:'reset',exp:Date.now()+36e5};sendEmail(u.email,'Reset your LMG portal password',`Hi ${u.name.split(' ')[0]}, your care team sent you a link to set a new password. It expires in 1 hour.`,'#/reset/'+t);log(id,'Sent password reset email');toast('Reset email sent.')}
 function viewClientChart(id){
   const c=user(id);if(!c)return '<p>Client not found.</p>';const admin=ME().role==='admin';
-  const ms=S.meds.filter(m=>m.clientId===id);const hist=S.audit.filter(a=>a.clientId===id);
+  const ms=S.meds.filter(m=>m.clientId===id);const hist=S.audit.filter(a=>a.clientId===id);const cv=coverage(id);
   return `<a href="#/staff/clients" class="label">← Clients</a>
   <div class="top" style="margin-top:10px"><div><h1>${esc(c.name)}</h1><div class="row"><span class="dim">${esc(c.email)}</span>${c.bvd?`<span class="pill">${esc(c.bvd)}</span>`:''}${c.status==='active'?'<span class="pill green">Active</span>':'<span class="pill gold">Invite sent</span>'}</div></div>
   <div class="row">${c.status!=='active'&&admin?`<button class="btn ghost small" onclick="resendInvite('${id}')">Resend invite</button>`:''}${c.status==='active'&&admin?`<button class="btn ghost small" onclick="staffReset('${id}')">Send password reset</button>`:''}
   <a class="btn ghost small" href="#/staff/messages/${id}">Message</a>${admin?`<button class="btn small" onclick="medModal('${id}')">+ Add peptide / GLP-1</button>`:''}</div></div>
-  <div class="label" style="margin-bottom:10px">Current plan</div>
-  <div class="grid g2">${ms.length?ms.map(m=>medCard(m,admin)).join(''):'<div class="card muted">No peptides or GLP-1s on this chart yet.</div>'}</div>
+  ${memPanel(c,admin)}
+  <div class="label" style="margin-bottom:10px">Current peptides and GLP-1s</div>
+  <div class="grid g2">${ms.length?ms.map(m=>medCard(m,admin,cv)).join(''):'<div class="card muted">No peptides or GLP-1s on this chart yet.</div>'}</div>
   <div class="label" style="margin:30px 0 10px">Chart history</div>
   <div class="card" style="padding:6px 16px">${hist.length?hist.map(a=>`<div class="mail" style="padding:10px 0"><div>${esc(a.text)}</div><div class="dim" style="font-size:12px">${esc(user(a.by)?.name||'System')} · ${when(a.at)}</div></div>`).join(''):'<p class="muted">No changes yet.</p>'}</div>`;
 }
-function medCard(m,admin){
+function medCard(m,admin,cv){
   const sc=S.sched.filter(s=>s.medId===m.id);const n=sc.reduce((a,s)=>a+s.days.length,0);
-  return `<div class="card med"><div class="row between"><div><span class="pill gold">${esc(m.kind)}</span><h3 style="margin-top:8px">${esc(m.name)}</h3></div>
+  return `<div class="card med"><div class="row between"><div><div class="row" style="gap:6px"><span class="pill gold">${esc(m.kind)}</span>${cv?covPill(cv.map[m.id],cv.m):''}</div><h3 style="margin-top:8px">${esc(m.name)}</h3></div>
   ${admin?`<div class="row" style="gap:6px"><button class="btn ghost small" onclick="medModal('${m.clientId}','${m.id}')">Change dose</button></div>`:''}</div>
   <div class="dose">${m.units}<small>UNITS</small></div><div class="muted">${freq(m.perWeek)}</div>
   <div class="kv"><div><span>Per dose</span>${fmt(mgOf(m))} mg</div><div><span>Vial</span>${fmt(m.vialMg)} mg + ${fmt(m.waterMl)} mL water</div>
@@ -412,11 +477,12 @@ function fakeSync(){const em='morgan@example.com';if(S.users.some(u=>u.email===e
 
 /* ============ CLIENT ============ */
 function viewPlan(){
-  const u=ME();const ms=S.meds.filter(m=>m.clientId===u.id);const next=nextDoses(u.id,3);
+  const u=ME();const ms=S.meds.filter(m=>m.clientId===u.id);const next=nextDoses(u.id,3);const cv=coverage(u.id);
   return `<div class="top"><div><div class="label">Client portal</div><h1>Hi, <span class="gold">${esc(u.name.split(' ')[0])}</span></h1><div class="muted">Here's your current plan from your care team.</div></div></div>
+  ${memStrip(u)}
   ${next.length?`<div class="card" style="margin-bottom:18px"><div class="label" style="margin-bottom:10px">Coming up</div><div class="grid g3">${next.map(n=>`<div><div style="font:500 13px var(--mono);color:var(--gold)">${n.label}</div><div>${esc(n.med.name)}</div><div class="dim" style="font-size:14px">${n.med.units} units</div></div>`).join('')}</div></div>`:''}
   <div class="grid g2">${ms.map(m=>{const n=S.sched.filter(s=>s.medId===m.id).reduce((a,s)=>a+s.days.length,0);
-   return `<div class="card med"><span class="pill gold">${esc(m.kind)}</span><h3 style="margin-top:8px">${esc(m.name)}</h3>
+   return `<div class="card med"><div class="row" style="gap:6px"><span class="pill gold">${esc(m.kind)}</span>${covPill(cv.map[m.id],cv.m)}</div><h3 style="margin-top:8px">${esc(m.name)}</h3>
    <div class="dose">${m.units}<small>UNITS</small></div><div class="muted">${freq(m.perWeek)}</div>
    <div class="kv"><div><span>Per dose</span>${fmt(mgOf(m))} mg</div><div><span>Vial mix</span>${fmt(m.vialMg)} mg + ${fmt(m.waterMl)} mL</div></div>
    ${m.notes?`<p class="note" style="margin:12px 0 0">${esc(m.notes)}</p>`:''}
@@ -476,6 +542,113 @@ function viewAccount(){const u=ME();
   <label><span>New password</span><input name="p1" type="password" minlength="10" required></label><button class="btn">Update password</button></form>
   <p class="note">Forgot it? Sign out and use "Forgot password" to get a reset email.</p></div></div>`}
 function changePw(e){e.preventDefault();const u=ME();if(e.target.cur.value!==u.password){toast('Current password is incorrect.');return false}u.password=e.target.p1.value;save();e.target.reset();toast('Password updated.');return false}
+
+/* ============ MEMBERSHIPS (tiers and prices from luxurymedicalgroup.com/memberships-pricing) ============ */
+const PLANS={
+  silver:{name:'Silver',price:699,glp1:true,peps:2,metal:'silver',tag:'Weight management plus two peptide options',perks:['1 GLP-1 program, if eligible','2 specialist-selected peptide options','Weekly care coordinator check-ins','Concierge support']},
+  gold:{name:'Gold',price:799,glp1:true,peps:3,metal:'gold',tag:'Weight management plus three peptide options',perks:['1 GLP-1 program, if eligible','3 specialist-selected peptide options','Weekly care coordinator check-ins','Priority concierge support']},
+  platinum:{name:'Platinum',price:999,glp1:true,peps:4,metal:'platinum',flag:'Most chosen',tag:'Our most complete plan',perks:['1 GLP-1 program, if eligible','4 specialist-selected peptide options','Weekly care coordinator check-ins and priority support']},
+  triple:{name:'Triple Stack',price:499,glp1:false,peps:3,metal:'bronze',tag:'Three peptide options, no GLP-1',perks:['3 specialist-selected peptide options','Weekly care coordinator check-ins','Concierge support']},
+  quad:{name:'Quad Stack',price:699,glp1:false,peps:4,metal:'bronze',tag:'Four peptide options, no GLP-1',perks:['4 specialist-selected peptide options','Weekly care coordinator check-ins','Concierge support']}
+};
+const PLAN_ORDER=['silver','gold','platinum','triple','quad'];
+const memOf=c=>c&&c.mem&&PLANS[c.mem.plan]?{key:c.mem.plan,...PLANS[c.mem.plan],...c.mem}:null;
+const money=n=>'$'+(+n).toLocaleString();
+const mon=iso=>new Date(iso).toLocaleDateString([], {month:'short',year:'numeric'});
+const day=d=>new Date(d).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
+function renewDate(since){const s=new Date(since),n=new Date();const d=new Date(s);let k=0;while(d<=n&&k<600){d.setMonth(d.getMonth()+1);k++}return d}
+function nextCheckin(since){const s=new Date(since),n=new Date();const d=new Date(s);d.setHours(10,0,0,0);while(d<=n)d.setDate(d.getDate()+7);return d}
+function tierPill(c){const m=memOf(c);return m?`<span class="tier t-${m.metal}">${esc(m.name)}</span>`:'<span class="tier none">No membership</span>'}
+/* Which meds are covered by the plan: first GLP-1 if the plan has one, and peptides up to the plan's count */
+function coverage(clientId){const c=user(clientId);const m=memOf(c);const ms=S.meds.filter(x=>x.clientId===clientId);const out={};let g=0,p=0;
+  ms.forEach(x=>{if(!m){out[x.id]='none';return}
+    if(x.kind==='GLP-1'){out[x.id]=m.glp1&&g<1?'in':'over';g++}else{out[x.id]=p<m.peps?'in':'over';p++}});
+  return{map:out,glp:ms.filter(x=>x.kind==='GLP-1'),pep:ms.filter(x=>x.kind!=='GLP-1'),m}}
+function covPill(st,m){return st==='in'?`<span class="pill green">Included in ${esc(m.name)}</span>`:st==='over'?'<span class="pill red">Add-on · beyond plan</span>':'<span class="pill">No membership</span>'}
+function memCard(c){const m=memOf(c);
+  if(!m)return `<div class="mcard empty"><div><div class="label" style="margin-bottom:6px">No membership yet</div><div class="muted" style="font-size:14px">${isStaff(ME())?'Pick a plan to put this client on a membership.':'Your care team will set up your membership after your consultation.'}</div></div></div>`;
+  return `<div class="mcard t-${m.metal}"><div class="mc-top"><span>LUXURY MEDICAL GROUP</span><img src="../assets/lmg-mark.png" alt=""></div>
+  <div><div class="mc-chip" style="margin-bottom:14px"></div><div class="mc-tier">${esc(m.name.toUpperCase())}<small>${m.status==='paused'?'PAUSED':'CONCIERGE MEMBER'}</small></div></div>
+  <div class="mc-foot"><div><small>Member</small>${esc(c.name)}</div><div><small>Since</small>${mon(m.since)}</div><div><small>Renews</small>${m.status==='paused'?'Paused':new Date(renewDate(m.since)).toLocaleDateString([], {month:'short',day:'numeric'})}</div></div></div>`}
+function slotsHtml(clientId){const cv=coverage(clientId);const m=cv.m;if(!m)return '';
+  const pepIn=cv.pep.filter(x=>cv.map[x.id]==='in'),pepOver=cv.pep.filter(x=>cv.map[x.id]==='over');
+  const glpIn=cv.glp.filter(x=>cv.map[x.id]==='in'),glpOver=cv.glp.filter(x=>cv.map[x.id]==='over');
+  const pepSlots=[...pepIn.map(x=>`<div class="slotc"><b>Peptide option</b>${esc(x.name)}</div>`),...Array.from({length:Math.max(0,m.peps-pepIn.length)},()=>`<div class="slotc empty"><b style="color:var(--dim)">Open option</b>Not used yet</div>`)];
+  const glpSlot=m.glp1?(glpIn.length?`<div class="slotc"><b>GLP-1 program</b>${esc(glpIn[0].name)}</div>`:`<div class="slotc empty"><b style="color:var(--dim)">GLP-1 program</b>Included, if eligible</div>`):'';
+  const over=[...glpOver,...pepOver].map(x=>`<div class="slotc over"><b>Add-on</b>${esc(x.name)}</div>`);
+  return `<div class="row between"><div class="label">Peptide options used</div><div style="font:500 13px var(--mono);color:var(--gold)">${pepIn.length} of ${m.peps}</div></div>
+  <div class="meter"><i style="width:${Math.min(100,pepIn.length/m.peps*100)}%"></i></div>
+  <div class="slots">${glpSlot}${pepSlots.join('')}${over.join('')}</div>
+  ${over.length?`<p class="note" style="color:var(--red);margin:10px 0 0">${over.length} item${over.length>1?'s are':' is'} beyond what ${esc(m.name)} includes.</p>`:''}`}
+function memPanel(c,admin){const m=memOf(c);
+  return `<div class="memhero">${memCard(c)}
+  <div class="card"><div class="row between"><div><div class="label">Membership</div><h2 style="margin:4px 0 0">${m?esc(m.name)+' <span class="dim" style="font-size:16px">'+money(m.price)+'/month</span>':'None'}</h2></div>
+  ${admin?`<button class="btn small" onclick="memModal('${c.id}')">${m?'Change membership':'Put on a membership'}</button>`:''}</div>
+  ${m?`<p class="muted" style="margin:6px 0 12px">${esc(m.tag)}. Member since ${new Date(m.since).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})}${m.status==='paused'?' · <span style="color:var(--red)">Paused</span>':' · renews '+day(renewDate(m.since))}.</p>${slotsHtml(c.id)}`:'<p class="muted">This client isn\'t on a membership yet.</p>'}
+  </div></div>`}
+function memModal(clientId){const c=user(clientId);const cur=c.mem?c.mem.plan:'';
+  modal(`<h2>Membership for ${esc(c.name)}</h2><p class="muted" style="margin-top:-6px">Pick the plan this client is on. They'll see it in their portal right away.</p>
+  <form onsubmit="return saveMem(event,'${clientId}')" onchange="this.querySelectorAll('label.plan').forEach(l=>l.classList.toggle('pick',l.querySelector('input').checked))">
+  <div class="plans" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:14px">
+  ${PLAN_ORDER.map(k=>{const p=PLANS[k];return `<label class="plan ${k===cur?'pick':''}"><input type="radio" name="plan" value="${k}" ${k===cur?'checked':''} required><span class="tier t-${p.metal}" style="align-self:flex-start">${p.name}</span><div class="price" style="font-size:26px">${money(p.price)}<small>/mo</small></div><div class="note">${p.glp1?'GLP-1 + ':''}${p.peps} peptides</div></label>`}).join('')}
+  <label class="plan ${cur?'':'pick'}"><input type="radio" name="plan" value="" ${cur?'':'checked'}><span class="tier none" style="align-self:flex-start">None</span><div class="note">Not on a membership</div></label></div>
+  <div class="grid g2" style="gap:0 12px"><label><span>Start date</span><input type="date" name="since" value="${(c.mem?c.mem.since:now()).slice(0,10)}"></label>
+  <label><span>Status</span><select name="status">${['active','paused'].map(s=>`<option value="${s}" ${(c.mem?.status||'active')===s?'selected':''}>${s==='active'?'Active':'Paused'}</option>`).join('')}</select></label></div>
+  <label><span>Reason (saved to chart)</span><input name="reason" placeholder="e.g. Upgraded after consult, adding a third peptide"></label>
+  <div class="row"><button class="btn">Save membership</button><a class="btn ghost" onclick="modal('')">Cancel</a></div></form>`)}
+function saveMem(e,clientId){e.preventDefault();const f=e.target;const c=user(clientId);const k=f.plan.value;const before=memOf(c);
+  const since=f.since.value?new Date(f.since.value+'T12:00:00').toISOString():now();
+  c.mem=k?{plan:k,since,status:f.status.value}:null;const after=memOf(c);
+  const r=f.reason.value.trim();
+  log(clientId,`Membership: ${before?before.name+(before.status==='paused'?' (paused)':''):'None'} → ${after?after.name+(after.status==='paused'?' (paused)':''):'None'}${r?' · Reason: '+r:''}`);
+  if(after)S.msgs.push({id:uid('g'),clientId,from:me,system:true,text:after.status==='paused'?`Your ${after.name} membership is paused. Message us anytime to restart it.`:`Your membership is now ${after.name} (${money(after.price)}/month): ${after.glp1?'1 GLP-1 program and ':''}${after.peps} peptide options. See the Membership tab for details.`,at:now(),readStaff:true,readClient:false});
+  save();modal('');render();toast('Membership saved. The client sees it right away.');return false}
+
+/* client: membership page, visuals from "A day in your membership" */
+const ICON={chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>',clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>',box:'<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/><path d="M16 5.8l-9 4"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>'};
+function journey(m){const days=(Date.now()-new Date(m.since))/864e5;const nc=nextCheckin(m.since);
+  const st=(a,b)=>days>=b?'done':days>=a?'now':'';
+  const steps=[['Day 1','Your free consultation','A private call with our team about your goals, health history and what you have tried before.',days>=1?'done':'now'],
+   ['Week 1','Your personalized plan','Our clinical team reviews your intake and any lab results, confirms eligibility and builds a plan around your goals.',st(0,4)],
+   ['Week 1','Cold-shipped to your door','Your order ships to your home in temperature-controlled packaging, with clear instructions.',st(3,8)],
+   ['Every week','Your care coordinator check-in',`Your care coordinator checks in on progress, energy, appetite and sleep. Next check-in: <b style="color:var(--text)">${day(nc)}</b>.`,days>=7?'now':''],
+   ['7 days a week','Direct access to your team','Message, text or call whenever something comes up. A team member replies within the hour, 8 AM to 11 PM Mountain time.',days>=1?'done':''],
+   ['As you progress','A plan that keeps up with you','Your peptide specialist adjusts your plan as your body changes, so your care moves forward with your results.','']];
+  return `<ol class="journey">${steps.map(s=>`<li class="${s[3]}"><div class="when">${s[0]}${s[3]==='now'?' · now':''}</div><h3>${s[1]}</h3><p>${s[2]}</p></li>`).join('')}</ol>`}
+function viewMembership(){const u=ME();const m=memOf(u);
+  const week=[[ICON.chat,'A typical week','Weekly check-in','Once a week, your care team calls or texts to check in on your appetite, energy and sleep.'],
+   [ICON.clock,'7 days a week','Replies within the hour','8 AM to 11 PM Mountain time. Send a question, such as about a side effect, and a team member replies, with your peptide specialist weighing in when needed.'],
+   [ICON.box,'Refills','Cold-shipped on time','Your refill is confirmed and cold-shipped, so it arrives before you need it.'],
+   [ICON.moon,'Nights and weekends','Someone always picks up','Our front desk takes your message after hours, and your care team follows up the next morning.']];
+  return `<div class="top"><div><div class="label">Client portal</div><h1>My <span class="gold">membership</span></h1><div class="muted">What's included, what you're using and what happens each week.</div></div></div>
+  <div class="memhero">${memCard(u)}
+   <div class="card">${m?`<div class="label">Your plan</div><h2 style="margin:4px 0 2px">${esc(m.name)} <span class="dim" style="font-size:16px">${money(m.price)}/month</span></h2><p class="muted" style="margin:0 0 12px">${esc(m.tag)}</p>${slotsHtml(u.id)}
+   <ul style="margin:16px 0 0;padding-left:18px;color:#9C978E;font-size:14px">${m.perks.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<h3>No membership yet</h3><p class="muted">Once your care team sets your plan, you\'ll see what\'s included here.</p><a class="btn small" href="#/me/messages">Ask your care team</a>'}</div></div>
+  ${m?`<div class="grid g2" style="margin-bottom:22px"><div class="card"><div class="label" style="margin-bottom:16px">Your journey</div>${journey(m)}</div>
+   <div class="grid" style="align-content:start"><div class="desk"><div class="label" style="color:var(--gold)">Front desk line · answers 24/7</div><div class="num" style="margin:8px 0 4px"><a href="tel:+17206158162" style="color:var(--text)">(720) 615-8162</a></div><p class="muted" style="margin:0 0 12px;font-size:14px">Team reply in 1 hour or less, 8 AM to 11 PM MT, 7 days a week. Not for emergencies: call 911.</p><div class="row"><a class="btn small" href="tel:+17206158162">Call now</a><a class="btn ghost small" href="#/me/messages">Message us</a></div></div>
+   <div class="card"><div class="label">Billing</div><div class="kv"><div><span>Monthly</span>${money(m.price)}</div><div><span>Next renewal</span>${m.status==='paused'?'Paused':day(renewDate(m.since))}</div><div><span>Contract</span>None, cancel anytime</div><div><span>Lab panel</span>$300 one-time add-on</div></div></div></div></div>`:''}
+  <div class="label" style="margin-bottom:10px">A week in your membership</div>
+  <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:26px">${week.map(w=>`<div class="wk">${w[0]}<span class="label">${w[1]}</span><h3 style="margin:0">${w[2]}</h3><p>${w[3]}</p></div>`).join('')}</div>
+  <div class="label" style="margin-bottom:10px">All plans</div>
+  <div class="plans">${PLAN_ORDER.map(k=>{const p=PLANS[k];const cur=m&&m.key===k;return `<div class="plan ${cur?'cur':''}">${cur?'<span class="flag">Your plan</span>':p.flag?`<span class="flag" style="background:none;border:1px solid #D6B06A;color:#D6B06A">${p.flag}</span>`:''}<span class="tier t-${p.metal}" style="align-self:flex-start">${p.name}</span><div class="price">${money(p.price)}<small> /month</small></div><ul>${p.perks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}).join('')}</div>
+  <p class="note" style="margin-top:14px">Want to change plans? <a href="#/me/messages">Message your care team</a>. Memberships renew monthly with no cancellation fees. Eligible first responders and veterans get 20% off.</p>`}
+function memStrip(u){const m=memOf(u);if(!m)return '';const cv=coverage(u.id);const used=cv.pep.filter(x=>cv.map[x.id]==='in').length;
+  return `<a class="memstrip" href="#/me/membership" style="color:var(--text)"><div class="mini t-${m.metal}" style="color:${m.metal==='platinum'?'#f5f3ee':'#151006'}">${esc(m.name.toUpperCase())}</div>
+  <div style="flex:1;min-width:180px"><div class="label">Your membership</div><div style="font-size:18px">${esc(m.name)} <span class="dim">· ${money(m.price)}/month</span></div>
+  <div class="meter" style="max-width:260px"><i style="width:${Math.min(100,used/m.peps*100)}%"></i></div><div class="note" style="margin-top:4px">${used} of ${m.peps} peptide options used${m.glp1?' · GLP-1 program included':''}</div></div>
+  <span class="pill gold">View membership →</span></a>`}
+
+/* staff: memberships overview */
+function viewMemberships(){const cl=S.users.filter(u=>u.role==='client');const act=cl.filter(c=>memOf(c)&&c.mem.status!=='paused');
+  const mrr=act.reduce((a,c)=>a+memOf(c).price,0);const none=cl.filter(c=>!memOf(c));
+  return `<div class="top"><div><div class="label">Team portal</div><h1>Memberships</h1></div>${ME().role==='admin'?'<span class="note">Open a client to change their plan</span>':''}</div>
+  <div class="grid g3" style="margin-bottom:20px"><div class="card"><div class="label">Active members</div><div class="kpi">${act.length}</div></div>
+  <div class="card"><div class="label">Monthly recurring</div><div class="kpi gold">${money(mrr)}</div></div>
+  <div class="card"><div class="label">No membership yet</div><div class="kpi">${none.length}</div>${none.length?`<div class="chips" style="margin-top:8px">${none.map(c=>`<a href="#/staff/client/${c.id}">${esc(c.name)}</a>`).join('')}</div>`:''}</div></div>
+  <div class="plans" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${PLAN_ORDER.map(k=>{const p=PLANS[k];const mem=cl.filter(c=>c.mem&&c.mem.plan===k);
+   return `<div class="plan">${p.flag?`<span class="flag">${p.flag}</span>`:''}<span class="tier t-${p.metal}" style="align-self:flex-start">${p.name}</span><div class="price">${money(p.price)}<small> /month</small></div><div class="note">${esc(p.tag)}</div>
+   <ul>${p.perks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:auto"><div class="label" style="margin-bottom:6px">${mem.length} member${mem.length===1?'':'s'}</div><div class="chips">${mem.map(c=>`<a href="#/staff/client/${c.id}">${esc(c.name)}${c.mem.status==='paused'?' (paused)':''}</a>`).join('')}</div></div></div>`}).join('')}</div>`}
 
 /* demo deep links for screenshots: ?as=admin&go=#/... */
 (function(){const q=new URLSearchParams(location.search);const as=q.get('as');if(as){setMe({admin:'u_admin',coord:'u_coord',client:'c1',client2:'c2'}[as]||null)}
