@@ -18,7 +18,7 @@ FOOTER_RE = re.compile(r'<footer class="ft">.*?</footer>', re.S)
 NAV = [('medical-weight-loss/', 'Weight loss'), ('injury-recovery/', 'Recovery'), ('memberships-pricing/', 'Memberships'),
        ('peptide-library/', 'Peptides'), ('first-responders/', 'First responders'), ('about/', 'About')]
 MORE = [('performance/', 'Performance'), ('hormone-support/', 'Hormone support'), ('learn/', 'Learning center'),
-        ('locations/', 'Locations'), ('eligibility-quiz/', 'Find your program'), ('faq/', 'FAQ')]
+        ('locations/', 'Locations'), ('eligibility-quiz/', 'Find your program'), ('faq/', 'FAQ'), ('partners/', 'For clinics')]
 
 def header(P, cur):
     a = lambda h, t: '<a href="%s%s"%s>%s</a>' % (P, h, ' aria-current="page"' if cur and h.startswith(cur) else '', t)
