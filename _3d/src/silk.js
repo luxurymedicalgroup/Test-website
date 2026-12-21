@@ -2,7 +2,7 @@
 // Waves are built in the vertex shader (domain-warped noise), shading is a custom metallic
 // silk model with an iridescent rim. The pointer drags ripples through it, a click sends a
 // shockwave, and each section of the page sets a new mood (flow, height, light, tint).
-import { WebGLRenderer, Scene, PerspectiveCamera, PlaneGeometry, Mesh, ShaderMaterial, Vector2, Vector3, Color, MathUtils } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, PlaneGeometry, IcosahedronGeometry, BufferGeometry, BufferAttribute, Points, AdditiveBlending, Mesh, ShaderMaterial, Vector2, Vector3, Color, MathUtils } from 'three';
 
 const { clamp, lerp, damp } = MathUtils;
 
@@ -107,6 +107,74 @@ export function start(stage, opt = {}) {
   });
   const silk = new Mesh(geo, mat); silk.frustumCulled = false; scene.add(silk);
 
+
+  // ---------- liquid chrome drops: morphing mirror-gold blobs floating over the silk ----------
+  // They reflect a procedural "studio" (gold light strips + key light), live in camera space
+  // so they always frame the content, and drift through as you scroll.
+  scene.add(camera);
+  const CU = { uT: U.uT, uHue: U.uHue };
+  const chromeMat = new ShaderMaterial({
+    uniforms: CU,
+    vertexShader: NOISE + `
+      uniform float uT; uniform float uSeed;
+      varying vec3 vV; varying vec3 vN;
+      vec3 D(vec3 n){ return n*(1.+snoise(n*.75+vec3(uT*.16+uSeed))*.1); }
+      void main(){
+        vec3 n=normalize(position); float R=length(position);
+        vec3 t1=normalize(cross(n,abs(n.y)<.99?vec3(0.,1.,0.):vec3(1.,0.,0.))); vec3 t2=cross(n,t1);
+        float e=.04; vec3 p0=D(n),p1=D(normalize(n+t1*e)),p2=D(normalize(n+t2*e));
+        vN=normalize(normalMatrix*normalize(cross(p1-p0,p2-p0)));
+        vec4 mv=modelViewMatrix*vec4(p0*R,1.); vV=mv.xyz; gl_Position=projectionMatrix*mv;
+      }`,
+    fragmentShader: `
+      uniform float uT,uHue; varying vec3 vV; varying vec3 vN;
+      vec3 env(vec3 r){
+        float y=r.y, a=atan(r.z,r.x);
+        vec3 c=mix(vec3(.02,.018,.016),vec3(.22,.19,.15),smoothstep(-.3,1.,y));       // soft studio sky
+        c+=smoothstep(.22,0.,abs(y-.45))*1.4;                                             // wide light strip
+        c+=smoothstep(.08,0.,abs(y-.05))*.5;
+        c+=smoothstep(.9,1.,sin(a*2.+uT*.2))*smoothstep(-.2,.7,y)*1.1;                    // sweeping softbox
+        c+=pow(max(dot(r,normalize(vec3(.4,.75,.5))),0.),24.)*3.;                         // key light
+        c+=vec3(.5,.36,.18)*smoothstep(.25,-.9,y);                                         // gold bounce from the silk below
+        return c;
+      }
+      void main(){
+        vec3 n=normalize(vN); vec3 v=normalize(-vV); vec3 r=reflect(-v,n);
+        r=(vec4(r,0.)*viewMatrix).xyz;
+        float fres=pow(1.-max(dot(n,v),0.),4.);
+        vec3 gold=uHue<0.?mix(vec3(1.,.76,.42),vec3(1.,.64,.52),-uHue):mix(vec3(1.,.76,.42),vec3(1.,.9,.72),uHue);
+        vec3 irid=.5+.5*cos(6.2831*(fres*.7+vec3(0.,.33,.67))+uT*.3);
+        vec3 col=env(r)*mix(gold,vec3(1.),fres*.6)+irid*fres*.25;
+        col=col/(1.+col*.5);
+        gl_FragColor=vec4(pow(col,vec3(.95)),1.);
+      }`
+  });
+  chromeMat.extensions = { derivatives: true };
+  const drops = [];
+  const DROPS = mobile
+    ? [[-3.4, 5.2, -13, 1.1, 0.3], [3.6, -5.6, -15, 1.4, 2.1]]
+    : [[-8.4, 1.6, -15, 1.6, 0.3], [9.0, -3.0, -17, 2.2, 2.1], [5.6, 6.0, -28, 1.1, 4.7]];
+  DROPS.forEach(([x, y, z, r, seed]) => {
+    const mtl = chromeMat.clone(); mtl.uniforms = { uT: U.uT, uHue: U.uHue, uSeed: { value: seed } };
+    const mesh = new Mesh(new IcosahedronGeometry(r, mobile ? 24 : 40), mtl);
+    mtl.depthTest = false; mesh.renderOrder = 10; mesh.position.set(x, y, z); mesh.userData = { x, y, z, seed }; camera.add(mesh); drops.push(mesh);
+  });
+
+  // ---------- gold dust: soft motes of light drifting up through the scene ----------
+  const DN = mobile ? 380 : 900, dpos = new Float32Array(DN * 3), dsd = new Float32Array(DN);
+  for (let i = 0; i < DN; i++) { dpos[i * 3] = (Math.random() - 0.5) * 34; dpos[i * 3 + 1] = (Math.random() - 0.5) * 22; dpos[i * 3 + 2] = -5 - Math.random() * 30; dsd[i] = Math.random(); }
+  const dgeo = new BufferGeometry(); dgeo.setAttribute('position', new BufferAttribute(dpos, 3)); dgeo.setAttribute('aS', new BufferAttribute(dsd, 1));
+  const dust = new Points(dgeo, new ShaderMaterial({
+    uniforms: { uT: U.uT, uPx: { value: dpr }, uScroll: U.uScroll }, transparent: true, depthWrite: false, blending: AdditiveBlending,
+    vertexShader: `uniform float uT,uPx,uScroll; attribute float aS; varying float vA;
+      void main(){ vec3 p=position; p.y=mod(p.y+uT*(.25+aS*.45)+uScroll*6.+11.,22.)-11.; p.x+=sin(uT*.3+aS*20.)*.6;
+        vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
+        gl_PointSize=uPx*(10.+aS*26.)/-mv.z*3.; vA=(.35+.65*sin(uT*(1.+aS*2.)+aS*40.)*.5+.5)*smoothstep(-34.,-8.,mv.z); }`,
+    fragmentShader: `varying float vA; void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,0.,d); a*=a;
+      gl_FragColor=vec4(vec3(1.,.82,.5)*a*vA*.55,1.); }`
+  }));
+  dust.frustumCulled = false; camera.add(dust);
+
   // ---------- section moods ----------
   const secs = [].slice.call(document.querySelectorAll('[data-mood]'));
   const target = MOODS.flow.slice(), cur = MOODS.flow.slice();
@@ -166,6 +234,12 @@ export function start(stage, opt = {}) {
     const sp = toSheet(m.x, m.y); U.uMouse.value.lerp(sp, 0.25);
     if (shock >= 0) { shock += dt * 0.9; U.uShock.value.set(shockAt.x, shockAt.y, shock); if (shock > 2.5) { shock = -1; U.uShock.value.z = -1; } }
 
+    for (const d of drops) {
+      const u = d.userData, k = u.seed;
+      d.position.set(u.x + Math.sin(t * 0.21 + k) * 0.6 + px * (u.z / -15) * 0.8, u.y + Math.sin(t * 0.33 + k * 2) * 0.45 + (sc - 0.5) * 6 * (k > 2 ? -1 : 1), u.z);
+      d.rotation.set(t * 0.07 + k, t * 0.11, 0);
+    }
+    U.uScroll.value = sc;
     renderer.render(scene, camera);
     if (!shown) { shown = true; stage.classList.add('live'); }
     requestAnimationFrame(frame);
