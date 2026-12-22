@@ -1,3 +1,4 @@
+const ROOT = document.documentElement.dataset.root || '';
 /* STRIP — site behaviour. No framework; every feature checks for its own markup and does nothing if absent. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -34,7 +35,7 @@
     const frames = []; let loaded = 0, last = -1, started = false;
     const size = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2); cv.width = r.width * dpr; cv.height = r.height * dpr; last = -1; draw(); };
     function load() { if (started) return; started = true;
-      for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `img/peel/${String(i).padStart(2, '0')}.webp`; im.onload = () => { loaded++; if (i === 0 || loaded === N) draw(); }; frames[i] = im; } }
+      for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `${ROOT}img/peel/${String(i).padStart(2, '0')}.webp`; im.onload = () => { loaded++; if (i === 0 || loaded === N) draw(); }; frames[i] = im; } }
     function progress() { const r = peel.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1; }
     function draw() {
       const stacked = matchMedia('(max-width:900px)').matches;
@@ -74,7 +75,7 @@
       tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.id === id));
       const ins = D.products.filter(p => p.inside.some(i => i.id === id));
       panel.innerHTML = `<div class="in"><div class="code" aria-hidden="true">${c.code}</div><div class="kind">${c.kind}</div><h3>${c.name}</h3><p>${c.about}</p>
-        <dl><dt>Class</dt><dd>${c.cls}</dd><dt>Found in</dt><dd>${ins.map(p => `<a href="https://strip-beyond-injection.vercel.app/products/${p.id}">${p.name}</a> · ${p.inside.find(i => i.id === id).amt}`).join('<br>')}</dd></dl></div>`;
+        <dl><dt>Class</dt><dd>${c.cls}</dd><dt>Found in</dt><dd>${ins.map(p => `<a href="${ROOT}products/${p.id}/">${p.name}</a> · ${p.inside.find(i => i.id === id).amt}`).join('<br>')}</dd></dl></div>`;
     };
     ex.addEventListener('click', e => { const t = e.target.closest('.ex-tab'); if (t) show(t.dataset.id); });
     ex.addEventListener('keydown', e => { const i = tabs.indexOf(document.activeElement); if (i < 0 || !/Arrow(Up|Down|Left|Right)/.test(e.key)) return; e.preventDefault(); const n = tabs[(i + (/Down|Right/.test(e.key) ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); show(n.dataset.id); });
@@ -130,7 +131,7 @@
      The request is sent no-cors, so the response is opaque: we treat a completed request as success. */
   async function post(url, body) {
     /* TEST PAGE: nothing is sent to the store */
-    return { ok: false, j: { message: 'Signup is switched off on this test page. Nothing was sent.' } };
+    return { ok: false, j: { message: 'Forms are switched off in this preview. Nothing was sent.' } };
   }
   function wire(form, url, extra, done) {
     if (!form) return; const msg = $('.msg', form.parentElement) || $('.msg', form), btn = $('button[type=submit]', form);
@@ -238,10 +239,10 @@
     $$('.bag-n').forEach(el => { el.textContent = n; el.hidden = !n; });
     const keys = Object.keys(items);
     lines.innerHTML = keys.length ? keys.map(id => { const p = P[id], q = items[id];
-      return `<div class="bag-line"><img src="${p.img ? `img/${p.img}-480.webp` : `img/box-${id}-120.webp`}" width="120" height="167" alt=""><div><b>${p.name}</b><small>${p.per} per ${p.form === "tablet" ? "tablet" : "strip"} · ${p.count || 30} ${p.form === "tablet" ? "tablets" : "strips"}</small>
+      return `<div class="bag-line"><img src="${p.img ? `${ROOT}img/${p.img}-480.webp` : `${ROOT}img/box-${id}-120.webp`}" width="120" height="167" alt=""><div><b>${p.name}</b><small>${p.per} per ${p.form === "tablet" ? "tablet" : "strip"} · ${p.count || 30} ${p.form === "tablet" ? "tablets" : "strips"}</small>
         <div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="One fewer ${p.name}">−</button><output>${q}</output><button type="button" data-q="${id}" data-d="1" aria-label="One more ${p.name}">+</button></div></div>
         <span class="amt">${money(p.shop.price * q)}</span></div>`; }).join('')
-      : `<div class="bag-empty"><p>Your bag is empty.</p><a class="btn btn-line" href="#collection" data-bag-close>Shop the collection</a></div>`;
+      : `<div class="bag-empty"><p>Your bag is empty.</p><a class="btn btn-line" href="${ROOT}#collection" data-bag-close>Shop the collection</a></div>`;
     const sum = keys.reduce((a, id) => a + P[id].shop.price * items[id], 0);
     total.textContent = money(sum);
     go.removeAttribute('href'); go.setAttribute('role', 'link'); /* TEST PAGE: checkout off */

@@ -1,0 +1,21 @@
+# STRIP Beyond Injection
+
+> Pre-measured sublingual strips and tablets that dissolve under the tongue. Eight formulations, $149 to $224 per pack, shipped within the United States. These statements have not been evaluated by the FDA; products are not intended to diagnose, treat, cure or prevent any disease.
+
+## Pages
+- [Sublingual Strips and Tablets, No Needles | STRIP Beyond Injection](https://strip-beyond-injection.vercel.app/): STRIP makes pre-measured sublingual strips and tablets that dissolve under the tongue. Eight formulations, $149 to $224, each compound and amount printed on the box. Ships within the US.
+- [Compound Guide: What Is Inside Each Formulation | STRIP](https://strip-beyond-injection.vercel.app/compounds): All ten compounds in the STRIP collection, including NAD+, BPC-157, TB-500, Selank and Semax: what each one is, its class and which formulations carry it.
+- [FAQ: Using, Storing and Ordering Sublingual Strips | STRIP](https://strip-beyond-injection.vercel.app/faq): How to use a sublingual strip, how to store it, how tablets differ, when orders ship and how clinics open an account.
+- [Sublingual Strips for Clinics and Med Spas | STRIP](https://strip-beyond-injection.vercel.app/clinics): A needle-free formulary for licensed practices: eight pre-measured sublingual formulations, clinic pricing, a supply planner and a dedicated account contact.
+- [Selank / Semax: 30 Sublingual Strips, $179 | STRIP](https://strip-beyond-injection.vercel.app/products/selank-semax): Selank / Semax by STRIP: 1 mg Selank + 1 mg Semax per sublingual strip, 30 per carton, $179. Dissolves under the tongue.
+- [Rejuvenate NAD+: 30 Sublingual Strips, $149 | STRIP](https://strip-beyond-injection.vercel.app/products/nad): Rejuvenate NAD+ by STRIP: 100 mg NAD+ per sublingual strip, 30 per carton, $149. Dissolves under the tongue.
+- [Wolverine: 30 Sublingual Strips, $179 | STRIP](https://strip-beyond-injection.vercel.app/products/wolverine): Wolverine by STRIP: 500 mcg BPC-157 + 300 mcg TB-500 per sublingual strip, 30 per carton, $179. Dissolves under the tongue.
+- [CJC-1295 / Ipamorelin: 30 Sublingual Strips, $179 | STRIP](https://strip-beyond-injection.vercel.app/products/cjc-ipa): CJC-1295 / Ipamorelin by STRIP: 250 mcg CJC-1295 + 250 mcg Ipamorelin per sublingual strip, 30 per carton, $179. Dissolves under the tongue.
+- [Focused Health: 30 Sublingual Strips, $224 | STRIP](https://strip-beyond-injection.vercel.app/products/focused-health): Focused Health by STRIP: 80 mg NAD+ + 2 mg MOTS-c + 2 mg 5-Amino-1MQ per sublingual strip, 30 per carton, $224. Dissolves under the tongue.
+- [BPC-157 Tablets: 60 Sublingual Tablets, $199 | STRIP](https://strip-beyond-injection.vercel.app/products/bpc-157-tablets): BPC-157 Tablets by STRIP: 500 mcg BPC-157 per sublingual tablet, 60 per bottle, $199. Dissolves under the tongue.
+- [SLU-PP332 Tablets: 60 Sublingual Tablets, $199 | STRIP](https://strip-beyond-injection.vercel.app/products/slu-pp332-tablets): SLU-PP332 Tablets by STRIP: 500 mcg SLU-PP332 per sublingual tablet, 60 per bottle, $199. Dissolves under the tongue.
+- [NAD+ Tablets: 60 Sublingual Tablets, $179 | STRIP](https://strip-beyond-injection.vercel.app/products/nad-tablets): NAD+ Tablets by STRIP: 50 mg NAD+ per sublingual tablet, 60 per bottle, $179. Dissolves under the tongue.
+- [Shipping: US Delivery in 2 to 5 Business Days | STRIP](https://strip-beyond-injection.vercel.app/shipping): Orders placed before 1:00 PM Central on a business day are packed the same day. Tracked ground delivery within the United States, typically two to five business days.
+- [Refunds and Replacements | STRIP](https://strip-beyond-injection.vercel.app/refunds): Because our products are sealed consumables, all sales are final once an order has shipped. We do not accept returns of opened or unopened cartons or 
+- [Terms of Sale and Use | STRIP](https://strip-beyond-injection.vercel.app/terms): These terms govern purchases from STRIP Beyond Injection and use of this website. By placing an order you agree to them. Products: STRIP sublingual st
+- [Privacy Notice | STRIP](https://strip-beyond-injection.vercel.app/privacy): How STRIP Beyond Injection collects and uses the email, practice and referral information you submit on this site.
